@@ -8638,6 +8638,7 @@ export default function App() {
             snapshot.startedRevision &&
             onlineStartedRevisionHandledRef.current !== snapshot.startedRevision
           ) {
+            devicePromptHistory.beginGame();
             onlineStartedRevisionHandledRef.current = snapshot.startedRevision;
           }
           void syncOnlineRoundFromSnapshot(
@@ -8762,6 +8763,9 @@ export default function App() {
     const normalizedPhase =
       String(serverRound.phase || "").trim() || "host-intro";
     setRound(serverRound);
+    if (typeof serverRound.promptKey === "string") {
+      devicePromptHistory.recordSeen(serverRound.promptKey);
+    }
     setRoundNumber(serverRound.roundNumber || 1);
     setRevealIndex(0);
     setVotesByPlayerId(serverRound.votesByPlayerId || {});
@@ -9230,6 +9234,7 @@ export default function App() {
     let resolvedHostPlayer = hostPlayer;
     let sessionToken = "";
     try {
+      const promptHistoryPayload = devicePromptHistory.toLobbyPayload();
       const result = await createLobbyOnServer({
         hostName: host,
         hostPlayer,
@@ -9245,6 +9250,8 @@ export default function App() {
           allowFriendsJoinLobby: Boolean(allowFriendsJoinLobby),
           inviteUsernames: selectedFriendInviteUsernames,
         },
+        seenPromptIds: promptHistoryPayload.seenPromptIds,
+        blockedPromptIds: promptHistoryPayload.blockedPromptIds,
       });
       snapshot = result?.lobby || null;
       resolvedHostPlayer = result?.player || hostPlayer;
@@ -9418,8 +9425,11 @@ export default function App() {
     let resolvedPlayer = joiner;
     let sessionToken = "";
     try {
+      const promptHistoryPayload = devicePromptHistory.toLobbyPayload();
       const result = await joinLobbyOnServer(normalizedCode, joiner, {
         sessionToken: reclaimSessionToken,
+        seenPromptIds: promptHistoryPayload.seenPromptIds,
+        blockedPromptIds: promptHistoryPayload.blockedPromptIds,
       });
       nextSnapshot = result?.lobby || null;
       resolvedPlayer = result?.player || joiner;
@@ -9665,7 +9675,12 @@ export default function App() {
       if (startedPlayers.length) {
         setPlayers(toGamePlayers(startedPlayers));
       }
-      if (startedLobby.startedRevision) {
+      if (
+        startedLobby.startedRevision &&
+        onlineStartedRevisionHandledRef.current !==
+          String(startedLobby.startedRevision)
+      ) {
+        devicePromptHistory.beginGame();
         onlineStartedRevisionHandledRef.current = String(
           startedLobby.startedRevision,
         );
@@ -9684,7 +9699,12 @@ export default function App() {
     }
     const synced = await onlineTransportRef.current?.syncSnapshot();
     if (synced?.activeRound) {
-      if (synced.startedRevision) {
+      if (
+        synced.startedRevision &&
+        onlineStartedRevisionHandledRef.current !==
+          String(synced.startedRevision)
+      ) {
+        devicePromptHistory.beginGame();
         onlineStartedRevisionHandledRef.current = String(
           synced.startedRevision,
         );
