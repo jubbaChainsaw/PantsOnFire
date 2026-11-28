@@ -28,6 +28,32 @@ function firstSportsId() {
   return makePromptId('sports', first);
 }
 
+function nonAdultIdsInPoolOrder() {
+  const ids = [];
+  for (const category of buildDefaultHotSeatCategories()) {
+    for (const prompt of category.prompts || []) {
+      if (prompt.adultOnly) continue;
+      ids.push(makePromptId(category.id, prompt));
+    }
+  }
+  return ids;
+}
+
+function adultPromptIds() {
+  const ids = [];
+  for (const category of buildDefaultHotSeatCategories()) {
+    for (const prompt of category.prompts || []) {
+      if (prompt.adultOnly) ids.push(makePromptId(category.id, prompt));
+    }
+  }
+  return ids;
+}
+
+function historyBlockingAllExcept(remainingId) {
+  const blocked = nonAdultIdsInPoolOrder().filter((id) => id !== remainingId);
+  return { seenPromptIds: [...blocked], blockedPromptIds: [...blocked] };
+}
+
 async function readyAll(store, code, members) {
   for (const member of members) {
     const result = await store.setPlayerReady(code, member.player.id, member.sessionToken, true);
@@ -125,6 +151,36 @@ test('adult prompts are excluded when adultMode is off', async () => {
   const store = makeStore();
   const { started } = await makeReadyLobby(store, { adultMode: false });
   assert.equal(adultIds.includes(started.lobby.activeRound.promptKey), false);
+});
+
+test('host history leaves one eligible non-adult id and start picks exactly that id', async () => {
+  const ids = nonAdultIdsInPoolOrder();
+  const onlyEligible = ids[ids.length - 1];
+  const store = makeStore();
+  const { started } = await makeReadyLobby(store, {
+    hostHistory: historyBlockingAllExcept(onlyEligible),
+  });
+  assert.equal(started.lobby.activeRound.promptKey, onlyEligible);
+});
+
+test('waiting-room joiner history leaves one eligible non-adult id and start picks exactly that id', async () => {
+  const ids = nonAdultIdsInPoolOrder();
+  const onlyEligible = ids[ids.length - 1];
+  const store = makeStore();
+  const { started } = await makeReadyLobby(store, {
+    joinerHistory: historyBlockingAllExcept(onlyEligible),
+  });
+  assert.equal(started.lobby.activeRound.promptKey, onlyEligible);
+});
+
+test('when every non-adult id is blocked, start picks the oldest blocked fallback id', async () => {
+  const ids = nonAdultIdsInPoolOrder();
+  const store = makeStore();
+  const { started } = await makeReadyLobby(store, {
+    hostHistory: { seenPromptIds: [...ids], blockedPromptIds: [...ids] },
+  });
+  assert.equal(adultPromptIds().includes(started.lobby.activeRound.promptKey), false);
+  assert.equal(started.lobby.activeRound.promptKey, ids[0]);
 });
 
 test('public snapshots still hide liar prompts and do not include history lists', async () => {
