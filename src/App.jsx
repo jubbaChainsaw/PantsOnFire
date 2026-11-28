@@ -8628,6 +8628,15 @@ export default function App() {
           setScreen("final");
           return;
         }
+        if (snapshot.status === "started" && snapshot.startedRevision) {
+          devicePromptHistory.noteOnlineGame(String(snapshot.startedRevision));
+        }
+        if (
+          snapshot.status === "started" &&
+          typeof snapshot.activeRound?.promptKey === "string"
+        ) {
+          devicePromptHistory.recordSeen(snapshot.activeRound.promptKey);
+        }
         if (
           snapshot.status === "started" &&
           snapshot.activeRound &&
@@ -8638,7 +8647,7 @@ export default function App() {
             snapshot.startedRevision &&
             onlineStartedRevisionHandledRef.current !== snapshot.startedRevision
           ) {
-            devicePromptHistory.beginGame();
+            devicePromptHistory.noteOnlineGame(String(snapshot.startedRevision));
             onlineStartedRevisionHandledRef.current = snapshot.startedRevision;
           }
           void syncOnlineRoundFromSnapshot(
@@ -9680,7 +9689,9 @@ export default function App() {
         onlineStartedRevisionHandledRef.current !==
           String(startedLobby.startedRevision)
       ) {
-        devicePromptHistory.beginGame();
+        devicePromptHistory.noteOnlineGame(
+          String(startedLobby.startedRevision),
+        );
         onlineStartedRevisionHandledRef.current = String(
           startedLobby.startedRevision,
         );
@@ -9704,7 +9715,7 @@ export default function App() {
         onlineStartedRevisionHandledRef.current !==
           String(synced.startedRevision)
       ) {
-        devicePromptHistory.beginGame();
+        devicePromptHistory.noteOnlineGame(String(synced.startedRevision));
         onlineStartedRevisionHandledRef.current = String(
           synced.startedRevision,
         );

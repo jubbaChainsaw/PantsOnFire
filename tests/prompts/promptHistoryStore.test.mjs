@@ -60,6 +60,47 @@ test('history cap evicts the oldest entries first', () => {
   assert.ok(map['sports:00000019']);
 });
 
+test('noteOnlineGame increments once for the same started revision', () => {
+  const store = createPromptHistoryStore({ storage: memoryStorage(), now: () => 1000 });
+  assert.equal(store.noteOnlineGame('rev-a'), true);
+  assert.equal(store.noteOnlineGame('rev-a'), false);
+  assert.equal(store.getCurrentGameIndex(), 1);
+  assert.equal(store.noteOnlineGame('rev-b'), true);
+  assert.equal(store.getCurrentGameIndex(), 2);
+});
+
+test('a new store does not increment a started revision already saved', () => {
+  const storage = memoryStorage();
+  const first = createPromptHistoryStore({ storage, now: () => 1000 });
+  first.noteOnlineGame('rev-b');
+  assert.equal(first.getCurrentGameIndex(), 1);
+  const second = createPromptHistoryStore({ storage, now: () => 1000 });
+  assert.equal(second.noteOnlineGame('rev-b'), false);
+  assert.equal(second.getCurrentGameIndex(), 1);
+});
+
+test('beginGame still increments and does not erase the remembered online revision', () => {
+  const storage = memoryStorage();
+  const store = createPromptHistoryStore({ storage, now: () => 1000 });
+  assert.equal(store.noteOnlineGame('rev-a'), true);
+  assert.equal(store.beginGame(), 2);
+  const reloaded = createPromptHistoryStore({ storage, now: () => 1000 });
+  assert.equal(reloaded.getCurrentGameIndex(), 2);
+  assert.equal(reloaded.noteOnlineGame('rev-a'), false);
+  assert.equal(reloaded.getCurrentGameIndex(), 2);
+});
+
+test('noteOnlineGame ignores empty and non-string revisions', () => {
+  const store = createPromptHistoryStore({ storage: memoryStorage(), now: () => 1000 });
+  assert.equal(store.noteOnlineGame(''), false);
+  assert.equal(store.noteOnlineGame(null), false);
+  assert.equal(store.noteOnlineGame(undefined), false);
+  assert.equal(store.noteOnlineGame(12), false);
+  assert.equal(store.getCurrentGameIndex(), 0);
+  assert.equal(store.noteOnlineGame('rev-a'), true);
+  assert.equal(store.getCurrentGameIndex(), 1);
+});
+
 test('toLobbyPayload lists seen IDs and oldest-first blocked IDs', () => {
   const store = createPromptHistoryStore({ storage: memoryStorage(), now: () => 0 });
   store.beginGame();

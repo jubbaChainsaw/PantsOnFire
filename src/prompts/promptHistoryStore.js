@@ -16,7 +16,12 @@ function defaultStorage() {
 }
 
 function emptyState() {
-  return { version: HISTORY_VERSION, currentGameIndex: 0, entries: {} };
+  return {
+    version: HISTORY_VERSION,
+    currentGameIndex: 0,
+    lastOnlineStartedRevision: '',
+    entries: {},
+  };
 }
 
 export function createPromptHistoryStore({
@@ -70,6 +75,9 @@ export function createPromptHistoryStore({
       state = {
         version: HISTORY_VERSION,
         currentGameIndex: Math.max(0, Number(parsed.currentGameIndex) || 0),
+        lastOnlineStartedRevision: typeof parsed.lastOnlineStartedRevision === 'string'
+          ? parsed.lastOnlineStartedRevision
+          : '',
         entries,
       };
       evict();
@@ -95,6 +103,14 @@ export function createPromptHistoryStore({
       state.currentGameIndex += 1;
       persist();
       return state.currentGameIndex;
+    },
+    noteOnlineGame(revision) {
+      if (typeof revision !== 'string' || revision === '') return false;
+      if (state.lastOnlineStartedRevision === revision) return false;
+      state.lastOnlineStartedRevision = revision;
+      state.currentGameIndex += 1;
+      persist();
+      return true;
     },
     recordSeen(promptId, { now: seenAt } = {}) {
       if (!isValidPromptId(promptId)) return;
