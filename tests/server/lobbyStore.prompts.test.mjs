@@ -192,3 +192,24 @@ test('public snapshots still hide liar prompts and do not include history lists'
   assert.equal(snapshot.seenPromptIds, undefined);
   assert.ok(isValidPromptId(snapshot.activeRound.promptKey));
 });
+
+test('two clients join a lobby and receive a pack prompt rather than a legacy key', async () => {
+  const store = makeStore();
+  const { started, members } = await makeReadyLobby(store, {
+    hostHistory: { seenPromptIds: [], blockedPromptIds: [] },
+    joinerHistory: { seenPromptIds: [], blockedPromptIds: [] },
+  });
+  const snapshot = toClientSnapshot(started.lobby);
+  assert.ok(started.lobby.players.length >= 3);
+  assert.match(snapshot.activeRound.promptKey, /^[a-z0-9-]+:[0-9a-f]{8}$/);
+  assert.doesNotMatch(snapshot.activeRound.promptKey, /^prompt::/);
+  assert.ok(poolIds().has(snapshot.activeRound.promptKey));
+  const hostView = await store.getPlayerRoundView(
+    started.lobby.code,
+    members[0].player.id,
+    members[0].sessionToken,
+  );
+  assert.equal(hostView.error, undefined, hostView.error);
+  assert.ok(hostView.round.prompt);
+  assert.equal(isValidPromptId(hostView.round.promptKey || snapshot.activeRound.promptKey), true);
+});
