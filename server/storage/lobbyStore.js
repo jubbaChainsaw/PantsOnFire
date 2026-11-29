@@ -1,10 +1,17 @@
 import { randomBytes, randomInt } from 'node:crypto';
+import { buildDefaultHotSeatCategories } from '../../src/data/buildDefaultHotSeatCategories.js';
+import { makePromptId } from '../../src/prompts/promptId.js';
+import { pickPrompt } from '../../src/prompts/promptPicker.js';
+import {
+  createLobbyHistory,
+  ingestPlayerHistory,
+  toPickerHistory,
+} from '../../src/prompts/lobbyHistoryMerge.js';
 
 const LOBBY_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LOBBY_CODE_LENGTH = 6;
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 12;
-const MAX_RECENT_PROMPT_KEYS = 6;
 const DEFAULT_LOBBY_IDLE_TTL_MS = Math.max(
   1000 * 60 * 30,
   Number(process.env.LOBBY_IDLE_TTL_MS || 1000 * 60 * 60 * 24) || 1000 * 60 * 60 * 24
@@ -25,29 +32,6 @@ const DEFAULT_LOBBY_SETTINGS = {
   },
 };
 
-const SERVER_BANNED_WORD_BANK = {
-  'prompt::sports::0': ['bat', 'pitcher', 'stadium', 'scoreboard', 'coach'],
-  'prompt::sports::1': ['referee', 'supporters', 'captain', 'season', 'training'],
-  'prompt::sports::2': ['tournament', 'singles', 'doubles', 'umpire', 'grip'],
-  'prompt::sports::3': ['champion', 'fitness', 'crowd', 'aggressive', 'professional'],
-  'prompt::food::0': ['crispy', 'restaurant', 'delivery', 'toppings', 'stuffed'],
-  'prompt::food::1': ['mustard', 'barbecue', 'greasy', 'handheld', 'snack'],
-  'prompt::food::2': ['breakfast', 'steaming', 'sugar', 'morning', 'cafe'],
-  'prompt::food::3': ['bakery', 'frosting', 'gooey', 'treat', 'party'],
-  'prompt::movies::0': ['franchise', 'merchandise', 'funny', 'family', 'adventure'],
-  'prompt::movies::1': ['blockbuster', 'director', 'soundtrack', 'suspense', 'iconic'],
-  'prompt::movies::2': ['relationship', 'dramatic', 'emotional', 'chemistry', 'memorable'],
-  'prompt::movies::3': ['cinematography', 'director', 'ambitious', 'complex', 'masterpiece'],
-  'prompt::music::0': ['frontman', 'album', 'touring', 'anthem', 'fans'],
-  'prompt::music::1': ['teenage', 'chorus', 'gigs', 'melody', 'mosh'],
-  'prompt::music::2': ['intense', 'stage', 'headline', 'riffs', 'chaotic'],
-  'prompt::music::3': ['virtuoso', 'concert', 'legendary', 'solo', 'discography'],
-  'prompt::places::0': ['capital', 'landmark', 'tourist', 'rainy', 'commute'],
-  'prompt::places::1': ['passport', 'museum', 'nightlife', 'language', 'metro'],
-  'prompt::places::2': ['queues', 'departure', 'luggage', 'platform', 'delay'],
-  'prompt::places::3': ['sand', 'slides', 'crowded', 'suncream', 'towels'],
-};
-
 const SERVER_BANNED_WORD_FILLERS = [
   'bluff',
   'sus',
@@ -61,63 +45,37 @@ const SERVER_BANNED_WORD_FILLERS = [
   'clueless',
 ];
 
-const SERVER_PROMPT_CATEGORIES = [
-  {
-    id: 'sports',
-    name: 'Sports',
-    emoji: '🏅',
-    prompts: [
-      { hint: 'Sports Showdown', main: 'Basketball', imposter: 'Baseball' },
-      { hint: 'Sports Showdown', main: 'Football', imposter: 'Rugby' },
-      { hint: 'Sports Showdown', main: 'Tennis', imposter: 'Badminton' },
-      { hint: 'Sports Showdown', main: 'Boxing', imposter: 'MMA' },
-    ],
-  },
-  {
-    id: 'food',
-    name: 'Food',
-    emoji: '🍕',
-    prompts: [
-      { hint: 'Food Face-Off', main: 'Pizza', imposter: 'Calzone' },
-      { hint: 'Food Face-Off', main: 'Burger', imposter: 'Hot Dog' },
-      { hint: 'Food Face-Off', main: 'Sushi', imposter: 'Poke Bowl' },
-      { hint: 'Food Face-Off', main: 'Waffles', imposter: 'Pancakes' },
-    ],
-  },
-  {
-    id: 'movies',
-    name: 'Movies',
-    emoji: '🎬',
-    prompts: [
-      { hint: 'Movie Clash', main: 'Inception', imposter: 'Memento' },
-      { hint: 'Movie Clash', main: 'Titanic', imposter: 'The Notebook' },
-      { hint: 'Movie Clash', main: 'The Matrix', imposter: 'Blade Runner' },
-      { hint: 'Movie Clash', main: 'Shrek', imposter: 'Toy Story' },
-    ],
-  },
-  {
-    id: 'music',
-    name: 'Music',
-    emoji: '🎵',
-    prompts: [
-      { hint: 'Music Battle', main: 'Nirvana', imposter: 'Foo Fighters' },
-      { hint: 'Music Battle', main: 'Metallica', imposter: 'Megadeth' },
-      { hint: 'Music Battle', main: 'Drake', imposter: 'Kendrick Lamar' },
-      { hint: 'Music Battle', main: 'Adele', imposter: 'Sam Smith' },
-    ],
-  },
-  {
-    id: 'places',
-    name: 'Places',
-    emoji: '🌍',
-    prompts: [
-      { hint: 'Place Swap', main: 'London', imposter: 'Manchester' },
-      { hint: 'Place Swap', main: 'Paris', imposter: 'Berlin' },
-      { hint: 'Place Swap', main: 'Airport', imposter: 'Train Station' },
-      { hint: 'Place Swap', main: 'Beach', imposter: 'Waterpark' },
-    ],
-  },
-];
+const HOT_SEAT_CATEGORIES = buildDefaultHotSeatCategories();
+
+function buildHotSeatPool(adultMode = false) {
+  const pool = [];
+  for (const category of HOT_SEAT_CATEGORIES) {
+    for (const prompt of category.prompts || []) {
+      if (!adultMode && prompt.adultOnly) continue;
+      pool.push({
+        id: makePromptId(category.id, prompt),
+        prompt,
+        category,
+      });
+    }
+  }
+  return pool;
+}
+
+function serializePromptHistory(history) {
+  return {
+    seenPromptIds: [...(history?.seen || [])],
+    blockedPromptIds: [...(history?.blocked || [])],
+  };
+}
+
+function lobbyForPersistence(lobby) {
+  if (!lobby || typeof lobby !== 'object') return lobby;
+  return {
+    ...lobby,
+    promptHistory: serializePromptHistory(lobby.promptHistory),
+  };
+}
 
 function nowIso() {
   return new Date().toISOString();
@@ -359,26 +317,23 @@ function hydrateRound(rawRound, playerCount = 0) {
   };
 }
 
-function buildAuthoritativeRound(players = [], roundNumber = 1, recentPromptKeys = []) {
+function buildAuthoritativeRound(lobby, roundNumber = 1) {
+  const players = lobby.players || [];
   if (!players.length) return null;
-  const category = pickRandom(SERVER_PROMPT_CATEGORIES);
-  if (!category?.prompts?.length) return null;
-  const promptOptions = category.prompts.map((prompt, index) => ({
-    key: `prompt::${category.id}::${index}`,
-    prompt,
-  }));
-  const filteredPromptOptions = promptOptions.filter((option) => !recentPromptKeys.includes(option.key));
-  const selected = pickRandom(filteredPromptOptions.length ? filteredPromptOptions : promptOptions);
+  const pool = buildHotSeatPool(Boolean(lobby.settings?.adultMode));
+  if (!pool.length) return null;
+  const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
+  const selected = pickPrompt({ pool, history, currentGameIndex });
   if (!selected?.prompt) return null;
   const liarIds = shuffle(players)
     .slice(0, Math.max(1, Math.min(1, players.length - 1)))
     .map((player) => player.id);
   const bannedWords = sanitizeServerBannedWords(
-    category.name,
+    selected.category.name,
     selected.prompt.hint,
     selected.prompt.main,
     selected.prompt.imposter,
-    SERVER_BANNED_WORD_BANK[selected.key] || []
+    []
   );
   return {
     id: randomId('round'),
@@ -387,17 +342,17 @@ function buildAuthoritativeRound(players = [], roundNumber = 1, recentPromptKeys
     roundTypeId: 'prompt',
     roundTypeName: 'Hot Seat',
     roundTypeTagline: 'Classic clue-slinging. Keep it vague, keep it clean.',
-    categoryId: category.id,
-    categoryLabel: category.name,
-    categoryEmoji: category.emoji,
-    promptKey: selected.key,
+    categoryId: selected.category.id,
+    categoryLabel: selected.category.name,
+    categoryEmoji: selected.category.emoji,
+    promptKey: selected.id,
     hint: selected.prompt.hint,
     commonPrompt: selected.prompt.main,
     imposterPrompt: selected.prompt.imposter,
     aiPrompt: null,
     mediaPreviewLabel: null,
     mediaPackId: null,
-    isAdultPrompt: false,
+    isAdultPrompt: Boolean(selected.prompt.adultOnly),
     bannedWords,
     mode: 'classic',
     imposterIds: liarIds,
@@ -470,6 +425,7 @@ function toPrivateRoundForPlayer(round, playerId) {
     roundTypeName: round.roundTypeName,
     categoryLabel: round.categoryLabel,
     categoryEmoji: round.categoryEmoji,
+    promptKey: round.promptKey,
     phase: normalizeRoundPhase(round.phase, round.roundTypeId),
     voteCompletionCount: Number(round.voteCompletionCount || 0),
     voteTargetCount: Number(round.voteTargetCount || 0),
@@ -511,8 +467,19 @@ function hydrateLobby(rawLobby) {
     roundCounter: Number.isFinite(roundCounterRaw)
       ? Math.max(0, Math.floor(roundCounterRaw))
       : (Number(rawLobby.activeRound?.roundNumber) || 0),
-    recentPromptKeys: Array.isArray(rawLobby.recentPromptKeys)
-      ? rawLobby.recentPromptKeys.filter(Boolean).slice(-MAX_RECENT_PROMPT_KEYS)
+    promptHistory: (() => {
+      const history = createLobbyHistory();
+      const raw = rawLobby.promptHistory;
+      if (raw && typeof raw === 'object') {
+        ingestPlayerHistory(history, {
+          seenPromptIds: Array.isArray(raw.seenPromptIds) ? raw.seenPromptIds : [...(raw.seen || [])],
+          blockedPromptIds: Array.isArray(raw.blockedPromptIds) ? raw.blockedPromptIds : [...(raw.blocked || [])],
+        });
+      }
+      return history;
+    })(),
+    sessionPromptIds: Array.isArray(rawLobby.sessionPromptIds)
+      ? rawLobby.sessionPromptIds.filter((value) => typeof value === 'string')
       : [],
   };
 }
@@ -570,7 +537,7 @@ function buildStoreCore({
     const lobby = hydrateLobby(nextLobby);
     if (!lobby) return null;
     lobby.updatedAt = nowIso();
-    await writeLobbyRaw(lobby.code, lobby);
+    await writeLobbyRaw(lobby.code, lobbyForPersistence(lobby));
     return lobby;
   }
 
@@ -580,10 +547,19 @@ function buildStoreCore({
     return removeLobbyRaw(normalized);
   }
 
-  async function createLobby({ hostPlayer, hostName, maxPlayers, settings } = {}) {
+  async function createLobby({
+    hostPlayer,
+    hostName,
+    maxPlayers,
+    settings,
+    seenPromptIds,
+    blockedPromptIds,
+  } = {}) {
     const code = await ensureUniqueCode();
     const createdAt = nowIso();
     const host = sanitizePlayer(hostPlayer, { fallbackName: hostName || 'Host', forceHost: true });
+    const promptHistory = createLobbyHistory();
+    ingestPlayerHistory(promptHistory, { seenPromptIds, blockedPromptIds });
     const lobby = {
       code,
       status: 'waiting',
@@ -604,14 +580,15 @@ function buildStoreCore({
       playerSessions: {},
       activeRound: null,
       roundCounter: 0,
-      recentPromptKeys: [],
+      promptHistory,
+      sessionPromptIds: [],
     };
     lobby.playerSessions[host.id] = {
       token: randomSessionToken(),
       issuedAt: Date.now(),
       expiresAt: Date.now() + sessionTokenTtlMs,
     };
-    await writeLobbyRaw(code, lobby);
+    await writeLobbyRaw(code, lobbyForPersistence(lobby));
     return {
       lobby,
       player: host,
@@ -619,7 +596,7 @@ function buildStoreCore({
     };
   }
 
-  async function upsertPlayer(code, playerInput, providedSessionToken = '') {
+  async function upsertPlayer(code, playerInput, providedSessionToken = '', historyPayload = {}) {
     const lobby = await getLobby(code);
     if (!lobby) return { error: 'not-found' };
     if (lobby.status === 'started') return { error: 'already-started' };
@@ -657,6 +634,7 @@ function buildStoreCore({
         personaImageSrc: incoming.personaImageSrc || existingByClient.personaImageSrc,
       };
       lobby.players = lobby.players.map((player) => (player.id === merged.id ? merged : player));
+      ingestPlayerHistory(lobby.promptHistory, historyPayload);
       const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, merged.id);
       await saveLobby(lobby);
       return { lobby, player: merged, sessionToken };
@@ -671,6 +649,7 @@ function buildStoreCore({
     incoming.isReady = false;
     incoming.joinedAt = nowIso();
     lobby.players.push(incoming);
+    ingestPlayerHistory(lobby.promptHistory, historyPayload);
     const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, incoming.id);
     await saveLobby(lobby);
     return { lobby, player: incoming, sessionToken };
@@ -869,13 +848,15 @@ function buildStoreCore({
       lobby.endedWinnerScore = 0;
     }
     if (!lobby.activeRound) {
-      const firstRound = buildAuthoritativeRound(lobby.players, 1, lobby.recentPromptKeys || []);
+      const firstRound = buildAuthoritativeRound(lobby, 1);
       if (!firstRound) return { error: 'round-generation-failed' };
       lobby.activeRound = firstRound;
       lobby.roundCounter = 1;
-      lobby.recentPromptKeys = [...(lobby.recentPromptKeys || []), firstRound.promptKey]
-        .filter(Boolean)
-        .slice(-MAX_RECENT_PROMPT_KEYS);
+      lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), firstRound.promptKey].filter(Boolean);
+      ingestPlayerHistory(lobby.promptHistory, {
+        seenPromptIds: [firstRound.promptKey],
+        blockedPromptIds: [firstRound.promptKey],
+      });
     }
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);
@@ -903,13 +884,15 @@ function buildStoreCore({
     }
 
     const nextRoundNumber = Math.max(1, Number(lobby.roundCounter || 0) + 1);
-    const nextRound = buildAuthoritativeRound(lobby.players, nextRoundNumber, lobby.recentPromptKeys || []);
+    const nextRound = buildAuthoritativeRound(lobby, nextRoundNumber);
     if (!nextRound) return { error: 'round-generation-failed' };
     lobby.activeRound = nextRound;
     lobby.roundCounter = nextRoundNumber;
-    lobby.recentPromptKeys = [...(lobby.recentPromptKeys || []), nextRound.promptKey]
-      .filter(Boolean)
-      .slice(-MAX_RECENT_PROMPT_KEYS);
+    lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), nextRound.promptKey].filter(Boolean);
+    ingestPlayerHistory(lobby.promptHistory, {
+      seenPromptIds: [nextRound.promptKey],
+      blockedPromptIds: [nextRound.promptKey],
+    });
 
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);

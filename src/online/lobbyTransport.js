@@ -53,10 +53,17 @@ export function createOnlinePlayer({ name, clientId, isHost = false }) {
   };
 }
 
-export async function createLobbyOnServer({ hostName, hostPlayer, maxPlayers, settings } = {}) {
+export async function createLobbyOnServer({
+  hostName,
+  hostPlayer,
+  maxPlayers,
+  settings,
+  seenPromptIds = [],
+  blockedPromptIds = [],
+} = {}) {
   const payload = await requestJson('/lobbies', {
     method: 'POST',
-    body: { hostName, hostPlayer, maxPlayers, settings },
+    body: { hostName, hostPlayer, maxPlayers, settings, seenPromptIds, blockedPromptIds },
   });
   return {
     lobby: payload?.lobby || null,
@@ -77,11 +84,20 @@ export async function readLobbySnapshot(lobbyCode) {
   }
 }
 
-export async function joinLobbyOnServer(lobbyCode, player, { sessionToken = '' } = {}) {
+export async function joinLobbyOnServer(lobbyCode, player, {
+  sessionToken = '',
+  seenPromptIds = [],
+  blockedPromptIds = [],
+} = {}) {
   const normalizedCode = normalizeCode(lobbyCode);
   const payload = await requestJson(`/lobbies/${encodeURIComponent(normalizedCode)}/join`, {
     method: 'POST',
-    body: { player, sessionToken: String(sessionToken || '') },
+    body: {
+      player,
+      sessionToken: String(sessionToken || ''),
+      seenPromptIds,
+      blockedPromptIds,
+    },
   });
   return {
     lobby: payload?.lobby || null,

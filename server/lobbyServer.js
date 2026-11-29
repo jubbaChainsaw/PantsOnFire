@@ -373,6 +373,8 @@ app.post('/api/lobbies', createLobbyLimiter, async (req, res) => {
     hostName,
     maxPlayers,
     settings,
+    seenPromptIds: req.body?.seenPromptIds,
+    blockedPromptIds: req.body?.blockedPromptIds,
   });
   broadcastSnapshot(created.lobby.code, created.lobby);
   res.status(201).json({
@@ -396,7 +398,10 @@ app.post('/api/lobbies/:code/join', joinLobbyLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const incoming = req.body?.player || {};
   const sessionToken = String(req.body?.sessionToken || '');
-  const joined = await store.upsertPlayer(code, incoming, sessionToken);
+  const joined = await store.upsertPlayer(code, incoming, sessionToken, {
+    seenPromptIds: req.body?.seenPromptIds,
+    blockedPromptIds: req.body?.blockedPromptIds,
+  });
   if (joined.error === 'not-found') {
     res.status(404).json({ error: 'lobby-not-found' });
     return;

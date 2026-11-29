@@ -166,6 +166,8 @@ import {
   toGamePlayers,
 } from "./online/lobbyTransport";
 import { createVoicePartyTransport } from "./online/voicePartyTransport";
+import { createPromptHistoryStore } from "./prompts/promptHistoryStore";
+import { selectPromptFromOptions } from "./prompts/selectPromptFromOptions";
 
 const LOGO_SRC = "/assets/images/logo.png";
 const LOGO_18PLUS_SRC = "/assets/images/logo-18plus.png";
@@ -653,6 +655,7 @@ function setStored(key, value) {
   if (typeof window !== "undefined")
     window.localStorage.setItem(key, JSON.stringify(value));
 }
+const devicePromptHistory = createPromptHistoryStore();
 function getOrCreatePersistentClientId() {
   if (typeof window === "undefined")
     return `ocl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -958,7 +961,7 @@ function buildLocalRound(
   category,
   roundNumber,
   liarCount = 1,
-  recentPromptKeys = [],
+  promptHistory = {},
   selectedRoundTypeId = null,
   grillSettings = { micEnabled: true, ttsEnabled: true },
   adultMode = false,
@@ -968,6 +971,7 @@ function buildLocalRound(
     enabledReleaseChannels: {},
     releaseChannelsByPackId: {},
   },
+  currentGameIndex = 1,
 ) {
   const selectedRoundType = selectedRoundTypeId
     ? ROUND_TYPES[selectedRoundTypeId]
@@ -1041,12 +1045,12 @@ function buildLocalRound(
     ? promptOptions
     : promptOptions.filter((item) => !item.prompt?.adultOnly);
   if (!ageFilteredOptions.length) return null;
-  const filteredOptions = ageFilteredOptions.filter(
-    (item) => !recentPromptKeys.includes(item.key),
-  );
-  const selected = pickRandom(
-    filteredOptions.length ? filteredOptions : ageFilteredOptions,
-  );
+  const selected = selectPromptFromOptions(ageFilteredOptions, {
+    packId: effectiveCategory.id,
+    history: promptHistory,
+    currentGameIndex,
+  });
+  if (!selected?.prompt) return null;
   const liarIds = shuffle(players)
     .slice(0, Math.max(1, Math.min(liarCount, players.length - 1)))
     .map((p) => p.id);
@@ -7740,7 +7744,6 @@ export default function App() {
     }),
   );
   const [adminOpen, setAdminOpen] = useState(false);
-  const [recentPromptKeys, setRecentPromptKeys] = useState([]);
   const [copyState, setCopyState] = useState({
     home: COPY_BANK.home[0],
     setup: COPY_BANK.setup[0],
@@ -8625,6 +8628,15 @@ export default function App() {
           setScreen("final");
           return;
         }
+        if (snapshot.status === "started" && snapshot.startedRevision) {
+          devicePromptHistory.noteOnlineGame(String(snapshot.startedRevision));
+        }
+        if (
+          snapshot.status === "started" &&
+          typeof snapshot.activeRound?.promptKey === "string"
+        ) {
+          devicePromptHistory.recordSeen(snapshot.activeRound.promptKey);
+        }
         if (
           snapshot.status === "started" &&
           snapshot.activeRound &&
@@ -8635,6 +8647,7 @@ export default function App() {
             snapshot.startedRevision &&
             onlineStartedRevisionHandledRef.current !== snapshot.startedRevision
           ) {
+            devicePromptHistory.noteOnlineGame(String(snapshot.startedRevision));
             onlineStartedRevisionHandledRef.current = snapshot.startedRevision;
           }
           void syncOnlineRoundFromSnapshot(
@@ -8759,6 +8772,9 @@ export default function App() {
     const normalizedPhase =
       String(serverRound.phase || "").trim() || "host-intro";
     setRound(serverRound);
+    if (typeof serverRound.promptKey === "string") {
+      devicePromptHistory.recordSeen(serverRound.promptKey);
+    }
     setRoundNumber(serverRound.roundNumber || 1);
     setRevealIndex(0);
     setVotesByPlayerId(serverRound.votesByPlayerId || {});
@@ -9024,7 +9040,7 @@ export default function App() {
     setRoundTypeOptions([]);
     setCategoryOptions(options);
     setRound({ chooserId: resetPlayers[0]?.id, roundNumber: 1 });
-    setRecentPromptKeys([]);
+    devicePromptHistory.beginGame();
     setVotesByPlayerId({});
     setTally({});
     setRoundGains({});
@@ -9061,7 +9077,7 @@ export default function App() {
       category,
       roundNumber,
       liarCount,
-      recentPromptKeys.slice(-4),
+      devicePromptHistory.getHistoryMap(),
       selectedTypeForRound,
       grillSettings,
       adultMode,
@@ -9071,11 +9087,12 @@ export default function App() {
         enabledReleaseChannels: enabledPictureReleaseChannels,
         releaseChannelsByPackId: picturePackReleaseChannelsById,
       },
+      devicePromptHistory.getCurrentGameIndex(),
     );
     if (!built) return;
     setRound(built);
     setPreviousRoundType(built.roundTypeId);
-    setRecentPromptKeys((cur) => [...cur, built.promptKey]);
+    devicePromptHistory.recordSeen(built.promptKey);
     setRevealIndex(0);
     setVotesByPlayerId({});
     setOnlinePrivatePrompt(null);
@@ -9226,6 +9243,7 @@ export default function App() {
     let resolvedHostPlayer = hostPlayer;
     let sessionToken = "";
     try {
+      const promptHistoryPayload = devicePromptHistory.toLobbyPayload();
       const result = await createLobbyOnServer({
         hostName: host,
         hostPlayer,
@@ -9241,6 +9259,8 @@ export default function App() {
           allowFriendsJoinLobby: Boolean(allowFriendsJoinLobby),
           inviteUsernames: selectedFriendInviteUsernames,
         },
+        seenPromptIds: promptHistoryPayload.seenPromptIds,
+        blockedPromptIds: promptHistoryPayload.blockedPromptIds,
       });
       snapshot = result?.lobby || null;
       resolvedHostPlayer = result?.player || hostPlayer;
@@ -9414,8 +9434,11 @@ export default function App() {
     let resolvedPlayer = joiner;
     let sessionToken = "";
     try {
+      const promptHistoryPayload = devicePromptHistory.toLobbyPayload();
       const result = await joinLobbyOnServer(normalizedCode, joiner, {
         sessionToken: reclaimSessionToken,
+        seenPromptIds: promptHistoryPayload.seenPromptIds,
+        blockedPromptIds: promptHistoryPayload.blockedPromptIds,
       });
       nextSnapshot = result?.lobby || null;
       resolvedPlayer = result?.player || joiner;
@@ -9661,7 +9684,14 @@ export default function App() {
       if (startedPlayers.length) {
         setPlayers(toGamePlayers(startedPlayers));
       }
-      if (startedLobby.startedRevision) {
+      if (
+        startedLobby.startedRevision &&
+        onlineStartedRevisionHandledRef.current !==
+          String(startedLobby.startedRevision)
+      ) {
+        devicePromptHistory.noteOnlineGame(
+          String(startedLobby.startedRevision),
+        );
         onlineStartedRevisionHandledRef.current = String(
           startedLobby.startedRevision,
         );
@@ -9680,7 +9710,12 @@ export default function App() {
     }
     const synced = await onlineTransportRef.current?.syncSnapshot();
     if (synced?.activeRound) {
-      if (synced.startedRevision) {
+      if (
+        synced.startedRevision &&
+        onlineStartedRevisionHandledRef.current !==
+          String(synced.startedRevision)
+      ) {
+        devicePromptHistory.noteOnlineGame(String(synced.startedRevision));
         onlineStartedRevisionHandledRef.current = String(
           synced.startedRevision,
         );
@@ -9717,7 +9752,6 @@ export default function App() {
     setRoundGains({});
     setRoundBreakdown({});
     setImposterCaught(false);
-    setRecentPromptKeys([]);
     refreshCopy(["home", "onlineLobby"]);
     setOnlineLobbyMaxPlayers(MAX_PLAYERS);
     setOnlinePhasePending(false);
