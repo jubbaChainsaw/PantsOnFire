@@ -1,9 +1,33 @@
-import { createRequire } from 'node:module';
+export function buildRequiredPictureCredits(manifests) {
+  const credits = [];
+  const seen = new Set();
 
-const require = createRequire(import.meta.url);
-const { buildRequiredPictureCredits } = require('../../scripts/lib/pictureManifestLicense.cjs');
+  for (const manifest of manifests || []) {
+    if (manifest?.enabled === false) continue;
 
-export { buildRequiredPictureCredits };
+    for (const entry of manifest.entries || []) {
+      for (const key of ['sourceMain', 'sourceImposter']) {
+        const source = entry?.[key];
+        if (!source || source.attributionRequired !== true) continue;
+        if (!source.attributionText || !String(source.attributionText).trim()) continue;
+
+        const name = String(source.attributionText).trim();
+        const url = source.sourcePageUrl || source.licenseUrl || '';
+        const dedupeKey = `${name}|${url}`;
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+
+        credits.push({
+          name,
+          blurb: `${manifest.label} • ${source.license}`,
+          url,
+        });
+      }
+    }
+  }
+
+  return credits;
+}
 
 export function buildSettingsCreditItems(manifests, extraItems = []) {
   const required = buildRequiredPictureCredits(manifests);
