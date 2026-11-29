@@ -1,9 +1,12 @@
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const require = createRequire(import.meta.url);
 const {
@@ -170,6 +173,66 @@ test('collectEntryProblems does not flag Gordon Setter Dog Portrait as Gordon Ra
   const denyHits = problems.filter((problem) => /\bgordon\b/i.test(problem));
   assert.equal(denyHits.length, 0);
   assert.ok(Array.isArray(RIGHTS_DENYLIST));
+});
+
+test('bare title Pop Star Portrait is not a denylist hit', () => {
+  const problems = collectEntryProblems(validEntry({ main: 'Pop Star Portrait' }), 0, {});
+  const denyHits = problems.filter((problem) => /denylist/i.test(problem));
+  assert.deepEqual(denyHits, []);
+  assert.deepEqual(problems, []);
+});
+
+test('attribution text Wax figure of Rihanna is flagged', () => {
+  const problems = collectSourceProblems(
+    validSource({ attributionText: 'Wax figure of Rihanna' }),
+    'sourceMain'
+  );
+  assert.ok(problems.length > 0);
+  assert.ok(
+    problems.some((problem) => /denylist match \(rihanna\): living-celebrity/i.test(problem)),
+    `expected Rihanna denylist hit, got: ${JSON.stringify(problems)}`
+  );
+});
+
+test('retired title Cristiano Ronaldo Bronze Statue is flagged', () => {
+  const problems = collectEntryProblems(
+    validEntry({ imposter: 'Cristiano Ronaldo Bronze Statue' }),
+    0,
+    {}
+  );
+  assert.ok(problems.length > 0);
+  assert.ok(
+    problems.some((problem) => /denylist match \(cristiano-ronaldo\): living-celebrity/i.test(problem)),
+    `expected Ronaldo denylist hit, got: ${JSON.stringify(problems)}`
+  );
+});
+
+test('retired title Albert Einstein Forest Artwork is flagged', () => {
+  const problems = collectEntryProblems(validEntry({ main: 'Albert Einstein Forest Artwork' }), 0, {});
+  assert.ok(problems.length > 0);
+  assert.ok(
+    problems.some((problem) => /denylist match \(einstein\): estate-controlled/i.test(problem)),
+    `expected Einstein denylist hit, got: ${JSON.stringify(problems)}`
+  );
+});
+
+test('core-v1 celebrities-05, celebrities-03, and celebrities-10 pass collectEntryProblems with files', () => {
+  const manifest = JSON.parse(
+    readFileSync(
+      path.join(repoRoot, 'public/assets/graphic-packs/picture/core-v1/manifest.json'),
+      'utf8'
+    )
+  );
+  for (const entryId of ['celebrities-05', 'celebrities-03', 'celebrities-10']) {
+    const index = manifest.entries.findIndex((entry) => entry.entryId === entryId);
+    assert.ok(index >= 0, `missing entry ${entryId}`);
+    const problems = collectEntryProblems(manifest.entries[index], index, {
+      repoRoot,
+      checkFiles: true,
+      basePath: manifest.basePath,
+    });
+    assert.deepEqual(problems, [], `${entryId}: ${JSON.stringify(problems, null, 2)}`);
+  }
 });
 
 test('lintManifest reports missing sourceMain when checkFiles is false', () => {
