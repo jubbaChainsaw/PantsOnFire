@@ -564,14 +564,6 @@ app.post('/api/lobbies/:code/start', async (req, res) => {
     res.status(401).json({ error: 'session-token-expired' });
     return;
   }
-  if (result.error === 'round-type-unavailable') {
-    res.status(409).json({ error: 'round-type-unavailable' });
-    return;
-  }
-  if (result.error === 'round-generation-failed') {
-    res.status(500).json({ error: 'round-generation-failed' });
-    return;
-  }
   if (result.error === 'lock-timeout') {
     res.status(503).json({ error: 'lobby-busy' });
     return;
@@ -746,10 +738,6 @@ app.post('/api/lobbies/:code/rounds/next', async (req, res) => {
     res.status(401).json({ error: 'session-token-expired' });
     return;
   }
-  if (result.error === 'round-type-unavailable') {
-    res.status(409).json({ error: 'round-type-unavailable' });
-    return;
-  }
   if (result.error === 'round-generation-failed') {
     res.status(500).json({ error: 'round-generation-failed' });
     return;
@@ -853,10 +841,6 @@ app.post('/api/lobbies/:code/round/votes', async (req, res) => {
   }
   if (result.error === 'vote-target-invalid') {
     res.status(409).json({ error: 'invalid-vote-target' });
-    return;
-  }
-  if (result.error === 'vote-already-cast') {
-    res.status(409).json({ error: 'vote-already-cast' });
     return;
   }
   if (result.error === 'voting-not-active') {
