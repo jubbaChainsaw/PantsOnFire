@@ -1,0 +1,2010 @@
+{
+  "subjects": [
+    {
+      "entryId": "sb-dinosaur",
+      "slot": "subject",
+      "noun": "dinosaur",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-penguin",
+      "slot": "subject",
+      "noun": "penguin",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-octopus",
+      "slot": "subject",
+      "noun": "octopus",
+      "article": "an",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-robot",
+      "slot": "subject",
+      "noun": "robot",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-gnome",
+      "slot": "subject",
+      "noun": "garden gnome",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-sloth",
+      "slot": "subject",
+      "noun": "sloth",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-goose",
+      "slot": "subject",
+      "noun": "goose",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-flamingo",
+      "slot": "subject",
+      "noun": "flamingo",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-tortoise",
+      "slot": "subject",
+      "noun": "tortoise",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-snowman",
+      "slot": "subject",
+      "noun": "snowman",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-cactus",
+      "slot": "subject",
+      "noun": "cactus",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-owl",
+      "slot": "subject",
+      "noun": "owl",
+      "article": "an",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-llama",
+      "slot": "subject",
+      "noun": "llama",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-crab",
+      "slot": "subject",
+      "noun": "crab",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-frog",
+      "slot": "subject",
+      "noun": "frog",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-cat",
+      "slot": "subject",
+      "noun": "cat",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-fish",
+      "slot": "subject",
+      "noun": "fish",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-mouse",
+      "slot": "subject",
+      "noun": "mouse",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-elephant",
+      "slot": "subject",
+      "noun": "elephant",
+      "article": "an",
+      "sizeClass": "large",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-bear",
+      "slot": "subject",
+      "noun": "bear",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-fox",
+      "slot": "subject",
+      "noun": "fox",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-rabbit",
+      "slot": "subject",
+      "noun": "rabbit",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-duck",
+      "slot": "subject",
+      "noun": "duck",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-snail",
+      "slot": "subject",
+      "noun": "snail",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-bee",
+      "slot": "subject",
+      "noun": "bee",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-whale",
+      "slot": "subject",
+      "noun": "whale",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-parrot",
+      "slot": "subject",
+      "noun": "parrot",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-hedgehog",
+      "slot": "subject",
+      "noun": "hedgehog",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-seal",
+      "slot": "subject",
+      "noun": "seal",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    },
+    {
+      "entryId": "sb-panda",
+      "slot": "subject",
+      "noun": "panda",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      }
+    }
+  ],
+  "containers": [
+    {
+      "entryId": "ct-custard",
+      "slot": "container",
+      "noun": "bowl of custard",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-custard-front.png"
+    },
+    {
+      "entryId": "ct-bathtub",
+      "slot": "container",
+      "noun": "bathtub",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "normality": 2,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-bathtub-front.png"
+    },
+    {
+      "entryId": "ct-trolley",
+      "slot": "container",
+      "noun": "shopping trolley",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-trolley-front.png"
+    },
+    {
+      "entryId": "ct-teacup",
+      "slot": "container",
+      "noun": "teacup",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small"
+      ],
+      "tags": [
+        "hot"
+      ],
+      "incompatibleTags": [],
+      "normality": 2,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-teacup-front.png"
+    },
+    {
+      "entryId": "ct-boot",
+      "slot": "container",
+      "noun": "wellington boot",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "normality": 0,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-boot-front.png"
+    },
+    {
+      "entryId": "ct-barrow",
+      "slot": "container",
+      "noun": "wheelbarrow",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-barrow-front.png"
+    },
+    {
+      "entryId": "ct-pool",
+      "slot": "container",
+      "noun": "paddling pool",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-pool-front.png"
+    },
+    {
+      "entryId": "ct-shoe",
+      "slot": "container",
+      "noun": "giant shoe",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 0,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-shoe-front.png"
+    },
+    {
+      "entryId": "ct-box",
+      "slot": "container",
+      "noun": "cardboard box",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 2,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-box-front.png"
+    },
+    {
+      "entryId": "ct-basket",
+      "slot": "container",
+      "noun": "balloon basket",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 0,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-basket-front.png"
+    },
+    {
+      "entryId": "ct-pot",
+      "slot": "container",
+      "noun": "flowerpot",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 2,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-pot-front.png"
+    },
+    {
+      "entryId": "ct-bucket",
+      "slot": "container",
+      "noun": "bucket",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-bucket-front.png"
+    },
+    {
+      "entryId": "ct-nest",
+      "slot": "container",
+      "noun": "nest",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-nest-front.png"
+    },
+    {
+      "entryId": "ct-case",
+      "slot": "container",
+      "noun": "suitcase",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-case-front.png"
+    },
+    {
+      "entryId": "ct-canoe",
+      "slot": "container",
+      "noun": "canoe",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "medium",
+        "large"
+      ],
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-canoe-front.png"
+    },
+    {
+      "entryId": "ct-hammock",
+      "slot": "container",
+      "noun": "hammock",
+      "article": "a",
+      "relation": "lying in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-hammock-front.png"
+    },
+    {
+      "entryId": "ct-tank",
+      "slot": "container",
+      "noun": "fish tank",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "normality": 0,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-tank-front.png"
+    },
+    {
+      "entryId": "ct-picnic",
+      "slot": "container",
+      "noun": "picnic basket",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "normality": 2,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-picnic-front.png"
+    },
+    {
+      "entryId": "ct-pan",
+      "slot": "container",
+      "noun": "saucepan",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "tags": [
+        "hot"
+      ],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-pan-front.png"
+    },
+    {
+      "entryId": "ct-tub",
+      "slot": "container",
+      "noun": "wooden tub",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "tags": [],
+      "incompatibleTags": [],
+      "normality": 1,
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-tub-front.png"
+    }
+  ],
+  "headwear": [
+    {
+      "entryId": "hw-top-hat",
+      "slot": "headwear",
+      "noun": "top hat",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-crown",
+      "slot": "headwear",
+      "noun": "crown",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-cone",
+      "slot": "headwear",
+      "noun": "traffic cone",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-party",
+      "slot": "headwear",
+      "noun": "party hat",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-cosy",
+      "slot": "headwear",
+      "noun": "tea cosy",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-sun",
+      "slot": "headwear",
+      "noun": "sun hat",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-bobble",
+      "slot": "headwear",
+      "noun": "bobble hat",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-chef",
+      "slot": "headwear",
+      "noun": "chef hat",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-swim",
+      "slot": "headwear",
+      "noun": "swimming cap",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-flowers",
+      "slot": "headwear",
+      "noun": "flower crown",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-beret",
+      "slot": "headwear",
+      "noun": "beret",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-lamp",
+      "slot": "headwear",
+      "noun": "lampshade",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-colander",
+      "slot": "headwear",
+      "noun": "colander",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-boat",
+      "slot": "headwear",
+      "noun": "paper boat",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-propeller",
+      "slot": "headwear",
+      "noun": "propeller cap",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-nightcap",
+      "slot": "headwear",
+      "noun": "nightcap",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-hardhat",
+      "slot": "headwear",
+      "noun": "hard hat",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-bowler",
+      "slot": "headwear",
+      "noun": "bowler hat",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-mortar",
+      "slot": "headwear",
+      "noun": "mortarboard",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    },
+    {
+      "entryId": "hw-shower",
+      "slot": "headwear",
+      "noun": "shower cap",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4
+    }
+  ],
+  "held": [
+    {
+      "entryId": "hd-trumpet",
+      "slot": "held",
+      "noun": "trumpet",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-duck",
+      "slot": "held",
+      "noun": "rubber duck",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-balloon",
+      "slot": "held",
+      "noun": "balloon",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-baguette",
+      "slot": "held",
+      "noun": "baguette",
+      "article": "a",
+      "normality": 1,
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-can",
+      "slot": "held",
+      "noun": "watering can",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-kite",
+      "slot": "held",
+      "noun": "kite",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-brolly",
+      "slot": "held",
+      "noun": "umbrella",
+      "article": "an",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-duster",
+      "slot": "held",
+      "noun": "feather duster",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-spoon",
+      "slot": "held",
+      "noun": "giant spoon",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-lolly",
+      "slot": "held",
+      "noun": "lollipop",
+      "article": "a",
+      "normality": 0,
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-brush",
+      "slot": "held",
+      "noun": "toothbrush",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-racket",
+      "slot": "held",
+      "noun": "tennis racket",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-book",
+      "slot": "held",
+      "noun": "book",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-flower",
+      "slot": "held",
+      "noun": "flower",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-lantern",
+      "slot": "held",
+      "noun": "lantern",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-mug",
+      "slot": "held",
+      "noun": "mug",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-maraca",
+      "slot": "held",
+      "noun": "maraca",
+      "article": "a",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-scope",
+      "slot": "held",
+      "noun": "telescope",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-pillow",
+      "slot": "held",
+      "noun": "pillow",
+      "article": "a",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    },
+    {
+      "entryId": "hd-broom",
+      "slot": "held",
+      "noun": "broom",
+      "article": "a",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32
+    }
+  ],
+  "backgrounds": [
+    {
+      "entryId": "bg-moon",
+      "slot": "background",
+      "scenePhrase": "on the Moon",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-beach",
+      "slot": "background",
+      "scenePhrase": "at the beach",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-carpark",
+      "slot": "background",
+      "scenePhrase": "in a car park",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-library",
+      "slot": "background",
+      "scenePhrase": "in a library",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-bowling",
+      "slot": "background",
+      "scenePhrase": "in a bowling alley",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-forest",
+      "slot": "background",
+      "scenePhrase": "in a snowy forest",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-kitchen",
+      "slot": "background",
+      "scenePhrase": "in a kitchen",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-jungle",
+      "slot": "background",
+      "scenePhrase": "in a jungle",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-snow",
+      "slot": "background",
+      "scenePhrase": "on a snowfield",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-courtyard",
+      "slot": "background",
+      "scenePhrase": "in a castle courtyard",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-sea",
+      "slot": "background",
+      "scenePhrase": "under the sea",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": []
+    },
+    {
+      "entryId": "bg-picnic",
+      "slot": "background",
+      "scenePhrase": "at a picnic",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": []
+    }
+  ]
+}
