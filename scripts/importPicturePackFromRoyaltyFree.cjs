@@ -2,6 +2,12 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const {
+  buildAttributionFromProvider,
+  buildQueryCandidates,
+  isNasaLogoCandidate,
+} = require('./lib/pictureImporterAttribution.cjs');
+const { collectSourceProblems, lintManifest } = require('./lib/pictureManifestLicense.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const picturePacksRoot = path.join(repoRoot, 'public', 'assets', 'graphic-packs', 'picture');
@@ -31,7 +37,7 @@ function usage() {
   console.log('  --spec <path>                  JSON spec describing prompt pairs to import');
   console.log('');
   console.log('Options:');
-  console.log('  --provider <pexels|pixabay>    Source provider (default: pexels)');
+  console.log('  --provider <pexels|pixabay|wikimedia|nasa>  Source provider (default: pexels)');
   console.log('  --api-key <key>                API key (or use env vars PEXELS_API_KEY / PIXABAY_API_KEY)');
   console.log('  --fallback-provider <provider> Fallback provider when the primary returns no matches');
   console.log('  --fallback-api-key <key>       API key for fallback provider');
@@ -47,6 +53,8 @@ function usage() {
   console.log('Examples:');
   console.log('  PEXELS_API_KEY=... npm run dlc:import-picture-pack -- --spec tools/royalty-free-import-template/picture-import.spec.example.json');
   console.log('  PIXABAY_API_KEY=... npm run dlc:import-picture-pack -- --provider pixabay --spec ./my-pack-spec.json --pack-id city-pack-v1');
+  console.log('  npm run dlc:import-picture-pack -- --provider wikimedia --spec ./my-pack-spec.json');
+  console.log('  npm run dlc:import-picture-pack -- --provider nasa --spec ./my-pack-spec.json');
 }
 
 function parseArgs(argv) {
@@ -142,6 +150,9 @@ function readLocalApiKeys() {
 }
 
 const LOCAL_API_KEYS = readLocalApiKeys();
+const SUPPORTED_SEARCH_PROVIDERS = ['pexels', 'pixabay', 'wikimedia', 'nasa'];
+const KEYED_PROVIDERS = new Set(['pexels', 'pixabay']);
+const IMPORT_USER_AGENT = 'PantsOnFirePictureImporter/1.0 (Flash Frame picture-pack import; https://commons.wikimedia.org/wiki/Commons:API)';
 
 function resolveApiKey(provider, cliKey) {
   if (cliKey) return cliKey;
@@ -152,6 +163,66 @@ function resolveApiKey(provider, cliKey) {
     return process.env.PIXABAY_API_KEY || String(LOCAL_API_KEYS.pixabayApiKey || '').trim();
   }
   return '';
+}
+
+function assertSupportedProvider(provider, label) {
+  if (!SUPPORTED_SEARCH_PROVIDERS.includes(provider)) {
+    throw new Error(`Unsupported ${label} "${provider}". Use "pexels", "pixabay", "wikimedia", or "nasa".`);
+  }
+}
+
+function apiKeyForProvider(provider, cliKey, label, flag) {
+  if (!KEYED_PROVIDERS.has(provider)) return '';
+  const apiKey = resolveApiKey(provider, cliKey);
+  if (!apiKey) {
+    const envVar = provider === 'pexels' ? 'PEXELS_API_KEY' : 'PIXABAY_API_KEY';
+    throw new Error(`Missing ${label}. Provide ${flag} or set ${envVar}.`);
+  }
+  return apiKey;
+}
+
+function inferManualProvider(licenseType) {
+  switch (licenseType) {
+    case 'pexels':
+      return 'pexels';
+    case 'pixabay':
+      return 'pixabay';
+    case 'unsplash':
+      return 'unsplash';
+    case 'nasa':
+      return 'nasa';
+    case 'smithsonian-cc0':
+      return 'smithsonian';
+    case 'cc0':
+    case 'public-domain':
+    case 'cc-by':
+    case 'cc-by-sa':
+      return 'wikimedia';
+    default:
+      throw new Error(`Unsupported manual licenseType "${licenseType || ''}". Set provider explicitly.`);
+  }
+}
+
+function normalizeManualSource(source, label) {
+  if (source == null || source === '') return null;
+  if (typeof source !== 'object' || Array.isArray(source)) {
+    throw new Error(`${label} must be an object`);
+  }
+  const pageUrl = String(source.pageUrl || source.sourcePageUrl || source.url || '').trim();
+  const fileUrl = String(source.fileUrl || source.downloadUrl || '').trim();
+  const licenseType = String(source.licenseType || '').trim();
+  const contributor = String(source.contributor || source.artist || source.photographer || '').trim();
+  if (!pageUrl || !fileUrl || !licenseType || !contributor) {
+    throw new Error(`${label} requires a page URL, file URL, licenseType, and contributor`);
+  }
+  return {
+    ...source,
+    provider: source.provider ? String(source.provider).trim().toLowerCase() : '',
+    pageUrl,
+    fileUrl,
+    licenseType,
+    contributor,
+  };
 }
 
 function readSpec(specPath) {
@@ -220,6 +291,8 @@ function validateAndNormalizeSpec(spec, options) {
       imposterQuery: String(entry.imposterQuery || imposter).trim(),
       previewLabel: String(entry.previewLabel || previewLabelTemplate).trim(),
       adultOnly: Boolean(entry.adultOnly),
+      mainSource: normalizeManualSource(entry.mainSource, `entries[${index}].mainSource`),
+      imposterSource: normalizeManualSource(entry.imposterSource, `entries[${index}].imposterSource`),
     };
   });
 
@@ -302,10 +375,30 @@ async function fetchJson(url, init, options = {}) {
   throw new Error('Unreachable fetch state');
 }
 
+function attributionFromSearch(provider, raw) {
+  try {
+    return buildAttributionFromProvider(provider, raw);
+  } catch (error) {
+    if (/license/i.test(String(error?.message || error))) return null;
+    throw error;
+  }
+}
+
+function usableAttribution(provider, raw) {
+  const attribution = attributionFromSearch(provider, raw);
+  if (!attribution) return null;
+  if (collectSourceProblems(attribution, provider).length > 0) return null;
+  return attribution;
+}
+
 async function searchPexels(query, apiKey, usedIds) {
   const endpoint = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=25&orientation=landscape`;
   const payload = await fetchJson(endpoint, {
-    headers: { Authorization: apiKey },
+    headers: {
+      Authorization: apiKey,
+      'User-Agent': IMPORT_USER_AGENT,
+      Accept: 'application/json',
+    },
   });
 
   const candidates = Array.isArray(payload?.photos) ? payload.photos : [];
@@ -314,19 +407,13 @@ async function searchPexels(query, apiKey, usedIds) {
     if (usedIds.has(sourceId)) continue;
     const downloadUrl = photo?.src?.large2x || photo?.src?.large || photo?.src?.original;
     if (!downloadUrl) continue;
+    const attribution = usableAttribution('pexels', photo);
+    if (!attribution) continue;
     return {
       sourceId,
       downloadUrl,
-      sourcePageUrl: photo.url || '',
-      attribution: {
-        provider: 'pexels',
-        providerId: String(photo.id || ''),
-        photographer: photo.photographer || '',
-        photographerUrl: photo.photographer_url || '',
-        sourcePageUrl: photo.url || '',
-        license: 'Pexels License',
-        licenseUrl: 'https://www.pexels.com/license/',
-      },
+      sourcePageUrl: attribution.sourcePageUrl,
+      attribution,
     };
   }
   return null;
@@ -341,19 +428,138 @@ async function searchPixabay(query, apiKey, usedIds, allowAdult) {
     if (usedIds.has(sourceId)) continue;
     const downloadUrl = hit?.largeImageURL || hit?.webformatURL || hit?.previewURL;
     if (!downloadUrl) continue;
+    const attribution = usableAttribution('pixabay', hit);
+    if (!attribution) continue;
     return {
       sourceId,
       downloadUrl,
-      sourcePageUrl: hit.pageURL || '',
-      attribution: {
-        provider: 'pixabay',
-        providerId: String(hit.id || ''),
-        contributor: hit.user || '',
-        contributorProfile: hit.user_id ? `https://pixabay.com/users/${hit.user}-${hit.user_id}/` : '',
-        sourcePageUrl: hit.pageURL || '',
-        license: 'Pixabay Content License',
-        licenseUrl: 'https://pixabay.com/service/license-summary/',
-      },
+      sourcePageUrl: attribution.sourcePageUrl,
+      attribution,
+    };
+  }
+  return null;
+}
+
+function jsonHeaders() {
+  return {
+    'User-Agent': IMPORT_USER_AGENT,
+    Accept: 'application/json',
+  };
+}
+
+function extMetaValue(info, key) {
+  const entry = info?.extmetadata?.[key];
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry;
+  return entry.value || '';
+}
+
+function commonsPages(payload) {
+  const pages = payload?.query?.pages;
+  if (Array.isArray(pages)) return pages;
+  if (pages && typeof pages === 'object') return Object.values(pages);
+  return [];
+}
+
+function isImportableRaster(mime, url) {
+  const normalized = String(mime || '').toLowerCase();
+  if (['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(normalized)) return true;
+  if (normalized) return false;
+  return /\.(jpe?g|png|webp)(?:$|\?)/i.test(String(url || ''));
+}
+
+async function searchWikimedia(query, usedIds) {
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    generator: 'search',
+    gsrsearch: `${query} filetype:bitmap`,
+    gsrnamespace: '6',
+    gsrlimit: '20',
+    prop: 'imageinfo',
+    iiprop: 'url|size|mime|extmetadata',
+    iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription|ObjectName',
+    iiurlwidth: '1280',
+  });
+  const endpoint = `https://commons.wikimedia.org/w/api.php?${params.toString()}`;
+  const payload = await fetchJson(endpoint, { headers: jsonHeaders() });
+  for (const page of commonsPages(payload)) {
+    const sourceId = `wikimedia:${page.pageid || page.title || ''}`;
+    if (!page.title || usedIds.has(sourceId)) continue;
+    const info = Array.isArray(page.imageinfo) ? page.imageinfo[0] : null;
+    if (!info) continue;
+    const downloadUrl = info.thumburl || info.url;
+    if (!downloadUrl || !isImportableRaster(info.mime, downloadUrl)) continue;
+    const attribution = usableAttribution('wikimedia', {
+      title: page.title,
+      pageId: page.pageid,
+      artist: extMetaValue(info, 'Artist') || extMetaValue(info, 'Credit'),
+      descriptionUrl: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title).replace(/%3A/g, ':')}`,
+      licenseShortName: extMetaValue(info, 'LicenseShortName'),
+      licenseUrl: extMetaValue(info, 'LicenseUrl'),
+      objectName: extMetaValue(info, 'ObjectName'),
+    });
+    if (!attribution) continue;
+    return {
+      sourceId,
+      downloadUrl,
+      sourcePageUrl: attribution.sourcePageUrl,
+      attribution,
+    };
+  }
+  return null;
+}
+
+function nasaDownloadUrl(files, fallbackUrl) {
+  const list = Array.isArray(files) ? files.filter((file) => typeof file === 'string') : [];
+  const ranked = ['~medium.jpg', '~medium.jpeg', '~large.jpg', '~large.jpeg', '~orig.jpg', '~orig.jpeg', '~small.jpg', '~small.jpeg', '.png', '.webp'];
+  for (const marker of ranked) {
+    const match = list.find((file) => file.toLowerCase().includes(marker) && !/thumb|metadata\.json/i.test(file));
+    if (match) return match;
+  }
+  const image = list.find((file) => /\.(jpe?g|png|webp)(?:$|\?)/i.test(file) && !/thumb|metadata\.json/i.test(file));
+  return image || fallbackUrl || '';
+}
+
+async function searchNasa(query, usedIds) {
+  const params = new URLSearchParams({
+    q: query,
+    media_type: 'image',
+    page_size: '20',
+  });
+  const endpoint = `https://images-api.nasa.gov/search?${params.toString()}`;
+  const payload = await fetchJson(endpoint, { headers: jsonHeaders() });
+  const items = Array.isArray(payload?.collection?.items) ? payload.collection.items : [];
+  for (const item of items) {
+    const data = item?.data?.[0] || {};
+    if (data.media_type && data.media_type !== 'image') continue;
+    if (isNasaLogoCandidate(data)) continue;
+    const nasaId = String(data.nasa_id || '').trim();
+    if (!nasaId) continue;
+    const sourceId = `nasa:${nasaId}`;
+    if (usedIds.has(sourceId)) continue;
+    const attribution = usableAttribution('nasa', data);
+    if (!attribution) continue;
+    let downloadUrl = '';
+    if (item.href) {
+      try {
+        const files = await fetchJson(item.href, { headers: jsonHeaders() });
+        downloadUrl = nasaDownloadUrl(files);
+      } catch (error) {
+        console.warn(`[importPicturePackFromRoyaltyFree] NASA asset lookup failed for ${nasaId}: ${error.message}`);
+      }
+    }
+    if (!downloadUrl) {
+      const preview = Array.isArray(item.links) ? item.links.find((link) => link?.render === 'image' && link.href) : null;
+      downloadUrl = preview?.href || '';
+    }
+    if (!downloadUrl || /~thumb\./i.test(downloadUrl)) continue;
+    return {
+      sourceId,
+      downloadUrl,
+      sourcePageUrl: attribution.sourcePageUrl,
+      attribution,
     };
   }
   return null;
@@ -366,57 +572,13 @@ async function findRemoteImage({ provider, apiKey, query, usedIds, allowAdult })
   if (provider === 'pixabay') {
     return searchPixabay(query, apiKey, usedIds, allowAdult);
   }
+  if (provider === 'wikimedia') {
+    return searchWikimedia(query, usedIds);
+  }
+  if (provider === 'nasa') {
+    return searchNasa(query, usedIds);
+  }
   throw new Error(`Unsupported provider: ${provider}`);
-}
-
-function normalizeSearchQuery(value) {
-  return String(value || '')
-    .replace(/[\/_]+/g, ' ')
-    .replace(/[^\w\s,-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function pushUnique(values, candidate) {
-  const normalized = normalizeSearchQuery(candidate);
-  if (!normalized) return;
-  if (!values.includes(normalized)) values.push(normalized);
-}
-
-function buildQueryCandidates(primaryQuery, { groupId = '', fallbackValue = '' } = {}) {
-  const candidates = [];
-  const normalizedPrimary = normalizeSearchQuery(primaryQuery);
-  const normalizedFallback = normalizeSearchQuery(fallbackValue);
-  const commaTrimmed = normalizedPrimary.split(',')[0].trim();
-
-  pushUnique(candidates, normalizedPrimary);
-  pushUnique(candidates, commaTrimmed);
-  pushUnique(candidates, normalizedFallback);
-
-  const words = commaTrimmed.split(' ').filter(Boolean);
-  if (words.length === 2) {
-    pushUnique(candidates, `${commaTrimmed} portrait`);
-    pushUnique(candidates, `${commaTrimmed} person`);
-  }
-
-  if (groupId === 'celebrities') {
-    pushUnique(candidates, `${commaTrimmed} celebrity`);
-    pushUnique(candidates, `${commaTrimmed} red carpet`);
-    pushUnique(candidates, 'celebrity portrait');
-  } else if (groupId === 'places') {
-    pushUnique(candidates, `${commaTrimmed} landmark`);
-    pushUnique(candidates, `${commaTrimmed} skyline`);
-  } else if (groupId === 'animals') {
-    pushUnique(candidates, `${commaTrimmed} wildlife`);
-    pushUnique(candidates, `${commaTrimmed} animal`);
-  } else if (groupId === 'foods') {
-    pushUnique(candidates, `${commaTrimmed} food`);
-    pushUnique(candidates, `${commaTrimmed} dish`);
-  }
-
-  pushUnique(candidates, `${commaTrimmed} photo`);
-
-  return candidates;
 }
 
 async function findRemoteImageWithFallback({
@@ -501,13 +663,105 @@ async function findRemoteImageAcrossProviders({
 }
 
 async function downloadBinary(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent': IMPORT_USER_AGENT,
+      Accept: 'image/avif,image/webp,image/apng,image/*,*/*',
+    },
+  });
   if (!response.ok) {
     throw new Error(`Failed to download ${url}: HTTP ${response.status}`);
   }
   const buffer = Buffer.from(await response.arrayBuffer());
   const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   return { buffer, contentType };
+}
+
+function manualRemote(entry, role) {
+  const manual = role === 'main' ? entry.mainSource : entry.imposterSource;
+  if (!manual) return null;
+  const provider = manual.provider || inferManualProvider(manual.licenseType);
+  const attribution = buildAttributionFromProvider(provider, {
+    ...manual,
+    id: manual.providerId || manual.id,
+    providerId: manual.providerId || manual.id,
+    photographer: manual.contributor,
+    photographer_url: manual.contributorProfile || manual.profileUrl || '',
+    user: manual.contributor,
+    pageURL: manual.pageUrl,
+    url: manual.pageUrl,
+    sourcePageUrl: manual.pageUrl,
+    pageUrl: manual.pageUrl,
+    artist: manual.artist || manual.contributor,
+    descriptionUrl: manual.pageUrl,
+    title: manual.title || manual.providerId || '',
+    licenseShortName: manual.licenseShortName || manual.license || manual.licenseType || '',
+    nasa_id: manual.nasa_id || manual.providerId || manual.id,
+    credit: manual.credit || manual.attributionText || manual.contributor,
+  });
+  const label = role === 'main' ? 'sourceMain' : 'sourceImposter';
+  const problems = collectSourceProblems(attribution, label, {
+    main: entry.main,
+    imposter: entry.imposter,
+    hint: entry.hint,
+  });
+  if (problems.length > 0) {
+    throw new Error(`Invalid ${label} for ${entry.entryId}:\n- ${problems.join('\n- ')}`);
+  }
+  return {
+    remote: {
+      sourceId: `${provider}:manual:${attribution.providerId}`,
+      downloadUrl: manual.fileUrl,
+      sourcePageUrl: attribution.sourcePageUrl,
+      attribution,
+    },
+    selectedQuery: manual.pageUrl,
+    usedRelaxedDedup: false,
+    provider,
+  };
+}
+
+async function resolvePictureSide({
+  entry,
+  role,
+  query,
+  fallbackValue,
+  providerCandidates,
+  usedIds,
+  allowAdult,
+  relaxedUsedIds,
+}) {
+  const manualResult = manualRemote(entry, role);
+  if (manualResult) return manualResult;
+
+  const queryCandidates = buildQueryCandidates(query, {
+    groupId: entry.groupId,
+    fallbackValue,
+  });
+  const result = await findRemoteImageAcrossProviders({
+    providerCandidates,
+    queryCandidates,
+    usedIds,
+    allowAdult,
+    relaxedUsedIds,
+  });
+  if (!result) {
+    throw new Error(
+      `No image results found for ${role} query "${query}" (entry ${entry.entryId}). Tried providers [${providerCandidates
+        .map((candidate) => candidate.provider)
+        .join(', ')}], queries [${queryCandidates.join(', ')}]`
+    );
+  }
+  const label = role === 'main' ? 'sourceMain' : 'sourceImposter';
+  const problems = collectSourceProblems(result.remote.attribution, label, {
+    main: entry.main,
+    imposter: entry.imposter,
+    hint: entry.hint,
+  });
+  if (problems.length > 0) {
+    throw new Error(`Invalid ${label} for ${entry.entryId}:\n- ${problems.join('\n- ')}`);
+  }
+  return result;
 }
 
 function runNodeScript(scriptPath) {
@@ -540,28 +794,16 @@ async function main() {
     process.exit(1);
   }
 
-  if (!['pexels', 'pixabay'].includes(options.provider)) {
-    throw new Error(`Unsupported provider "${options.provider}". Use "pexels" or "pixabay".`);
-  }
-  if (options.fallbackProvider && !['pexels', 'pixabay'].includes(options.fallbackProvider)) {
-    throw new Error(`Unsupported fallback provider "${options.fallbackProvider}". Use "pexels" or "pixabay".`);
-  }
+  assertSupportedProvider(options.provider, 'provider');
+  if (options.fallbackProvider) assertSupportedProvider(options.fallbackProvider, 'fallback provider');
   if (options.fallbackProvider && options.fallbackProvider === options.provider) {
     throw new Error('Fallback provider must differ from primary provider.');
   }
 
-  const apiKey = resolveApiKey(options.provider, options.apiKey);
-  if (!apiKey) {
-    const envVar = options.provider === 'pexels' ? 'PEXELS_API_KEY' : 'PIXABAY_API_KEY';
-    throw new Error(`Missing API key. Provide --api-key or set ${envVar}.`);
-  }
+  const apiKey = apiKeyForProvider(options.provider, options.apiKey, 'API key', '--api-key');
   const fallbackApiKey = options.fallbackProvider
-    ? resolveApiKey(options.fallbackProvider, options.fallbackApiKey)
+    ? apiKeyForProvider(options.fallbackProvider, options.fallbackApiKey, 'fallback API key', '--fallback-api-key')
     : '';
-  if (options.fallbackProvider && !fallbackApiKey) {
-    const envVar = options.fallbackProvider === 'pexels' ? 'PEXELS_API_KEY' : 'PIXABAY_API_KEY';
-    throw new Error(`Missing fallback API key. Provide --fallback-api-key or set ${envVar}.`);
-  }
 
   const { parsed: spec, absolutePath: specAbsolutePath } = readSpec(options.specPath);
   const normalized = validateAndNormalizeSpec(spec, options);
@@ -600,40 +842,28 @@ async function main() {
     const entry = normalized.entries[i];
     console.log(`- [${i + 1}/${normalized.entries.length}] ${entry.entryId}`);
 
-    const mainQueryCandidates = buildQueryCandidates(entry.mainQuery, {
-      groupId: entry.groupId,
+    const mainResult = await resolvePictureSide({
+      entry,
+      role: 'main',
+      query: entry.mainQuery,
       fallbackValue: entry.main,
-    });
-    const mainResult = await findRemoteImageAcrossProviders({
       providerCandidates,
-      queryCandidates: mainQueryCandidates,
       usedIds: usedSourceIds,
       allowAdult: options.allowAdult,
     });
-    if (!mainResult) {
-      throw new Error(
-        `No image results found for mainQuery "${entry.mainQuery}" (entry ${entry.entryId}). Tried providers [${providerCandidates.map((candidate) => candidate.provider).join(', ')}], queries [${mainQueryCandidates.join(', ')}]`
-      );
-    }
     const mainRemote = mainResult.remote;
     usedSourceIds.add(mainRemote.sourceId);
 
-    const imposterQueryCandidates = buildQueryCandidates(entry.imposterQuery, {
-      groupId: entry.groupId,
+    const imposterResult = await resolvePictureSide({
+      entry,
+      role: 'imposter',
+      query: entry.imposterQuery,
       fallbackValue: entry.imposter,
-    });
-    const imposterResult = await findRemoteImageAcrossProviders({
       providerCandidates,
-      queryCandidates: imposterQueryCandidates,
       usedIds: usedSourceIds,
       allowAdult: options.allowAdult,
       relaxedUsedIds: new Set([mainRemote.sourceId]),
     });
-    if (!imposterResult) {
-      throw new Error(
-        `No image results found for imposterQuery "${entry.imposterQuery}" (entry ${entry.entryId}). Tried providers [${providerCandidates.map((candidate) => candidate.provider).join(', ')}], queries [${imposterQueryCandidates.join(', ')}]`
-      );
-    }
     const imposterRemote = imposterResult.remote;
     usedSourceIds.add(imposterRemote.sourceId);
 
@@ -718,6 +948,12 @@ async function main() {
 
   console.log(`[importPicturePackFromRoyaltyFree] Wrote manifest: ${manifestPath}`);
   console.log(`[importPicturePackFromRoyaltyFree] Wrote attribution log: ${attributionPath}`);
+
+  const writtenManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const lintResult = lintManifest(writtenManifest, { repoRoot, checkFiles: true });
+  if (!lintResult.ok) {
+    throw new Error(`Imported manifest failed license lint:\n- ${lintResult.problems.join('\n- ')}`);
+  }
 
   if (options.lint) {
     runNodeScript(path.join(repoRoot, 'scripts', 'lintPictureDlcManifests.cjs'));
