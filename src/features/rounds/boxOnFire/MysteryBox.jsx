@@ -14,10 +14,13 @@ export default function MysteryBox({ open = false, box = null }) {
     );
   }
   return (
-    <div className="relative mx-auto mt-6 w-full max-w-[26rem]">
+    <div
+      data-lid-clearance={open ? 'open' : 'closed'}
+      className={`relative mx-auto w-full max-w-[26rem] ${open ? 'mt-36' : 'mt-8'}`}
+    >
       <div
         aria-hidden="true"
-        className={`absolute -top-6 left-[-2%] z-10 h-9 w-[104%] rounded-xl border-4 border-white bg-[#f500c8] transition-transform duration-700 ${open ? '-translate-y-10 -rotate-12' : ''}`}
+        className={`absolute -top-6 left-[-2%] z-10 h-9 w-[104%] rounded-xl border-4 border-white bg-[#f500c8] transition-transform duration-700 ${open ? '-translate-y-6 -rotate-6' : ''}`}
       />
       <div className="relative rounded-[1.6rem] border-4 border-white bg-[#b8008f] p-3 shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
         {inside}

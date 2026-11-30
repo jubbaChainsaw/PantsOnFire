@@ -66,6 +66,16 @@ test('gallery shows real pictures and empty stamps; voided banner', async () => 
   assert.match(render(BoxGallery, { players, round: { ...round, voided: true } }), /The liar fled the scene!/);
 });
 
+test('open lid stays clear of the phone header', async () => {
+  const { default: MysteryBox } = await importJsx(`${DIR}/MysteryBox.jsx`);
+  const open = render(MysteryBox, { open: true, box: truthBox });
+  const closed = render(MysteryBox, { open: false });
+  assert.match(open, /data-lid-clearance="open"/);
+  assert.match(closed, /data-lid-clearance="closed"/);
+  assert.match(open, /mt-36/);
+  assert.doesNotMatch(closed, /mt-36/);
+});
+
 test('source guards: no crackle, dwell constant, no framer-motion', () => {
   const panel = readFileSync(`${DIR}/BoxRevealPanel.jsx`, 'utf8');
   assert.doesNotMatch(panel, /FIRE_CRACKLE|crackle|isImposter/i);
