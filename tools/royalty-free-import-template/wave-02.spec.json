@@ -426,11 +426,11 @@
         "providerId": "File:Gray wolf pair (6862200695).jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Gray%20wolf%20pair%20(6862200695).jpg",
         "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray%20wolf%20pair%20(6862200695).jpg?width=960",
-        "licenseType": "public-domain",
-        "license": "Public domain",
-        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "contributor": "U.S. Fish and Wildlife Service Headquarters",
-        "attributionText": "Gray wolf pair (6862200695) by U.S. Fish and Wildlife Service Headquarters, Public domain",
+        "licenseType": "cc-by",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "contributor": "Steve Jurvetson",
+        "attributionText": "Gray wolf pair (6862200695) by Steve Jurvetson, CC BY 2.0. Resized to 960px width for in-game clue display",
         "subjectRights": "none"
       },
       "imposterSource": {
