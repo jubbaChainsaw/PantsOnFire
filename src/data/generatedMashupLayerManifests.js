@@ -275,9 +275,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-custard-front.png",
         "normality": 1,
         "tags": [],
@@ -309,9 +309,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-bathtub-front.png",
         "normality": 2,
         "tags": [
@@ -345,9 +345,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-trolley-front.png",
         "normality": 1,
         "tags": [],
@@ -377,9 +377,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-teacup-front.png",
         "normality": 2,
         "tags": [
@@ -412,9 +412,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-boot-front.png",
         "normality": 0,
         "tags": [
@@ -447,9 +447,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-barrow-front.png",
         "normality": 1,
         "tags": [],
@@ -481,9 +481,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-pool-front.png",
         "normality": 1,
         "tags": [
@@ -516,9 +516,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-shoe-front.png",
         "normality": 0,
         "tags": [],
@@ -550,9 +550,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-box-front.png",
         "normality": 2,
         "tags": [],
@@ -584,9 +584,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-basket-front.png",
         "normality": 0,
         "tags": [],
@@ -617,9 +617,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-pot-front.png",
         "normality": 2,
         "tags": [],
@@ -651,9 +651,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-bucket-front.png",
         "normality": 1,
         "tags": [],
@@ -683,9 +683,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-nest-front.png",
         "normality": 1,
         "tags": [],
@@ -717,9 +717,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-case-front.png",
         "normality": 1,
         "tags": [],
@@ -750,9 +750,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-canoe-front.png",
         "normality": 1,
         "tags": [
@@ -786,9 +786,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-hammock-front.png",
         "normality": 1,
         "tags": [],
@@ -819,9 +819,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-tank-front.png",
         "normality": 0,
         "tags": [
@@ -854,9 +854,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-picnic-front.png",
         "normality": 2,
         "tags": [
@@ -889,9 +889,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.48,
+        "widthFrac": 0.55,
         "frontFile": "layers/ct-pan-front.png",
         "normality": 1,
         "tags": [
@@ -925,9 +925,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.42
+          "y": 0.55
         },
-        "widthFrac": 0.62,
+        "widthFrac": 0.7,
         "frontFile": "layers/ct-tub-front.png",
         "normality": 1,
         "tags": [],
@@ -964,16 +964,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
+            "y": 0.18,
             "angle": -6
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.89
           }
         },
         "width": 576,
@@ -1008,16 +1008,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
+            "y": 0.23,
             "angle": 4
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.8
           }
         },
         "width": 576,
@@ -1052,16 +1052,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.35,
+            "angle": -4
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.9
           }
         },
         "width": 576,
@@ -1092,16 +1092,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.17,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.3,
+            "y": 0.45
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.88
           }
         },
         "width": 576,
@@ -1132,16 +1132,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.31,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.82
           }
         },
         "width": 576,
@@ -1176,16 +1176,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.25,
+            "angle": -6
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.28,
+            "y": 0.45
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.73
           }
         },
         "width": 576,
@@ -1220,16 +1220,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.18,
+            "angle": 6
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.35,
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.78
           }
         },
         "width": 576,
@@ -1263,17 +1263,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.52,
         "anchors": {
           "head": {
-            "x": 0.5,
+            "x": 0.6,
             "y": 0.16,
-            "angle": -6
+            "angle": -8
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.35,
+            "y": 0.5
           },
           "base": {
-            "x": 0.5,
-            "y": 0.94
+            "x": 0.45,
+            "y": 0.92
           }
         },
         "width": 576,
@@ -1308,16 +1308,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.31,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.48
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.66
           }
         },
         "width": 576,
@@ -1348,16 +1348,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.24,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.45
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.85
           }
         },
         "width": 576,
@@ -1388,16 +1388,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.35,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.62,
+            "y": 0.33
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.82
           }
         },
         "width": 576,
@@ -1432,16 +1432,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.28,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.76
           }
         },
         "width": 576,
@@ -1475,17 +1475,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.52,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
+            "x": 0.55,
+            "y": 0.2,
             "angle": 4
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.35,
+            "y": 0.55
           },
           "base": {
-            "x": 0.5,
-            "y": 0.94
+            "x": 0.47,
+            "y": 0.79
           }
         },
         "width": 576,
@@ -1520,16 +1520,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.49,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.22,
+            "y": 0.42
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.63
           }
         },
         "width": 576,
@@ -1564,8 +1564,8 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.42,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
@@ -1573,7 +1573,7 @@ export const MASHUP_LAYER_MANIFESTS = [
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.69
           }
         },
         "width": 576,
@@ -1608,16 +1608,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.31,
+            "angle": -4
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.3,
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.79
           }
         },
         "width": 576,
@@ -1651,17 +1651,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.42,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "x": 0.67,
+            "y": 0.48,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.4,
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.6
           }
         },
         "width": 576,
@@ -1696,8 +1696,8 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.38,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
@@ -1705,7 +1705,7 @@ export const MASHUP_LAYER_MANIFESTS = [
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.68
           }
         },
         "width": 576,
@@ -1739,17 +1739,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.62,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
+            "x": 0.42,
+            "y": 0.28,
             "angle": -6
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.3,
+            "y": 0.45
           },
           "base": {
-            "x": 0.5,
-            "y": 0.94
+            "x": 0.53,
+            "y": 0.69
           }
         },
         "width": 576,
@@ -1784,16 +1784,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.29,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.5
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.79
           }
         },
         "width": 576,
@@ -1828,7 +1828,7 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
+            "y": 0.31,
             "angle": 4
           },
           "hold": {
@@ -1837,7 +1837,7 @@ export const MASHUP_LAYER_MANIFESTS = [
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.78
           }
         },
         "width": 576,
@@ -1872,16 +1872,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "y": 0.35,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.79
           }
         },
         "width": 576,
@@ -1915,17 +1915,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.42,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "x": 0.63,
+            "y": 0.45,
+            "angle": 6
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.4,
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.7
           }
         },
         "width": 576,
@@ -1959,17 +1959,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.42,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "x": 0.33,
+            "y": 0.55,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.4,
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.62
           }
         },
         "width": 576,
@@ -2004,16 +2004,16 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.48,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
-            "y": 0.52
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.64
           }
         },
         "width": 576,
@@ -2047,17 +2047,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.62,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "x": 0.7,
+            "y": 0.5,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
+            "x": 0.4,
             "y": 0.52
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.68
           }
         },
         "width": 576,
@@ -2091,17 +2091,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.52,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "x": 0.57,
+            "y": 0.31,
+            "angle": 6
           },
           "hold": {
-            "x": 0.32,
+            "x": 0.35,
             "y": 0.52
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.73
           }
         },
         "width": 576,
@@ -2135,17 +2135,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.42,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "x": 0.67,
+            "y": 0.54,
+            "angle": 0
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.4,
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.68
           }
         },
         "width": 576,
@@ -2179,17 +2179,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "heightFrac": 0.52,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.16,
-            "angle": -6
+            "x": 0.7,
+            "y": 0.45,
+            "angle": -4
           },
           "hold": {
-            "x": 0.32,
-            "y": 0.52
+            "x": 0.4,
+            "y": 0.55
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.69
           }
         },
         "width": 576,
@@ -2224,8 +2224,8 @@ export const MASHUP_LAYER_MANIFESTS = [
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.16,
-            "angle": 4
+            "y": 0.3,
+            "angle": 0
           },
           "hold": {
             "x": 0.32,
@@ -2233,7 +2233,7 @@ export const MASHUP_LAYER_MANIFESTS = [
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.78
           }
         },
         "width": 576,
@@ -2257,9 +2257,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2284,9 +2284,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2311,9 +2311,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2338,9 +2338,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2365,9 +2365,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2392,9 +2392,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
@@ -2419,9 +2419,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2446,9 +2446,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2473,9 +2473,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
@@ -2500,9 +2500,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2527,9 +2527,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
@@ -2554,9 +2554,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2581,9 +2581,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2608,9 +2608,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2635,9 +2635,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
@@ -2662,9 +2662,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2689,9 +2689,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
@@ -2716,9 +2716,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
@@ -2743,9 +2743,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
@@ -2770,9 +2770,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.88
+          "y": 0.7
         },
-        "scale": 0.4,
+        "scale": 0.55,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],

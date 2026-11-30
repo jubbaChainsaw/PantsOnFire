@@ -200,6 +200,39 @@ function heldSvg(id, fill) {
   return `${e(256, 280, 90, 110, fill)}<rect x="230" y="380" width="50" height="40" rx="8" fill="${INK}"/>`;
 }
 
+const SUBJECT_ANCHORS = {
+  'sb-dinosaur': { head: { x: 0.5, y: 0.18, angle: -6 }, hold: { x: 0.32, y: 0.5 }, base: { x: 0.5, y: 0.89 } },
+  'sb-penguin': { head: { x: 0.5, y: 0.23, angle: 4 }, hold: { x: 0.32, y: 0.5 }, base: { x: 0.5, y: 0.8 } },
+  'sb-octopus': { head: { x: 0.5, y: 0.35, angle: -4 }, hold: { x: 0.32, y: 0.5 }, base: { x: 0.5, y: 0.9 } },
+  'sb-robot': { head: { x: 0.5, y: 0.17, angle: 0 }, hold: { x: 0.3, y: 0.45 }, base: { x: 0.5, y: 0.88 } },
+  'sb-gnome': { head: { x: 0.5, y: 0.31, angle: 0 }, hold: { x: 0.32, y: 0.55 }, base: { x: 0.5, y: 0.82 } },
+  'sb-sloth': { head: { x: 0.5, y: 0.25, angle: -6 }, hold: { x: 0.28, y: 0.45 }, base: { x: 0.5, y: 0.73 } },
+  'sb-goose': { head: { x: 0.5, y: 0.18, angle: 6 }, hold: { x: 0.35, y: 0.5 }, base: { x: 0.5, y: 0.78 } },
+  'sb-flamingo': { head: { x: 0.6, y: 0.16, angle: -8 }, hold: { x: 0.35, y: 0.5 }, base: { x: 0.45, y: 0.92 } },
+  'sb-tortoise': { head: { x: 0.5, y: 0.31, angle: 0 }, hold: { x: 0.32, y: 0.48 }, base: { x: 0.5, y: 0.66 } },
+  'sb-snowman': { head: { x: 0.5, y: 0.24, angle: 0 }, hold: { x: 0.32, y: 0.45 }, base: { x: 0.5, y: 0.85 } },
+  'sb-cactus': { head: { x: 0.5, y: 0.35, angle: 0 }, hold: { x: 0.62, y: 0.33 }, base: { x: 0.5, y: 0.82 } },
+  'sb-owl': { head: { x: 0.5, y: 0.28, angle: 0 }, hold: { x: 0.32, y: 0.5 }, base: { x: 0.5, y: 0.76 } },
+  'sb-llama': { head: { x: 0.55, y: 0.2, angle: 4 }, hold: { x: 0.35, y: 0.55 }, base: { x: 0.47, y: 0.79 } },
+  'sb-crab': { head: { x: 0.5, y: 0.49, angle: 0 }, hold: { x: 0.22, y: 0.42 }, base: { x: 0.5, y: 0.63 } },
+  'sb-frog': { head: { x: 0.5, y: 0.42, angle: 0 }, hold: { x: 0.32, y: 0.52 }, base: { x: 0.5, y: 0.69 } },
+  'sb-cat': { head: { x: 0.5, y: 0.31, angle: -4 }, hold: { x: 0.3, y: 0.55 }, base: { x: 0.5, y: 0.79 } },
+  'sb-fish': { head: { x: 0.67, y: 0.48, angle: 0 }, hold: { x: 0.4, y: 0.5 }, base: { x: 0.5, y: 0.6 } },
+  'sb-mouse': { head: { x: 0.5, y: 0.38, angle: 0 }, hold: { x: 0.32, y: 0.52 }, base: { x: 0.5, y: 0.68 } },
+  'sb-elephant': { head: { x: 0.42, y: 0.28, angle: -6 }, hold: { x: 0.3, y: 0.45 }, base: { x: 0.53, y: 0.69 } },
+  'sb-bear': { head: { x: 0.5, y: 0.29, angle: 0 }, hold: { x: 0.32, y: 0.5 }, base: { x: 0.5, y: 0.79 } },
+  'sb-fox': { head: { x: 0.5, y: 0.31, angle: 4 }, hold: { x: 0.32, y: 0.52 }, base: { x: 0.5, y: 0.78 } },
+  'sb-rabbit': { head: { x: 0.5, y: 0.35, angle: 0 }, hold: { x: 0.32, y: 0.55 }, base: { x: 0.5, y: 0.79 } },
+  'sb-duck': { head: { x: 0.63, y: 0.45, angle: 6 }, hold: { x: 0.4, y: 0.55 }, base: { x: 0.5, y: 0.7 } },
+  'sb-snail': { head: { x: 0.33, y: 0.55, angle: 0 }, hold: { x: 0.4, y: 0.55 }, base: { x: 0.5, y: 0.62 } },
+  'sb-bee': { head: { x: 0.5, y: 0.48, angle: 0 }, hold: { x: 0.32, y: 0.55 }, base: { x: 0.5, y: 0.64 } },
+  'sb-whale': { head: { x: 0.7, y: 0.5, angle: 0 }, hold: { x: 0.4, y: 0.52 }, base: { x: 0.5, y: 0.68 } },
+  'sb-parrot': { head: { x: 0.57, y: 0.31, angle: 6 }, hold: { x: 0.35, y: 0.52 }, base: { x: 0.5, y: 0.73 } },
+  'sb-hedgehog': { head: { x: 0.67, y: 0.54, angle: 0 }, hold: { x: 0.4, y: 0.55 }, base: { x: 0.5, y: 0.68 } },
+  'sb-seal': { head: { x: 0.7, y: 0.45, angle: -4 }, hold: { x: 0.4, y: 0.55 }, base: { x: 0.5, y: 0.69 } },
+  'sb-panda': { head: { x: 0.5, y: 0.3, angle: 0 }, hold: { x: 0.32, y: 0.52 }, base: { x: 0.5, y: 0.78 } },
+};
+
 mkdirSync(ROOT, { recursive: true });
 mkdirSync(BG_ROOT, { recursive: true });
 
@@ -210,11 +243,7 @@ for (const [entryId, noun, article, sizeClass, normality, tags, incompatibleTags
   catalog.subjects.push({
     entryId, slot: 'subject', noun, article, sizeClass, normality, tags, incompatibleTags,
     tintable: true, heightFrac: sizeClass === 'large' ? 0.62 : sizeClass === 'small' ? 0.42 : 0.52,
-    anchors: {
-      head: { x: 0.5, y: 0.16, angle: entryId.length % 2 ? -6 : 4 },
-      hold: { x: 0.32, y: 0.52 },
-      base: { x: 0.5, y: 0.94 },
-    },
+    anchors: SUBJECT_ANCHORS[entryId],
   });
 }
 
@@ -223,7 +252,7 @@ for (const [entryId, noun, article, relation, holds, tags, normality, fill] of C
   writeFileSync(path.join(ROOT, `${entryId}-front.svg`), svg(800, 600, bowlFront(fill)));
   catalog.containers.push({
     entryId, slot: 'container', noun, article, relation, holds, tags, incompatibleTags: [],
-    normality, seat: { x: 0.5, y: 0.42 }, widthFrac: holds.includes('large') ? 0.62 : 0.48,
+    normality, seat: { x: 0.5, y: 0.55 }, widthFrac: holds.includes('large') ? 0.7 : 0.55,
     frontFile: `layers/${entryId}-front.png`,
   });
 }
@@ -232,7 +261,7 @@ for (const [entryId, noun, article, normality, fill] of HATS) {
   writeFileSync(path.join(ROOT, `${entryId}.svg`), svg(600, 512, hatSvg(entryId, fill)));
   catalog.headwear.push({
     entryId, slot: 'headwear', noun, article, normality, tags: [], incompatibleTags: [],
-    grip: { x: 0.5, y: 0.88 }, scale: 0.4,
+    grip: { x: 0.5, y: 0.7 }, scale: 0.55,
   });
 }
 
