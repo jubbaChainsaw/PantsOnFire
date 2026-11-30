@@ -433,6 +433,7 @@ function toPublicRound(round) {
     commonPrompt,
     grillData,
     liarCount,
+    departedPlayers,
     ...publicRound
   } = round;
   void liarCount;
@@ -447,9 +448,39 @@ function toPublicRound(round) {
       imposterPrompt: imposterPrompt ?? null,
       commonPrompt: commonPrompt ?? null,
       grillData: grillData ?? null,
+      departedPlayers: Array.isArray(departedPlayers)
+        ? departedPlayers.map((player) => ({
+          id: player.id,
+          name: player.name || 'Player',
+        }))
+        : [],
     };
   }
   return publicRound;
+}
+
+function resolveVotingIfComplete(lobby) {
+  const round = lobby?.activeRound;
+  if (!round || round.resolution) return;
+  if (normalizeRoundPhase(round.phase, round.roundTypeId) !== 'voting') return;
+  const players = Array.isArray(lobby.players) ? lobby.players : [];
+  if (!players.length) return;
+  const votes = normalizeVotes(round.votesByPlayerId, players);
+  round.votesByPlayerId = votes;
+  round.voteTargetCount = players.length;
+  round.voteCompletionCount = Object.values(votes).filter(Boolean).length;
+  if (round.voteCompletionCount < round.voteTargetCount) return;
+  const resolution = scoreRoundServer(players, round, votes);
+  lobby.players = resolution.nextPlayers;
+  round.resolution = {
+    tally: resolution.tally,
+    imposterCaught: resolution.imposterCaught,
+    roundGains: resolution.roundGains,
+    roundBreakdown: resolution.roundBreakdown,
+    resolvedAt: nowIso(),
+  };
+  round.phase = 'liar-reveal';
+  round.phaseUpdatedAt = nowIso();
 }
 
 function toPrivateRoundForPlayer(round, playerId) {
@@ -739,6 +770,15 @@ function buildStoreCore({
     if (lobby.playerSessions) delete lobby.playerSessions[playerId];
     const leavingPlayer = lobby.players.find((player) => player.id === playerId) || null;
     const wasHost = Boolean(leavingPlayer?.isHost);
+    if (lobby.activeRound && leavingPlayer) {
+      const departed = Array.isArray(lobby.activeRound.departedPlayers)
+        ? lobby.activeRound.departedPlayers
+        : [];
+      lobby.activeRound.departedPlayers = [
+        ...departed,
+        { id: leavingPlayer.id, name: leavingPlayer.name || 'Player' },
+      ];
+    }
     lobby.players = lobby.players.filter((player) => player.id !== playerId);
     if (lobby.activeRound?.votesByPlayerId) {
       delete lobby.activeRound.votesByPlayerId[playerId];
@@ -796,6 +836,9 @@ function buildStoreCore({
       lobby.endedWinnerName = String(winner?.name || '');
       lobby.endedWinnerScore = Math.max(0, Number(winner?.score || 0));
       lobby.activeRound = null;
+    }
+    if (lobby.status === 'started' && lobby.activeRound) {
+      resolveVotingIfComplete(lobby);
     }
     await saveLobby(lobby);
     return { lobby };

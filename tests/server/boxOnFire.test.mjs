@@ -129,3 +129,47 @@ test('online Box on Fire keeps the first vote', async () => {
   assert.equal(Object.hasOwn(finished.activeRound, 'liarCount'), false);
   assert.ok(Array.isArray(finished.activeRound.imposterIds));
 });
+
+test('the last voter leaving still resolves Box on Fire and names the leaver', async () => {
+  if (process.env.NODE_ENV === 'production') return;
+  const store = makeStore();
+  const { code, members } = await makeBoxLobby(store, 4);
+  const host = members[0];
+  const started = await store.startLobby(code, host.clientId, host.sessionToken);
+  assert.equal(started.error, undefined);
+  host.sessionToken = started.sessionToken;
+  for (let step = 0; step < 3; step += 1) {
+    const advanced = await store.advanceRoundPhase(code, host.player.id, host.sessionToken);
+    assert.equal(advanced.error, undefined, `advance failed: ${advanced.error}`);
+    host.sessionToken = advanced.sessionToken;
+  }
+
+  const before = await store.getLobby(code);
+  const liarId = before.activeRound.imposterIds[0];
+  const holdout = members.find((member) => member.player.id === liarId);
+  const voters = members.filter((member) => member.player.id !== liarId);
+  for (const member of voters) {
+    const target = voters.find((candidate) => candidate.player.id !== member.player.id);
+    const result = await store.submitRoundVote(
+      code,
+      member.player.id,
+      target.player.id,
+      member.sessionToken,
+    );
+    assert.equal(result.error, undefined, `vote failed: ${result.error}`);
+    member.sessionToken = result.sessionToken;
+  }
+
+  const removed = await store.removePlayer(code, holdout.player.id);
+  assert.equal(removed.lobby.status, 'started');
+  const lobby = await store.getLobby(code);
+  assert.equal(lobby.activeRound.phase, 'liar-reveal');
+  assert.equal(lobby.activeRound.resolution.imposterCaught, true);
+  const departed = lobby.activeRound.departedPlayers.find((player) => player.id === liarId);
+  assert.equal(departed?.name, holdout.player.name);
+  const snapshot = toClientSnapshot(lobby);
+  assert.equal(
+    snapshot.activeRound.departedPlayers.find((player) => player.id === liarId)?.name,
+    holdout.player.name,
+  );
+});

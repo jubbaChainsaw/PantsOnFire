@@ -101,6 +101,11 @@ test('truth players share one mashup and every liar gets an empty box', () => {
     }
   }
   assert.equal(round.commonPrompt.includes('liar'), false);
+  assert.match(round.promptKey, /^boxonfire:/);
+  for (const layer of LAYERS) {
+    assert.equal(round.promptKey.includes(layer.id), false);
+    assert.equal(round.promptKey.includes(layer.text), false);
+  }
 });
 
 test('a 4 player room has exactly one liar even when the roll is forced low', () => {

@@ -24,7 +24,9 @@
 
 Truth players all see the same three-layer mashup, joined with ` + `. Liars see an empty string. The card copy for an empty box is “The box is empty. Invent what is inside.”
 
-The round does not use a category. It does not store `liarCount`.
+The round does not use a category. It does not store `liarCount`. `promptKey` is an opaque token, not the layer ids.
+
+If the last outstanding vote belongs to someone who leaves, the server resolves the round from the votes already cast. A departed liar is named on the reveal from `departedPlayers`. `round-type-unavailable` and `vote-already-cast` are HTTP 409 responses, not empty 200 snapshots.
 
 ## Layers
 

@@ -63,6 +63,7 @@ import {
 import { Switch } from "./components/ui/switch";
 import { PASS_THE_PHONE_ROUND_TYPES, ROUND_TYPES } from "./data/roundTypes";
 import { caughtLiarIds } from "./game/caughtLiars";
+import { liarAnnouncementNames } from "./game/liarAnnouncement";
 import {
   BOX_ON_FIRE_ROUND_ID,
   buildBoxOnFireRound,
@@ -767,6 +768,10 @@ function mapLobbyErrorToMessage(
     return "That vote target is invalid for this round.";
   if (code === "round-generation-failed")
     return "Server could not generate a new round. Try again.";
+  if (code === "round-type-unavailable")
+    return "That round is not available until its cards are ready.";
+  if (code === "vote-already-cast")
+    return "You already voted. The first vote stands.";
   if (code === "not-enough-players")
     return `Need at least ${MIN_PLAYERS} players before starting.`;
   if (code === "lobby-full") {
@@ -5064,7 +5069,11 @@ function RevealScreen({
                         lineHeight: 1.06,
                       }}
                     >
-                      {round.roundTypeId === "boxonfire" && !String(prompt || "").trim()
+                      {round.roundTypeId === "boxonfire" &&
+                      !String(prompt || "").trim() &&
+                      (onlineMode
+                        ? Boolean(onlinePrivatePrompt?.isImposter)
+                        : isImposter)
                         ? "The box is empty. Invent what is inside."
                         : prompt}
                     </div>
@@ -6357,6 +6366,7 @@ function LiarRevealScreen({
   personaOnlyMode = false,
   playSfx = () => {},
 }) {
+  const liarNames = liarAnnouncementNames(players, round);
   const liars = players.filter((p) => (round.imposterIds || []).includes(p.id));
   const primaryLiar = liars[0] || null;
   const liarPersonaCalloutLine = getPersonaCalloutLineTextForPlayer(
@@ -6393,9 +6403,9 @@ function LiarRevealScreen({
     playSfx(IMPOSTER_ANNOUNCED_SFX_SRC, { volume: 0.72 });
   }, [playSfx]);
   const announcementLines = [
-    liars.length > 1 ? "The Liars are......" : "The Liar was......",
-    liars.length > 0
-      ? `${liars.map((player) => player.name).join(", ")}`
+    liarNames.length > 1 ? "The Liars are......" : "The Liar was......",
+    liarNames.length > 0
+      ? `${liarNames.join(", ")}`
       : "No liar data available.",
     "Hearts pounding. Friendships wobbling. Truth incoming.",
   ];
@@ -6622,6 +6632,20 @@ function ResultsScreen({
                       ? "1 liar this round"
                       : `${(round.imposterIds || []).length} liars this round`}
                   </div>
+                )}
+                {(round.departedPlayers || []).some((player) =>
+                  (round.imposterIds || []).includes(player.id),
+                ) && (
+                  <p className="mx-auto mt-2 max-w-3xl text-sm font-semibold text-white/75">
+                    Left the round:{" "}
+                    {(round.departedPlayers || [])
+                      .filter((player) =>
+                        (round.imposterIds || []).includes(player.id),
+                      )
+                      .map((player) => player.name)
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
                 )}
                 <p className="mx-auto mt-2 max-w-3xl text-sm sm:text-base font-semibold text-white/75">
                   {resultLine}

@@ -71,6 +71,9 @@ export function buildBoxOnFireRound({
   if (liarCount < 1) return null;
   const mash = mashBoxLayers(layers, random);
   if (!mash) return null;
+  const dealToken = Math.floor(Math.abs(Number(random()) || 0) * 36 ** 8)
+    .toString(36)
+    .padStart(4, '0');
   const liarIds = shuffleWith(roster, random)
     .slice(0, Math.min(liarCount, roster.length - 1))
     .map((player) => player.id);
@@ -88,7 +91,7 @@ export function buildBoxOnFireRound({
     categoryId: 'global',
     categoryLabel: BOX_ON_FIRE_NAME,
     categoryEmoji: '📦',
-    promptKey: `${BOX_ON_FIRE_ROUND_ID}::${mash.layerIds.join('+')}`,
+    promptKey: `${BOX_ON_FIRE_ROUND_ID}:${dealToken}`,
     hint: 'Say what is in the box. Keep it vague.',
     commonPrompt: mash.text,
     imposterPrompt: '',
