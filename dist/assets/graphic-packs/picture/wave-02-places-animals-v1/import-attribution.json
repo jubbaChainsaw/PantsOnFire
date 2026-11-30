@@ -9,7 +9,7 @@
     {
       "entryId": "places-01",
       "mainFile": "File:Statue of Liberty, NY.jpg",
-      "imposterFile": "File:Christ the Redeemer statue on the top of Corcovado Mountain (3455948391).jpg",
+      "imposterFile": "File:Leshan Giant Buddha (1).jpg",
       "mainShipped": {
         "width": 1280,
         "height": 960,
@@ -17,10 +17,10 @@
         "resized": true
       },
       "imposterShipped": {
-        "width": 941,
-        "height": 726,
-        "bytes": 117880,
-        "resized": false
+        "width": 1280,
+        "height": 853,
+        "bytes": 496768,
+        "resized": true
       },
       "sourceMain": {
         "provider": "wikimedia",
@@ -38,15 +38,15 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:Christ the Redeemer statue on the top of Corcovado Mountain (3455948391).jpg",
-        "contributor": "Pēteris",
+        "providerId": "File:Leshan Giant Buddha (1).jpg",
+        "contributor": "xiquinhosilva",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Christ%20the%20Redeemer%20statue%20on%20the%20top%20of%20Corcovado%20Mountain%20(3455948391).jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Leshan%20Giant%20Buddha%20(1).jpg",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "licenseType": "cc-by",
         "attributionRequired": true,
-        "attributionText": "Christ the Redeemer statue on the top of Corcovado Mountain (3455948391) by Pēteris, CC BY 2.0",
+        "attributionText": "Leshan Giant Buddha (1) by xiquinhosilva, CC BY 2.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "architecture-public",
         "rightsNotes": ""
       }
@@ -413,12 +413,12 @@
     },
     {
       "entryId": "places-10",
-      "mainFile": "File:Leaning Tower and Cathedral, Pisa 05.jpg",
+      "mainFile": "File:Pisa - Leaning Tower.jpg",
       "imposterFile": "File:Giotto-Campanile-Florence-Italy-2012.jpg",
       "mainShipped": {
         "width": 1280,
-        "height": 853,
-        "bytes": 262207,
+        "height": 1906,
+        "bytes": 478142,
         "resized": true
       },
       "imposterShipped": {
@@ -429,15 +429,15 @@
       },
       "sourceMain": {
         "provider": "wikimedia",
-        "providerId": "File:Leaning Tower and Cathedral, Pisa 05.jpg",
-        "contributor": "John Samuel",
+        "providerId": "File:Pisa - Leaning Tower.jpg",
+        "contributor": "Ingo Mehling",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Leaning%20Tower%20and%20Cathedral%2C%20Pisa%2005.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Pisa%20-%20Leaning%20Tower.jpg",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "Leaning Tower and Cathedral, Pisa 05 by John Samuel, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Pisa - Leaning Tower by Ingo Mehling, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "architecture-public",
         "rightsNotes": ""
       },
@@ -849,14 +849,14 @@
       "sourceImposter": {
         "provider": "wikimedia",
         "providerId": "File:Bennett's Wallaby Red-necked Wallaby.jpg",
-        "contributor": "Luis Miguel Bugallo Sánchez ( Lmbuga Commons )( Lmbuga Galipedia ) Publicada por/ Publish by : Luis Miguel Bugallo Sánchez",
+        "contributor": "Luis Miguel Bugallo Sánchez",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bennett's%20Wallaby%20Red-necked%20Wallaby.jpg",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "Bennett's Wallaby Red-necked Wallaby by Luis Miguel Bugallo Sánchez ( Lmbuga Commons )( Lmbuga Galipedia ) Publicada por/ Publish by : Luis Miguel Bugallo Sánchez, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Bennett's Wallaby Red-necked Wallaby by Luis Miguel Bugallo Sánchez, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": ""
       }

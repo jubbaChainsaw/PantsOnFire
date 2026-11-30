@@ -10,7 +10,7 @@
       "groupName": "Places",
       "hint": "Picture Prompt • Places 1",
       "main": "Statue of Liberty",
-      "imposter": "Christ the Redeemer",
+      "imposter": "Leshan Giant Buddha",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "adultOnly": false,
       "mainSource": {
@@ -27,14 +27,14 @@
       },
       "imposterSource": {
         "provider": "wikimedia",
-        "providerId": "File:Christ the Redeemer statue on the top of Corcovado Mountain (3455948391).jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Christ%20the%20Redeemer%20statue%20on%20the%20top%20of%20Corcovado%20Mountain%20(3455948391).jpg",
-        "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Christ%20the%20Redeemer%20statue%20on%20the%20top%20of%20Corcovado%20Mountain%20(3455948391).jpg",
+        "providerId": "File:Leshan Giant Buddha (1).jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Leshan%20Giant%20Buddha%20(1).jpg",
+        "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Leshan%20Giant%20Buddha%20(1).jpg?width=1280",
         "licenseType": "cc-by",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "contributor": "Pēteris",
-        "attributionText": "Christ the Redeemer statue on the top of Corcovado Mountain (3455948391) by Pēteris, CC BY 2.0",
+        "contributor": "xiquinhosilva",
+        "attributionText": "Leshan Giant Buddha (1) by xiquinhosilva, CC BY 2.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "architecture-public"
       }
     },
@@ -321,14 +321,14 @@
       "adultOnly": false,
       "mainSource": {
         "provider": "wikimedia",
-        "providerId": "File:Leaning Tower and Cathedral, Pisa 05.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Leaning%20Tower%20and%20Cathedral%2C%20Pisa%2005.jpg",
-        "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Leaning%20Tower%20and%20Cathedral%2C%20Pisa%2005.jpg?width=1280",
+        "providerId": "File:Pisa - Leaning Tower.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pisa%20-%20Leaning%20Tower.jpg",
+        "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pisa%20-%20Leaning%20Tower.jpg?width=1280",
         "licenseType": "cc-by-sa",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "contributor": "John Samuel",
-        "attributionText": "Leaning Tower and Cathedral, Pisa 05 by John Samuel, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "contributor": "Ingo Mehling",
+        "attributionText": "Pisa - Leaning Tower by Ingo Mehling, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "architecture-public"
       },
       "imposterSource": {
@@ -645,8 +645,8 @@
         "licenseType": "cc-by-sa",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "contributor": "Luis Miguel Bugallo Sánchez ( Lmbuga Commons )( Lmbuga Galipedia ) Publicada por/ Publish by : Luis Miguel Bugallo Sánchez",
-        "attributionText": "Bennett's Wallaby Red-necked Wallaby by Luis Miguel Bugallo Sánchez ( Lmbuga Commons )( Lmbuga Galipedia ) Publicada por/ Publish by : Luis Miguel Bugallo Sánchez, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
+        "contributor": "Luis Miguel Bugallo Sánchez",
+        "attributionText": "Bennett's Wallaby Red-necked Wallaby by Luis Miguel Bugallo Sánchez, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none"
       }
     },
