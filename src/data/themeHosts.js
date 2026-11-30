@@ -16,6 +16,7 @@ const ROUND_TYPE_FLAVOR_BY_ID = {
   offtopic: 'off-topic defenses',
   chain: 'chain reaction links',
   grill: "Grill 'Em interrogations",
+  boxonfire: 'layered boxes and empty-box bluffs',
 };
 
 function fillTemplate(template, replacements) {
