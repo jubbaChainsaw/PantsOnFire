@@ -105,6 +105,128 @@ test('wave-02 places and animals expansion is shipped with ten pairs in each cat
   assert.equal(/Lmbuga/.test(wallaby?.sourceImposter?.attributionText || ''), false);
 });
 
+const PRIOR_PACK_IDS = [
+  'core-v1',
+  'city-scenes-v1',
+  'coastal-v1',
+  'wave-01-science-history-v1',
+  'wave-02-places-animals-v1',
+];
+
+function readPackTitles(packId) {
+  const manifestPath = path.join(repoRoot, 'public/assets/graphic-packs/picture', packId, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  return (manifest.entries || []).flatMap((entry) => [entry.main, entry.imposter]);
+}
+
+function jpegSize(buffer) {
+  if (buffer.length < 4 || buffer[0] !== 0xff || buffer[1] !== 0xd8) {
+    return null;
+  }
+  let offset = 2;
+  while (offset + 9 < buffer.length) {
+    if (buffer[offset] !== 0xff) {
+      offset += 1;
+      continue;
+    }
+    const marker = buffer[offset + 1];
+    if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd9)) {
+      offset += 2;
+      continue;
+    }
+    const length = buffer.readUInt16BE(offset + 2);
+    if (length < 2 || offset + 2 + length > buffer.length) break;
+    const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+    if (isSof) {
+      return {
+        height: buffer.readUInt16BE(offset + 5),
+        width: buffer.readUInt16BE(offset + 7),
+      };
+    }
+    offset += 2 + length;
+  }
+  return null;
+}
+
+test('wave-03 food jobs hobbies and fashion is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-03');
+  assert.ok(wave, 'wave-03 must be registered');
+  assert.equal(wave.packId, 'wave-03-food-jobs-hobbies-fashion-v1');
+  assert.equal(wave.label, 'Food, Jobs, Hobbies, Fashion Fails');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-03 must be shipped');
+
+  const food = wave.categories.find((category) => category.id === 'food');
+  const jobs = wave.categories.find((category) => category.id === 'jobs');
+  const hobbies = wave.categories.find((category) => category.id === 'hobbies');
+  const fashion = wave.categories.find((category) => category.id === 'fashion-fails');
+  assert.equal(food?.minPairs, 10);
+  assert.equal(jobs?.minPairs, 10);
+  assert.equal(hobbies?.minPairs, 10);
+  assert.equal(fashion?.minPairs, 10);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-03: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-03 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-03 title: ${title}`);
+      seenTitles.add(key);
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      assert.equal(
+        entry[key]?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object clue with subjectRights none`,
+      );
+      assert.notEqual(entry[key]?.subjectRights, 'living-person');
+    }
+  }
+  assert.equal(counts.get('food'), 10, 'wave-03 food must ship exactly 10 pairs');
+  assert.equal(counts.get('jobs'), 10, 'wave-03 jobs must ship exactly 10 pairs');
+  assert.equal(counts.get('hobbies'), 10, 'wave-03 hobbies must ship exactly 10 pairs');
+  assert.equal(counts.get('fashion-fails'), 10, 'wave-03 fashion-fails must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-03 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
