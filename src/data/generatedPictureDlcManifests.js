@@ -8935,7 +8935,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Great Wave off Kanagawa2 by After Katsushika Hokusai, Public domain. Resized from 8242px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 8242x5640. The Great Wave at Kanagawa. Designed by Hokusai"
+          "rightsNotes": "Original 8242x5640. The Great Wave off Kanagawa, Katsushika Hokusai. FLAG: a small Japanese title cartouche is part of the print."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -8949,7 +8949,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Red Fuji southern wind clear morning by Katsushika Hokusai, Public domain. Resized from 4400px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 4400x2937. Part of the series Thirty-six Views of Mount Fuji , no. 33 ."
+          "rightsNotes": "Original 4400x2937. Red Fuji (Fine Wind, Clear Morning) from Thirty-six Views of Mount Fuji. No modern text."
         }
       },
       {
@@ -9052,7 +9052,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Bonheur Palette MIA 9274 by Rosa Bonheur, Public domain. Resized from 3000px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3000x2799. Rosa Bonheur, French, 1822 - 1899; Palette; 19th century; Oil on wood palette; 20 3/16 x 18 1/2 in. (51.3 x 47.0 cm) [framed]; Minneapolis Institute of Art; Gift of The Thomas Barlow Walker Foundation 92.74 FLAG: one watercolor pan has tiny mk II lettering."
+          "rightsNotes": "Original wooden palette used by Rosa Bonheur. Paint stains only. No brand name."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9066,7 +9066,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Watercolors with a brush by Michal Klajban, CC BY-SA 4.0. Resized from 3917px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3917x3263. Watercolors with a brush. Photographed in New Zealand FLAG: one watercolor pan has tiny mk II lettering."
+          "rightsNotes": "Watercolor pan set. FLAG: one pan has tiny lettering that reads mk II."
         }
       },
       {
@@ -9181,9 +9181,9 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Painting knives by JohanahoJ, CC BY-SA 4.0. Resized from 1936px to 1280px width for in-game clue display.",
+          "attributionText": "Painting knives by JohanahoJ, CC BY-SA 4.0. Resized from 1936px to 1280px width for in-game clue display Cropped to the two unmarked knives.",
           "subjectRights": "none",
-          "rightsNotes": "Original 1936x2592. Painting knives FLAG: the black handle is stamped AMI. Other knives are unmarked."
+          "rightsNotes": "Cropped from Painting knives by JohanahoJ. The AMI handle and the lettered handle are out of frame. The two remaining knives have unmarked wooden handles."
         }
       },
       {
@@ -9325,7 +9325,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Leather-bound book with the gilt royal arms, Cathedral of the Holy Trinity, Quebec City by Wilfredor, CC0. Resized from 3474px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3474x5915. Large leather-bound book with gilt corner ornaments and the royal arms stamped in gold on the cover, in the Cathedral of the Holy Trinity, the Anglican cathedral of Quebec completed in 1804, Vieux-Québec, Quebec City, Ca FLAG: both covers show gilt decoration and the cloth book title Early Vanities, a 19th-century book."
+          "rightsNotes": "Leather book with gilt royal arms. FLAG: the cover shows the cipher G III R."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9339,7 +9339,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Cloth book cover of \"Early Vanities\" by Clodfelter, N. J. (Noah J.), 1853-1901, Public domain. Resized from 1456px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 1456x2184. 1886 book cover. Early Vanities by Clodfelter, Noah J. (1853-1901) Publication date: 1886 Publisher: New York, Hurst & Co., Publishers FLAG: both covers show gilt decoration and the cloth book title Early Vanities, a 19th-century book."
+          "rightsNotes": "Cloth book cover. FLAG: the title Early Vanities is readable. The book is a 19th-century public-domain volume."
         }
       },
       {
@@ -9364,7 +9364,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Commemorative Bookmark, ribbon or bookmark, brocaded tabby, 1866 (CH 18417833) by Unknown artist Unknown artist, Public domain.",
           "subjectRights": "none",
-          "rightsNotes": "Original 1065x4094. Bookmark woven to show commemorative pictures, inscriptions. Top to bottom: a coat of arms of York; large building topped with flags, inscription \"Yorkshire Fine Arts and Industrial Exhibition opened July 1866 Rt. Hon. J FLAG: the ribbon bookmark has a printed historical portrait and the word Florence. The paper bookmark shows an 1870 verse."
+          "rightsNotes": "1866 woven bookmark. FLAG: it shows a printed historical portrait and the word Florence."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9378,7 +9378,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Bookmark, To One I Love, ca. 1870 (CH 18562427) by Made by Thomas Stevens, Public domain.",
           "subjectRights": "none",
-          "rightsNotes": "Original 922x4095. White ribbon with a bouquet of pansies at top and a cluster of roses at the bottom. Filling the space between is a passage in purple and brown text: \"Emblem fair to you I send. Token of affection true, showing where my f FLAG: the ribbon bookmark has a printed historical portrait and the word Florence. The paper bookmark shows an 1870 verse."
+          "rightsNotes": "Paper bookmark, about 1870. FLAG: an English verse is readable."
         }
       },
       {
@@ -9387,7 +9387,7 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupName": "Books",
         "hint": "Picture Prompt • Books 6",
         "main": "Catalog Drawers",
-        "imposter": "Wooden Bookshelf",
+        "imposter": "Tooled Bindings",
         "mainMediaFile": "books-06-main.jpg",
         "imposterMediaFile": "books-06-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
@@ -9403,21 +9403,21 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Card catalogue drawers by Carolina Prysyazhnyuk, CC BY-SA 2.0. Resized from 3872px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3872x2592. Card catalogue drawers by Carolina Prysyazhnyuk FLAG: the shelf spines name Aristotle, Plato, and Oxford editions. Visible modern scholarly spines."
+          "rightsNotes": "Original card-catalogue cabinet. FLAG: drawer labels are in Cyrillic. They are catalog labels, not a modern book cover."
         },
         "sourceImposter": {
           "provider": "wikimedia",
-          "providerId": "File:Part of a bookshelf containing books by ancient philosophers (1.1).jpg",
-          "contributor": "Roman Eisele",
+          "providerId": "File:Biblioteca Capitolare (Verona) – old books with tooled bindings.jpg",
+          "contributor": "Punteador",
           "contributorProfile": "",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_ancient_philosophers_(1.1).jpg",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Biblioteca_Capitolare_(Verona)_%E2%80%93_old_books_with_tooled_bindings.jpg",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Part of a bookshelf containing books by ancient philosophers (1.1) by Roman Eisele, CC BY-SA 4.0. Resized from 7952px to 1280px width for in-game clue display.",
+          "attributionText": "Biblioteca Capitolare (Verona) – old books with tooled bindings by Punteador, CC BY-SA 4.0. Resized from 4032px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 7952x5304. Part of my bookshelf containing books by ancient philosophers (mostly Plato and Aristotle) and some Greek dictionaries and grammars. Also a sample photo for the Zeiss Loxia 85mm F2.4 lens. Brightness and colours have bee FLAG: the shelf spines name Aristotle, Plato, and Oxford editions. Visible modern scholarly spines."
+          "rightsNotes": "Original 4032x3024. Tooled leather bindings in the Biblioteca Capitolare, Verona. FLAG: old Latin spine titles (Erasmi Opera) are visible. These are historical bindings, not modern publisher covers."
         }
       },
       {
@@ -9520,7 +9520,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Book of common prayer - Fore edge (c66b20) by Unspecified, CC0.",
           "subjectRights": "none",
-          "rightsNotes": "Original 1070x2155. Style: Unspecified; Caption: Fore edge; Colour: Brown; Edge: Gilt and gauffered FLAG: a ruler with numbers sits on the page edges, and some spines have small labels."
+          "rightsNotes": "Fore-edge of a Book of Common Prayer. FLAG: a ruler with measurement numbers lies on the pages."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9534,7 +9534,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Venice, Museo Correr, white book spines by Armin Kleiner, CC BY-SA 4.0. Resized from 5497px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 5497x3929. Venice, Museo Correr, row of similar white spines of handwritten books on a shelf FLAG: a ruler with numbers sits on the page edges, and some spines have small labels."
+          "rightsNotes": "White book spines in the Museo Correr, Venice. FLAG: some spines have small shelf labels."
         }
       },
       {
@@ -9637,7 +9637,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Wooden hourglass 3 by User:S Sepp, CC BY-SA 3.0.",
           "subjectRights": "none",
-          "rightsNotes": "Original 967x1959. Alternative version of image:Wooden hourglass 2.jpg . Wooden hourglass. Total height:25 cm. Wooden disk diameter: 11.5 cm. Running time of the hourglass: 1 hour. Hourglass in other languages: 'timglas' (Swedishrtrttttyo)"
+          "rightsNotes": "Wooden hourglass, about 25 cm tall, with a one-hour run. No readable brand."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9651,7 +9651,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Mechanical egg timer by Hustvedt, CC BY-SA 3.0. Resized from 1905px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 1905x1926. A mechanical kitchen timer"
+          "rightsNotes": "Mechanical kitchen timer. FLAG: the dial shows minute numbers."
         }
       },
       {
@@ -9715,7 +9715,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Two holes and green leaves on the bark of a tree trunk in the forest in Luang Prabang Laos by Basile Morin, CC BY-SA 4.0. Resized from 3979px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3979x5968. Two holes and two stems of green leaves on the bark of a tree trunk, in the forest near Wat Tham Phousi, in Luang Prabang , in Laos . Focus stacked image from 2 frames. Long-exposure photography (2 s)."
+          "rightsNotes": "Close view of tree bark with two holes and leaves. No text."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -9729,7 +9729,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Travelling trunk, V&A London by 14GTR, CC0. Resized from 3147px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3147x2708. Wooden travelling trunk covered in cow leather with brass fittings, made in London about 1680-1710. Victoria and Albert Museum, London W.46:1-1983"
+          "rightsNotes": "Leather travelling trunk, London, about 1680-1710, Victoria and Albert Museum. FLAG: a small museum mount placard is in the frame."
         }
       },
       {
@@ -10066,7 +10066,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Bust of Julius Caesar-Uffizi Gallery by Yair Haklai, CC BY-SA 4.0. Resized from 2268px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 2268x4032. Unknown artist, Portrait of Julius Caesar (late 17th-early 18th century; dark green and white marble; on modern bust, copy of an original from the Republican era, Galleria degli Uffizi, Florence. FLAG: the Vespasian bust plinth shows a small INV. 1232 label."
+          "rightsNotes": "Marble bust of Julius Caesar in the Uffizi. No living person. No catalog label in the frame."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -10080,7 +10080,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Vespasian Bust by Formeri: Rom, Cesare Malpieri, CC0.",
           "subjectRights": "none",
-          "rightsNotes": "Original 800x1600. Emperor Vespasian Bust, Image and original data from Statens Museum for Kunst FLAG: the Vespasian bust plinth shows a small INV. 1232 label."
+          "rightsNotes": "Plaster bust of Vespasian. FLAG: the plinth shows a small INV. 1232 label."
         }
       },
       {
@@ -10300,7 +10300,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Spotlight (14871682502) by Blondinrikard Fröberg from Göteborg, Sweden, CC BY 2.0. Resized from 3888px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3888x2592. Graveyard live at Liseberg, Göteborg, August 6, 2014 Singer, guitar: Joakim Nilsson Axel Sjöberg: Drums Jonatan Ramm: Guitar Rikard Edlund: Bass"
+          "rightsNotes": "A spotlight beam on a dark floor. No people are in the frame."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -10314,7 +10314,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "Savoy Theatre - Church Street, Monmouth - lantern (18535373294) by Elliott Brown from Birmingham, United Kingdom, CC BY-SA 2.0. Resized from 3216px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3216x4288. A look around Monmouth in Monmouthshire - the county town of the county. Square-shaped metal lantern, Savoy Theatre facade on Church street in Monmouth, Wales. The shops on Church Street in Monmouth. The Savoy Theatre is"
+          "rightsNotes": "Metal lantern on the Savoy Theatre facade, Church Street, Monmouth. The lantern is the subject. No performer."
         }
       },
       {
@@ -10339,7 +10339,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "1992-04-24 Filmklappe Filmschindel Gedanken by Bernd Schwabe in Hannover, CC BY-SA 4.0. Resized from 3957px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 3957x2094. Per Handarbeit in weißer Farbe auf schwarzem Grund beschriftete Filmklappe oder Filmschindel für den wohl am 24. April 1992 uraufgeführten Film „Gedanken“ unter der Regie von Peter FLAG: slate shows the word Gedanken and crew surnames. No face and no hand."
+          "rightsNotes": "Hand-lettered film clapper. No face and no hand. FLAG: the slate shows the word Gedanken and the surnames Malchus, Gelinski, and Zahn."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -10353,7 +10353,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Ceremonial Speaking Trumpets, 1876, 1868, 1872 - Lyman & Merrie Wood Museum of Springfield History - DSC04149 by Daderot, CC0. Resized from 4320px to 1280px width for in-game clue display.",
           "subjectRights": "none",
-          "rightsNotes": "Original 4320x3240. Exhibit in the Lyman & Merrie Wood Museum of Springfield History, Springfield, Massachusetts, USA. This exhibit is old enough so that it is in the public domain. Photography was permitted in the museum without restrictio"
+          "rightsNotes": "Three ceremonial speaking trumpets in a museum case. FLAG: small exhibit labels are readable beside the trumpets."
         }
       }
     ]
