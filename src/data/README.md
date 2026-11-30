@@ -47,6 +47,16 @@ Use explicit, domain-focused file names for data modules. Prefer names that desc
   3. Run `npm run dlc:sync-picture-manifests`
   4. Build and commit
 
+### License fields on each entry
+
+Every manifest entry should include **`sourceMain`** and **`sourceImposter`** objects with: `provider`, `providerId`, `contributor`, optional `contributorProfile`, `sourcePageUrl`, `license`, `licenseUrl`, **`licenseType`** (enum in `scripts/lib/pictureManifestLicense.cjs`), `attributionRequired`, `attributionText` when required, **`subjectRights`**, and optional `rightsNotes`.
+
+`npm run dlc:lint-picture-manifests` rejects entries with missing licenses, invalid `licenseType`, blocked **`subjectRights`** (`living-person`, `estate-controlled`, `editorial`), missing attribution for CC BY / CC BY-SA / NASA, oversize images, and denylisted text in sources. See `tools/dlc-import-template/docs/picture-manifest.schema.example.json` and `docs/picture-rights/WAVE_PLAYBOOK.md`.
+
+Required credits for CC BY, CC BY-SA, NASA, and similar types are aggregated at build/runtime for the in-app **Settings** credits list (from manifest `attributionText` and related fields). Optional provider thank-yous (Pixabay, Pexels, Unsplash) can stay short.
+
+Content waves are tracked in `src/data/pictureWaveRegistry.js`; set `shipped: true` only after lint passes for that wave's pack.
+
 ## Category-specific standard packs (non-DLC updates)
 
 - Standard prompt content should live under:
