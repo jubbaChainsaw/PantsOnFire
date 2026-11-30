@@ -143,5 +143,45 @@ test('shipped waves have lint-clean manifests with enough entries per category',
         `wave ${wave.id} category ${category.id}: expected >= ${category.minPairs} entries, got ${count}`,
       );
     }
+
+    if (wave.id === 'wave-01') {
+      const entries = manifest.entries || [];
+      const science = entries.filter((entry) => entry.groupId === 'science');
+      const historical = entries.filter((entry) => entry.groupId === 'historical-figures');
+      assert.equal(science.length, 10, 'wave-01 science must ship exactly 10 pairs');
+      assert.equal(historical.length, 10, 'wave-01 historical-figures must ship exactly 10 pairs');
+      assert.equal(entries.length, 20, 'wave-01 must ship exactly 20 pairs');
+
+      for (const entry of historical) {
+        for (const key of ['sourceMain', 'sourceImposter']) {
+          assert.equal(
+            entry[key]?.licenseType,
+            'public-domain',
+            `${entry.entryId} ${key} must be a public-domain portrait`,
+          );
+          assert.equal(
+            entry[key]?.subjectRights,
+            'public-domain-person',
+            `${entry.entryId} ${key} must record subjectRights public-domain-person`,
+          );
+          assert.equal(entry[key]?.provider, 'wikimedia', `${entry.entryId} ${key} provider`);
+        }
+        assert.doesNotMatch(
+          `${entry.main} ${entry.imposter} ${entry.hint || ''}`,
+          /\beinstein\b/i,
+          `${entry.entryId} must not name Einstein`,
+        );
+      }
+
+      for (const entry of science) {
+        assert.equal(entry.sourceMain?.subjectRights, 'none', `${entry.entryId} sourceMain subjectRights`);
+        assert.equal(entry.sourceImposter?.subjectRights, 'none', `${entry.entryId} sourceImposter subjectRights`);
+        assert.doesNotMatch(
+          `${entry.main} ${entry.imposter} ${entry.hint || ''}`,
+          /\beinstein\b/i,
+          `${entry.entryId} must not name Einstein`,
+        );
+      }
+    }
   }
 });

@@ -4,7 +4,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-01-science-history-v1',
     label: 'Science and Historical Figures',
     minPairs: 20,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'science', minPairs: 10, clueTypes: 'lab glassware, telescopes, Hubble / NASA scenes, periodic-table typography, fossils, weather instruments — no living scientists' },
       { id: 'historical-figures', minPairs: 10, clueTypes: 'public-domain portraits of deceased historical figures (Darwin, Lincoln, Curie) — no living people, no Einstein' },
