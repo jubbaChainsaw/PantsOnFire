@@ -268,14 +268,14 @@
       "sourceImposter": {
         "provider": "wikimedia",
         "providerId": "File:Charm, good luck (AM 785797-1).jpg",
-        "contributor": "not researched",
+        "contributor": "Auckland Museum",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Charm%2C%20good%20luck%20(AM%20785797-1).jpg",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "licenseType": "cc-by",
         "attributionRequired": true,
-        "attributionText": "Charm, good luck (AM 785797-1) by not researched, CC BY 4.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Charm, good luck (AM 785797-1) by Auckland Museum, CC BY 4.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": "Resized from 4276px width."
       }
@@ -314,9 +314,9 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "City of London Cemetery and Crematorium ~ Café patio garden red umbrella by Acabashi, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "City of London Cemetery and Crematorium ~ Café patio garden red umbrella by Acabashi, CC BY-SA 4.0. Cropped and resized to 1280px width for in-game clue display",
         "subjectRights": "none",
-        "rightsNotes": "Resized from 3500px width."
+        "rightsNotes": "Cropped above the doorway so the people under the umbrella are outside the frame."
       }
     },
     {
@@ -520,7 +520,7 @@
       "groupName": "School / Uni Life",
       "hint": "Picture Prompt • School / Uni Life 4",
       "main": "School Desk",
-      "imposter": "School Chairs",
+      "imposter": "Lecture Chairs",
       "mainMediaFile": "school-04-main.jpg",
       "imposterMediaFile": "school-04-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
@@ -540,17 +540,17 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:Wooden chairs and tables in the classroom in Viator High School 2008.jpg",
-        "contributor": "Dquai",
+        "providerId": "File:Classroom with chairs and blackboard at Cornell University.jpg",
+        "contributor": "Tomwsulcer",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Wooden%20chairs%20and%20tables%20in%20the%20classroom%20in%20Viator%20High%20School%202008.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "licenseType": "cc-by-sa",
-        "attributionRequired": true,
-        "attributionText": "Wooden chairs and tables in the classroom in Viator High School 2008 by Dquai, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Classroom%20with%20chairs%20and%20blackboard%20at%20Cornell%20University.jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "licenseType": "cc0",
+        "attributionRequired": false,
+        "attributionText": "Classroom with chairs and blackboard at Cornell University by Tomwsulcer, CC0",
         "subjectRights": "none",
-        "rightsNotes": "Resized from 2816px width."
+        "rightsNotes": "Resized from 1284px width."
       }
     },
     {
@@ -644,14 +644,14 @@
       "sourceMain": {
         "provider": "wikimedia",
         "providerId": "File:Backpack, military (AM 649316-4).jpg",
-        "contributor": "Unknown author Unknown author",
+        "contributor": "Auckland Museum",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Backpack%2C%20military%20(AM%20649316-4).jpg",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "licenseType": "cc-by",
         "attributionRequired": true,
-        "attributionText": "Backpack, military (AM 649316-4) by Unknown author Unknown author, CC BY 4.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Backpack, military (AM 649316-4) by Auckland Museum, CC BY 4.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": "Resized from 5472px width."
       },
@@ -753,38 +753,38 @@
       "groupId": "school-uni",
       "groupName": "School / Uni Life",
       "hint": "Picture Prompt • School / Uni Life 10",
-      "main": "Light Bulb",
-      "imposter": "Tuning Fork",
+      "main": "Graduation Cap",
+      "imposter": "Wooden School Chair",
       "mainMediaFile": "school-10-main.jpg",
       "imposterMediaFile": "school-10-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "sourceMain": {
         "provider": "wikimedia",
-        "providerId": "File:Lamp with lit incandescent light bulb and black background.jpg",
-        "contributor": "Basile Morin",
+        "providerId": "File:Academic Cap Worn by Charles Lindbergh When Receiving Honorary Degree from St. Joseph's College - DPLA - 29a14cce9563ff2c32cf921a2befc67e (page 2).jpg",
+        "contributor": "Waas and Son (Philadelphia, Pa.)",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Lamp%20with%20lit%20incandescent%20light%20bulb%20and%20black%20background.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Academic%20Cap%20Worn%20by%20Charles%20Lindbergh%20When%20Receiving%20Honorary%20Degree%20from%20St.%20Joseph's%20College%20-%20DPLA%20-%2029a14cce9563ff2c32cf921a2befc67e%20(page%202).jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "licenseType": "public-domain",
+        "attributionRequired": false,
+        "attributionText": "Academic Cap Worn by Charles Lindbergh When Receiving Honorary Degree from St. Joseph's College - DPLA - 29a14cce9563ff2c32cf921a2befc67e (page 2) by Waas and Son (Philadelphia, Pa.), Public domain",
+        "subjectRights": "none",
+        "rightsNotes": "Cropped to the cap so the museum scale bar is outside the frame."
+      },
+      "sourceImposter": {
+        "provider": "wikimedia",
+        "providerId": "File:Wooden chairs and tables in the classroom in Viator High School 2008.jpg",
+        "contributor": "Dquai",
+        "contributorProfile": "",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Wooden%20chairs%20and%20tables%20in%20the%20classroom%20in%20Viator%20High%20School%202008.jpg",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "Lamp with lit incandescent light bulb and black background by Basile Morin, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Wooden chairs and tables in the classroom in Viator High School 2008 by Dquai, CC BY-SA 4.0. Cropped and resized to 900px width for in-game clue display",
         "subjectRights": "none",
-        "rightsNotes": "Resized from 6000px width."
-      },
-      "sourceImposter": {
-        "provider": "wikimedia",
-        "providerId": "File:Tuning Fork 288 HZ.jpg",
-        "contributor": "K.Venkataramana",
-        "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Tuning%20Fork%20288%20HZ.jpg",
-        "license": "CC0",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "licenseType": "cc0",
-        "attributionRequired": false,
-        "attributionText": "Tuning Fork 288 HZ by K.Venkataramana, CC0",
-        "subjectRights": "none",
-        "rightsNotes": "Resized from 2063px width."
+        "rightsNotes": "Cropped to the empty foreground chair so the students are outside the frame."
       }
     },
     {
@@ -793,7 +793,7 @@
       "groupName": "Roommate Chaos",
       "hint": "Picture Prompt • Roommate Chaos 1",
       "main": "Unmade Bed",
-      "imposter": "Made Bed",
+      "imposter": "Bare Box Spring",
       "mainMediaFile": "roommate-01-main.jpg",
       "imposterMediaFile": "roommate-01-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
@@ -813,17 +813,17 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:Door open; empty bed with pillow and side pillow 01.jpg",
-        "contributor": "Afifa Afrin",
+        "providerId": "File:Skeleton of mattress never left town - Flickr - daveynin.jpg",
+        "contributor": "daveynin from United States",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Door%20open%3B%20empty%20bed%20with%20pillow%20and%20side%20pillow%2001.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "licenseType": "cc-by-sa",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Skeleton%20of%20mattress%20never%20left%20town%20-%20Flickr%20-%20daveynin.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "licenseType": "cc-by",
         "attributionRequired": true,
-        "attributionText": "Door open; empty bed with pillow and side pillow 01 by Afifa Afrin, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
+        "attributionText": "Skeleton of mattress never left town - Flickr - daveynin by daveynin from United States, CC BY 2.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none",
-        "rightsNotes": "Resized from 4608px width."
+        "rightsNotes": "Resized from 3456px width."
       }
     },
     {
@@ -1143,12 +1143,26 @@
       "groupId": "roommate-chaos",
       "groupName": "Roommate Chaos",
       "hint": "Picture Prompt • Roommate Chaos 10",
-      "main": "Berry Clamshell",
-      "imposter": "Bare Box Spring",
+      "main": "Made Bed",
+      "imposter": "Berry Clamshell",
       "mainMediaFile": "roommate-10-main.jpg",
       "imposterMediaFile": "roommate-10-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "sourceMain": {
+        "provider": "wikimedia",
+        "providerId": "File:Door open; empty bed with pillow and side pillow 01.jpg",
+        "contributor": "Afifa Afrin",
+        "contributorProfile": "",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Door%20open%3B%20empty%20bed%20with%20pillow%20and%20side%20pillow%2001.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseType": "cc-by-sa",
+        "attributionRequired": true,
+        "attributionText": "Door open; empty bed with pillow and side pillow 01 by Afifa Afrin, CC BY-SA 3.0. Resized to 1280px width for in-game clue display",
+        "subjectRights": "none",
+        "rightsNotes": "Resized from 4608px width."
+      },
+      "sourceImposter": {
         "provider": "wikimedia",
         "providerId": "File:Clamshell Pack 002.jpg",
         "contributor": "Rlsheehan",
@@ -1161,20 +1175,6 @@
         "attributionText": "Clamshell Pack 002 by Rlsheehan, CC BY-SA 3.0. Cropped and resized to 1126px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": "Cropped to the container so the produce-brand sticker is outside the frame."
-      },
-      "sourceImposter": {
-        "provider": "wikimedia",
-        "providerId": "File:Skeleton of mattress never left town - Flickr - daveynin.jpg",
-        "contributor": "daveynin from United States",
-        "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Skeleton%20of%20mattress%20never%20left%20town%20-%20Flickr%20-%20daveynin.jpg",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "licenseType": "cc-by",
-        "attributionRequired": true,
-        "attributionText": "Skeleton of mattress never left town - Flickr - daveynin by daveynin from United States, CC BY 2.0. Resized to 1280px width for in-game clue display",
-        "subjectRights": "none",
-        "rightsNotes": "Resized from 3456px width."
       }
     },
     {
@@ -1197,7 +1197,7 @@
         "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "ImpossibleTriangleEastPerth gobeirne by Photograph by Greg O'Beirne, CC BY-SA 3.0. Cropped and resized to 1152px width for in-game clue display",
+        "attributionText": "ImpossibleTriangleEastPerth gobeirne by Photograph by Greg O'Beirne, CC BY-SA 3.0. Cropped and resized to 1094px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": "Cropped to the triangle so the shop sign is outside the frame."
       },
@@ -1495,7 +1495,7 @@
       "groupName": "Weird & Wacky",
       "hint": "Picture Prompt • Weird & Wacky 9",
       "main": "Infinity Mirror",
-      "imposter": "Brass Hourglass",
+      "imposter": "Light Bulb",
       "mainMediaFile": "weird-09-main.jpg",
       "imposterMediaFile": "weird-09-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
@@ -1515,6 +1515,45 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
+        "providerId": "File:Lamp with lit incandescent light bulb and black background.jpg",
+        "contributor": "Basile Morin",
+        "contributorProfile": "",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Lamp%20with%20lit%20incandescent%20light%20bulb%20and%20black%20background.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseType": "cc-by-sa",
+        "attributionRequired": true,
+        "attributionText": "Lamp with lit incandescent light bulb and black background by Basile Morin, CC BY-SA 4.0. Resized to 1280px width for in-game clue display",
+        "subjectRights": "none",
+        "rightsNotes": "Resized from 6000px width."
+      }
+    },
+    {
+      "entryId": "weird-10",
+      "groupId": "weird",
+      "groupName": "Weird & Wacky",
+      "hint": "Picture Prompt • Weird & Wacky 10",
+      "main": "Tuning Fork",
+      "imposter": "Brass Hourglass",
+      "mainMediaFile": "weird-10-main.jpg",
+      "imposterMediaFile": "weird-10-imposter.jpg",
+      "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
+      "sourceMain": {
+        "provider": "wikimedia",
+        "providerId": "File:Tuning Fork 288 HZ.jpg",
+        "contributor": "K.Venkataramana",
+        "contributorProfile": "",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Tuning%20Fork%20288%20HZ.jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "licenseType": "cc0",
+        "attributionRequired": false,
+        "attributionText": "Tuning Fork 288 HZ by K.Venkataramana, CC0",
+        "subjectRights": "none",
+        "rightsNotes": "Resized from 2063px width."
+      },
+      "sourceImposter": {
+        "provider": "wikimedia",
         "providerId": "File:Hourglass with sand.jpg",
         "contributor": "John Morgan",
         "contributorProfile": "",
@@ -1526,45 +1565,6 @@
         "attributionText": "Hourglass with sand by John Morgan, CC BY 2.0. Resized to 1280px width for in-game clue display",
         "subjectRights": "none",
         "rightsNotes": "Resized from 1894px width."
-      }
-    },
-    {
-      "entryId": "weird-10",
-      "groupId": "weird",
-      "groupName": "Weird & Wacky",
-      "hint": "Picture Prompt • Weird & Wacky 10",
-      "main": "Wooden Hourglass",
-      "imposter": "Hourglass Trio",
-      "mainMediaFile": "weird-10-main.jpg",
-      "imposterMediaFile": "weird-10-imposter.jpg",
-      "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
-      "sourceMain": {
-        "provider": "wikimedia",
-        "providerId": "File:Wooden hourglass 3.jpg",
-        "contributor": "User:S Sepp",
-        "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Wooden%20hourglass%203.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-        "licenseType": "cc-by-sa",
-        "attributionRequired": true,
-        "attributionText": "Wooden hourglass 3 by User:S Sepp, CC BY-SA 3.0",
-        "subjectRights": "none",
-        "rightsNotes": "Used the Commons preview width."
-      },
-      "sourceImposter": {
-        "provider": "wikimedia",
-        "providerId": "File:3 Hourglasses Wellcome L0011331.jpg",
-        "contributor": "https://wellcomeimages.org/indexplus/obf_images/54/00/bd7a7e84b936c977e96b6817e4c6.jpg Gallery: https://wellcomeimages.o",
-        "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:3%20Hourglasses%20Wellcome%20L0011331.jpg",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "licenseType": "cc-by",
-        "attributionRequired": true,
-        "attributionText": "3 Hourglasses Wellcome L0011331 by https://wellcomeimages.org/indexplus/obf_images/54/00/bd7a7e84b936c977e96b6817e4c6.jpg Gallery: https://wellcomeimages.o, CC BY 4.0. Resized to 1280px width for in-game clue display",
-        "subjectRights": "none",
-        "rightsNotes": "Resized from 1596px width."
       }
     }
   ]
