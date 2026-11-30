@@ -15,7 +15,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-02-places-animals-v1',
     label: 'Places and Animals expansion',
     minPairs: 20,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'places', minPairs: 10, clueTypes: 'daytime public-domain or CC landmarks (Colosseum, Statue of Liberty, Taj Mahal); no night Eiffel lighting, no Atomium, no Hollywood Sign' },
       { id: 'animals', minPairs: 10, clueTypes: 'wildlife and pets; no staged celebrity-with-animal photos' },

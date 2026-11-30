@@ -53,6 +53,58 @@ test('every wave has valid packId, minPairs sum, and shipped boolean', () => {
   }
 });
 
+test('wave-02 places and animals expansion is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-02');
+  assert.ok(wave, 'wave-02 must be registered');
+  assert.equal(wave.packId, 'wave-02-places-animals-v1');
+  assert.equal(wave.label, 'Places and Animals expansion');
+  assert.equal(wave.minPairs, 20);
+  assert.equal(wave.shipped, true, 'wave-02 must be shipped');
+
+  const places = wave.categories.find((category) => category.id === 'places');
+  const animals = wave.categories.find((category) => category.id === 'animals');
+  assert.equal(places?.minPairs, 10);
+  assert.equal(animals?.minPairs, 10);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-02: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const counts = new Map();
+  for (const entry of manifest.entries || []) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+  }
+  assert.ok((counts.get('places') || 0) >= 10, `places pairs: ${counts.get('places') || 0}`);
+  assert.ok((counts.get('animals') || 0) >= 10, `animals pairs: ${counts.get('animals') || 0}`);
+
+  const titles = (manifest.entries || []).flatMap((entry) => [entry.main, entry.imposter]);
+  assert.equal(titles.includes('Christ the Redeemer'), false);
+  const liberty = (manifest.entries || []).find((entry) => entry.entryId === 'places-01');
+  assert.equal(liberty?.imposter, 'Leshan Giant Buddha');
+  const pisa = (manifest.entries || []).find((entry) => entry.entryId === 'places-10');
+  assert.match(pisa?.sourceMain?.attributionText || '', /Pisa - Leaning Tower/);
+  assert.match(pisa?.sourceMain?.attributionText || '', /Resized to 1280px width/);
+  const wolf = (manifest.entries || []).find((entry) => entry.entryId === 'animals-03');
+  assert.equal(wolf?.sourceMain?.licenseType, 'cc-by');
+  assert.match(wolf?.sourceMain?.attributionText || '', /Steve Jurvetson/);
+  assert.match(wolf?.sourceMain?.attributionText || '', /Resized to 960px width/);
+  const wallaby = (manifest.entries || []).find((entry) => entry.entryId === 'animals-09');
+  assert.equal(/Lmbuga/.test(wallaby?.sourceImposter?.attributionText || ''), false);
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
