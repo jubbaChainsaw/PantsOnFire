@@ -245,6 +245,22 @@ test('lintManifest reports missing sourceMain when checkFiles is false', () => {
   assert.ok(problemsIncludeSubstring(result.problems, 'sourceMain'));
 });
 
+test('albums-complete-01 with Beatles and Pet Sounds png filenames and no source blocks fails because sourceMain is missing', () => {
+  const entry = {
+    entryId: 'albums-complete-01',
+    main: 'the Beatles - Sgt Peppers Lonely Hearts Club Band',
+    imposter: 'the Beach Boys - Pet Sounds',
+    mainMediaFile: 'the-beatles---sgt-peppers-lonely-hearts-club-band.png',
+    imposterMediaFile: 'the-beach-boys---pet-sounds.png',
+  };
+  const problems = collectEntryProblems(entry, 0, {});
+  assert.ok(problems.length > 0);
+  assert.ok(
+    problems.some((problem) => /missing sourceMain/i.test(problem)),
+    `expected missing sourceMain, got: ${JSON.stringify(problems)}`
+  );
+});
+
 test('lintManifest with checkFiles flags tiny main jpg and gif imposter', () => {
   const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'pof-picture-license-'));
   const mediaDir = path.join(tmpDir, 'public', 'assets', 'graphic-packs', 'picture', 'test-pack', 'images');

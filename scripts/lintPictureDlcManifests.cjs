@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { lintManifest } = require('./lib/pictureManifestLicense.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const picturePacksRoot = path.join(repoRoot, 'public', 'assets', 'graphic-packs', 'picture');
@@ -21,56 +22,14 @@ function walk(dir, matches = []) {
   return matches;
 }
 
-function parseManifest(filePath) {
+function lintFile(filePath) {
+  let manifest;
   try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    manifest = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch (error) {
-    return { __parseError: error.message };
+    return { ok: false, problems: [`invalid JSON: ${error.message}`] };
   }
-}
-
-function lintManifest(manifest, filePath) {
-  const problems = [];
-  if (!manifest || typeof manifest !== 'object') problems.push('manifest is not an object');
-  if (manifest.__parseError) problems.push(`invalid JSON: ${manifest.__parseError}`);
-  if (!manifest.id) problems.push('missing id');
-  if (!manifest.label) problems.push('missing label');
-  if (!manifest.category) problems.push('missing category');
-  if (manifest.category && manifest.category !== 'picture') problems.push(`unsupported category "${manifest.category}"`);
-  if (!manifest.basePath) problems.push('missing basePath');
-  if (!Array.isArray(manifest.entries) || manifest.entries.length === 0) {
-    problems.push('entries must be a non-empty array');
-  } else {
-    const entryIds = new Set();
-    manifest.entries.forEach((entry, index) => {
-      if (!entry || typeof entry !== 'object') {
-        problems.push(`entries[${index}] must be an object`);
-        return;
-      }
-      if (!entry.entryId) problems.push(`entries[${index}] missing entryId`);
-      if (entry.entryId && entryIds.has(entry.entryId)) problems.push(`duplicate entryId "${entry.entryId}"`);
-      if (entry.entryId) entryIds.add(entry.entryId);
-      if (!entry.main) problems.push(`entries[${index}] missing main`);
-      if (!entry.imposter) problems.push(`entries[${index}] missing imposter`);
-      if (!entry.mainMediaFile) problems.push(`entries[${index}] missing mainMediaFile`);
-      if (!entry.imposterMediaFile) problems.push(`entries[${index}] missing imposterMediaFile`);
-      if (entry.mainMediaFile) {
-        const mediaPath = path.join(repoRoot, 'public', manifest.basePath.replace(/^\/+/, ''), entry.mainMediaFile);
-        if (!fs.existsSync(mediaPath)) problems.push(`entries[${index}] main media missing on disk: ${entry.mainMediaFile}`);
-      }
-      if (entry.imposterMediaFile) {
-        const mediaPath = path.join(repoRoot, 'public', manifest.basePath.replace(/^\/+/, ''), entry.imposterMediaFile);
-        if (!fs.existsSync(mediaPath)) problems.push(`entries[${index}] imposter media missing on disk: ${entry.imposterMediaFile}`);
-      }
-    });
-  }
-
-  if (problems.length) {
-    console.error(`[lintPictureDlcManifests] ${filePath}`);
-    problems.forEach((problem) => console.error(`  - ${problem}`));
-    return false;
-  }
-  return true;
+  return lintManifest(manifest, { repoRoot, checkFiles: true });
 }
 
 function main() {
@@ -79,9 +38,20 @@ function main() {
     console.error('[lintPictureDlcManifests] No picture manifest files found.');
     process.exit(1);
   }
-  const ok = manifestFiles
-    .map((filePath) => lintManifest(parseManifest(filePath), filePath))
-    .every(Boolean);
+
+  let ok = true;
+  for (const filePath of manifestFiles) {
+    const result = lintFile(filePath);
+    if (!result.ok) {
+      ok = false;
+      console.error(`[lintPictureDlcManifests] ${filePath}`);
+      for (const problem of result.problems) {
+        console.error(`  - ${problem}`);
+      }
+      continue;
+    }
+    console.log(`[lintPictureDlcManifests] OK ${filePath}`);
+  }
 
   if (!ok) {
     console.error('[lintPictureDlcManifests] Validation failed.');
@@ -91,4 +61,8 @@ function main() {
   console.log(`[lintPictureDlcManifests] OK (${manifestFiles.length} manifests)`);
 }
 
-main();
+module.exports = { lintFile, main };
+
+if (require.main === module) {
+  main();
+}

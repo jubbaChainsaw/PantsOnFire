@@ -16,19 +16,24 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupId": "city",
         "groupName": "City",
         "hint": "Picture Prompt • City 1",
-        "main": "Times Square, New York",
-        "imposter": "Shibuya Crossing, Tokyo",
+        "main": "Bellevue Skyline from Cougar Mountain",
+        "imposter": "Rainy Night Umbrella",
         "mainMediaFile": "city-01-main.jpg",
         "imposterMediaFile": "city-01-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
-          "provider": "pixabay",
-          "providerId": "1587558",
-          "contributor": "ahundt",
-          "contributorProfile": "https://pixabay.com/users/ahundt-663354/",
-          "sourcePageUrl": "https://pixabay.com/photos/new-york-sightseeing-traffic-jam-1587558/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "79271870",
+          "contributor": "CommunistSquared",
+          "contributorProfile": "https://commons.wikimedia.org/wiki/User:CommunistSquared",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bellevue_Skyline_Cougar_Mountain.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "licenseType": "cc0",
+          "attributionRequired": false,
+          "attributionText": "CommunistSquared",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -37,7 +42,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/binmassam-15041405/",
           "sourcePageUrl": "https://pixabay.com/photos/umbrella-street-night-tokyo-4807314/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "binmassam",
+          "subjectRights": "none",
+          "rightsNotes": "Background lights are out of focus and are not the subject."
         }
       },
       {
@@ -57,7 +67,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/12019-12019/",
           "sourcePageUrl": "https://pixabay.com/photos/panorama-golden-gate-bridge-2154194/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "12019",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -66,7 +81,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/schliff-14384302/",
           "sourcePageUrl": "https://pixabay.com/photos/usa-america-bridge-brooklyn-bridge-5043071/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "schliff",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       }
     ]
@@ -97,7 +117,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/RitaE-19628/",
           "sourcePageUrl": "https://pixabay.com/photos/steak-meat-beef-steak-food-beef-3640560/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "RitaE",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -106,7 +131,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Alexandra_Koch-621802/",
           "sourcePageUrl": "https://pixabay.com/photos/ai-generated-monster-robot-future-7783344/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Alexandra_Koch",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       }
     ]
@@ -137,7 +167,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Pexels-2286921/",
           "sourcePageUrl": "https://pixabay.com/photos/eiffel-tower-france-landmark-map-1839974/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Pexels",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -146,7 +181,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/derwiki-562673/",
           "sourcePageUrl": "https://pixabay.com/photos/palace-london-parliament-big-ben-530055/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "derwiki",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -154,19 +194,24 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupId": "places",
         "groupName": "Places",
         "hint": "Picture Prompt • Places 2",
-        "main": "Times Square, New York",
-        "imposter": "Shibuya Crossing, Tokyo",
+        "main": "Golden Gate Bridge from Kirby Cove",
+        "imposter": "Rainy Night Umbrella",
         "mainMediaFile": "places-02-main.jpg",
         "imposterMediaFile": "places-02-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
-          "provider": "pixabay",
-          "providerId": "1587558",
-          "contributor": "ahundt",
-          "contributorProfile": "https://pixabay.com/users/ahundt-663354/",
-          "sourcePageUrl": "https://pixabay.com/photos/new-york-sightseeing-traffic-jam-1587558/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "16012698",
+          "contributor": "BenBench",
+          "contributorProfile": "https://commons.wikimedia.org/wiki/User:BenBench",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_San_Francisco_from_Kirby_Cove_bluff.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "licenseType": "cc0",
+          "attributionRequired": false,
+          "attributionText": "BenBench",
+          "subjectRights": "architecture-public",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -175,7 +220,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/binmassam-15041405/",
           "sourcePageUrl": "https://pixabay.com/photos/umbrella-street-night-tokyo-4807314/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "binmassam",
+          "subjectRights": "none",
+          "rightsNotes": "Background lights are out of focus and are not the subject."
         }
       },
       {
@@ -195,7 +245,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/KeYang-4015965/",
           "sourcePageUrl": "https://pixabay.com/photos/horseshoe-bend-grand-canyon-1908283/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "KeYang",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -204,7 +259,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Hovergood-50883554/",
           "sourcePageUrl": "https://pixabay.com/photos/utah-canyon-bryce-usa-america-9663013/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Hovergood",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -224,7 +284,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Palmeris-10026262/",
           "sourcePageUrl": "https://pixabay.com/photos/town-cyclades-greece-santorini-8310950/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Palmeris",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -233,7 +298,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/darrenquigley32-3157383/",
           "sourcePageUrl": "https://pixabay.com/photos/amalfi-coast-italy-1615509/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "darrenquigley32",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -253,7 +323,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/moremilu-11409661/",
           "sourcePageUrl": "https://pixabay.com/photos/bridge-opera-house-sydney-opera-4337422/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "moremilu",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -262,7 +337,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/designerpoint-554875/",
           "sourcePageUrl": "https://pixabay.com/photos/singapore-marina-bay-522091/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "designerpoint",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -282,7 +362,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/12019-12019/",
           "sourcePageUrl": "https://pixabay.com/photos/panorama-golden-gate-bridge-2154194/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "12019",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -291,7 +376,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/schliff-14384302/",
           "sourcePageUrl": "https://pixabay.com/photos/usa-america-bridge-brooklyn-bridge-5043071/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "schliff",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -311,7 +401,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/NeilMorrell-16040009/",
           "sourcePageUrl": "https://pixabay.com/photos/waterfall-boat-niagara-falls-canada-5050298/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "NeilMorrell",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -320,7 +415,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/ncollind-5572355/",
           "sourcePageUrl": "https://pixabay.com/photos/hypopotame-fall-victoria-zambezi-2380601/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "ncollind",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -340,7 +440,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/antonlukin-29278027/",
           "sourcePageUrl": "https://pixabay.com/photos/mountain-peak-sky-clouds-8162918/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "antonlukin",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -349,7 +454,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/ChiemSeherin-1425977/",
           "sourcePageUrl": "https://pixabay.com/photos/petra-jordan-treasure-house-4971956/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "ChiemSeherin",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -369,7 +479,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Noel_Bauza-2019050/",
           "sourcePageUrl": "https://pixabay.com/photos/sand-desert-sahara-dune-nature-7150369/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Noel_Bauza",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -378,7 +493,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/hbieser-343207/",
           "sourcePageUrl": "https://pixabay.com/photos/gobi-desert-dunes-sand-hot-sandy-692640/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "hbieser",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -398,7 +518,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Sonyuser-11407366/",
           "sourcePageUrl": "https://pixabay.com/photos/river-fishing-mountains-fisherman-5900547/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Sonyuser",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -407,7 +532,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Pexels-2286921/",
           "sourcePageUrl": "https://pixabay.com/photos/yosemite-national-park-mountains-fog-1846463/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Pexels",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -427,7 +557,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Alexas_Fotos-686414/",
           "sourcePageUrl": "https://pixabay.com/photos/lion-predator-mane-big-cat-yawning-3317670/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Alexas_Fotos",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -436,7 +571,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/SarahRichterArt-1546275/",
           "sourcePageUrl": "https://pixabay.com/photos/nature-wildlife-white-bengal-tiger-3106213/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "SarahRichterArt",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -456,7 +596,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Cimberley-2163857/",
           "sourcePageUrl": "https://pixabay.com/photos/animal-panda-mammal-species-fauna-1236875/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Cimberley",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -465,7 +610,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Wildfaces-932734/",
           "sourcePageUrl": "https://pixabay.com/photos/little-panda-red-panda-cat-bear-7504633/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Wildfaces",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -485,7 +635,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/MemoryCatcher-168384/",
           "sourcePageUrl": "https://pixabay.com/photos/emperor-penguins-baby-penguin-birds-429128/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "MemoryCatcher",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -494,7 +649,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/AidanSemmens-5096137/",
           "sourcePageUrl": "https://pixabay.com/photos/bird-puffin-seabird-ornithology-7948712/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "AidanSemmens",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -514,7 +674,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/12019-12019/",
           "sourcePageUrl": "https://pixabay.com/photos/sea-turtle-diving-animal-2361247/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "12019",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -523,7 +688,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Franziska_Stier-5710101/",
           "sourcePageUrl": "https://pixabay.com/photos/manta-manta-rays-smelled-dive-9757343/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Franziska_Stier",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -543,7 +713,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Holgi-5825/",
           "sourcePageUrl": "https://pixabay.com/photos/koalas-animals-wildlife-mammals-61189/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Holgi",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -552,7 +727,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/fgcreative83-17717069/",
           "sourcePageUrl": "https://pixabay.com/photos/desert-fox-fennec-ears-wildlife-8329852/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "fgcreative83",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -572,7 +752,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/12019-12019/",
           "sourcePageUrl": "https://pixabay.com/photos/iceland-arctic-fox-fox-white-1979445/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "12019",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -581,7 +766,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/fgcreative83-17717069/",
           "sourcePageUrl": "https://pixabay.com/photos/desert-fox-fennec-ears-wildlife-8329852/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "fgcreative83",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -601,7 +791,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/gillag-354277/",
           "sourcePageUrl": "https://pixabay.com/photos/animals-dolphin-sea-water-swimming-402288/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "gillag",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -610,7 +805,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/djmboxsterman-685017/",
           "sourcePageUrl": "https://pixabay.com/photos/orca-killer-whale-ocean-pod-596875/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "djmboxsterman",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -630,7 +830,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/strichpunkt-2136421/",
           "sourcePageUrl": "https://pixabay.com/photos/snow-leopard-leopard-big-cat-snow-1985510/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "strichpunkt",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -639,7 +844,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/LionMountain-4565059/",
           "sourcePageUrl": "https://pixabay.com/photos/clouded-leopard-leopard-animal-7032208/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "LionMountain",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -659,7 +869,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/kolibri5-240538/",
           "sourcePageUrl": "https://pixabay.com/photos/zebra-giraffe-africa-namibia-1170177/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "kolibri5",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -668,7 +883,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Bluesnap-43950/",
           "sourcePageUrl": "https://pixabay.com/photos/zebras-safari-game-wildlife-8403717/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Bluesnap",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -688,7 +908,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/christels-3741991/",
           "sourcePageUrl": "https://pixabay.com/photos/bald-eagle-eagle-raptor-bird-3209427/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "christels",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -697,7 +922,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/sharkolot-25467781/",
           "sourcePageUrl": "https://pixabay.com/photos/golden-eagle-eagle-bird-nature-7555959/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "sharkolot",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -717,7 +947,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/heinanlan-4848582/",
           "sourcePageUrl": "https://pixabay.com/photos/pizza-gourmet-margherita-pizza-2446700/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "heinanlan",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -726,7 +961,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/garten-gg-201217/",
           "sourcePageUrl": "https://pixabay.com/photos/eat-pizza-drink-restaurant-wine-1237431/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "garten-gg",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -746,7 +986,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Mekan_4-30596012/",
           "sourcePageUrl": "https://pixabay.com/photos/sushi-menu-restaurant-food-kitchen-8113165/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Mekan_4",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -755,7 +1000,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/menglei-5874694/",
           "sourcePageUrl": "https://pixabay.com/photos/sashimi-platter-sashimi-platter-1-2495970/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "menglei",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -775,7 +1025,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/RobertoCardona-1936779/",
           "sourcePageUrl": "https://pixabay.com/photos/burger-cheeseburger-chips-food-1156564/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "RobertoCardona",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -784,7 +1039,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/SylwesterL-34617078/",
           "sourcePageUrl": "https://pixabay.com/photos/hamburger-sandwich-chicken-healthy-8026582/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "SylwesterL",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -804,7 +1064,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Yezmin-6616966/",
           "sourcePageUrl": "https://pixabay.com/photos/tacos-pastor-tacos-tacos-mexico-4505032/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Yezmin",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -813,7 +1078,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/rafasuarezfoto-16837304/",
           "sourcePageUrl": "https://pixabay.com/photos/tortilla-burrito-mexican-burritos-5247120/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "rafasuarezfoto",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -833,7 +1103,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/juno1412-7661763/",
           "sourcePageUrl": "https://pixabay.com/photos/ramen-noodles-dish-food-5579023/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "juno1412",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -842,7 +1117,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/jatocreate-5529266/",
           "sourcePageUrl": "https://pixabay.com/photos/gourmet-food-noodle-bowl-pho-2483659/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "jatocreate",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -862,7 +1142,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/sankethstudio-17716849/",
           "sourcePageUrl": "https://pixabay.com/photos/butter-chicken-food-dish-meal-7614835/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "sankethstudio",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -871,7 +1156,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/veersajid-8760427/",
           "sourcePageUrl": "https://pixabay.com/photos/tikka-chicken-meal-dinner-plate-7490195/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "veersajid",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -891,7 +1181,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/51581-51581/",
           "sourcePageUrl": "https://pixabay.com/photos/food-dishes-meals-cuisine-soup-366875/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "51581",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -900,7 +1195,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/RitaE-19628/",
           "sourcePageUrl": "https://pixabay.com/photos/chocolate-mousse-au-chocolat-cream-3913334/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "RitaE",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -920,7 +1220,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/StockSnap-894430/",
           "sourcePageUrl": "https://pixabay.com/photos/pancake-raspberry-blueberry-fruit-2562707/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "StockSnap",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -929,7 +1234,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/JillWellington-334088/",
           "sourcePageUrl": "https://pixabay.com/photos/waffles-breakfast-morning-berries-5192625/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "JillWellington",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -949,7 +1259,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/PublicDomainPictures-14/",
           "sourcePageUrl": "https://pixabay.com/photos/lettuce-white-back-food-71333/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "PublicDomainPictures",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -958,7 +1273,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/galyafanaseva-19830457/",
           "sourcePageUrl": "https://pixabay.com/photos/salad-greek-salad-feta-food-plate-5904093/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "galyafanaseva",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -978,7 +1298,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Daria-Yakovleva-3938704/",
           "sourcePageUrl": "https://pixabay.com/photos/cake-piece-plate-dessert-pastry-1971552/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Daria-Yakovleva",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -987,7 +1312,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/leppäkerttu-6331387/",
           "sourcePageUrl": "https://pixabay.com/photos/dessert-chocolate-tart-suede-pieces-3347905/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "leppäkerttu",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1007,7 +1337,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/TheOtherKev-9436196/",
           "sourcePageUrl": "https://pixabay.com/photos/swift-swift-in-flight-swift-flying-5241406/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "TheOtherKev",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1016,7 +1351,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/garten-gg-201217/",
           "sourcePageUrl": "https://pixabay.com/photos/venice-canale-grande-gondolier-city-3183168/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "garten-gg",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1036,7 +1376,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/ghorng-5898915/",
           "sourcePageUrl": "https://pixabay.com/photos/lotus-budding-johnson-show-3560651/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "ghorng",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1045,7 +1390,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Didgeman-153208/",
           "sourcePageUrl": "https://pixabay.com/photos/church-window-baptism-sacrament-1016443/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Didgeman",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1054,27 +1404,37 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupName": "Pic & Mix",
         "hint": "Picture Prompt • Pic & Mix 3",
         "main": "Laptop Workspace with Coffee",
-        "imposter": "Cristiano Ronaldo Bronze Statue",
+        "imposter": "Harbor Marina Boats",
         "mainMediaFile": "celebrities-03-main.jpg",
         "imposterMediaFile": "celebrities-03-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
-          "provider": "pixabay",
-          "providerId": "836566",
-          "contributor": "yasheshajmera0",
-          "contributorProfile": "https://pixabay.com/users/yasheshajmera0-1188048/",
-          "sourcePageUrl": "https://pixabay.com/photos/laptop-messi-work-table-coffee-836566/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "196345357",
+          "contributor": "Shixart1985",
+          "contributorProfile": "https://commons.wikimedia.org/wiki/User:Shixart1985",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Coffee_and_workspace_setup_on_a_desk_during_a_productive_morning_session.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseType": "cc-by",
+          "attributionRequired": true,
+          "attributionText": "Shixart1985, CC BY 2.0, via Wikimedia Commons",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
-          "provider": "pixabay",
-          "providerId": "3063482",
-          "contributor": "christophpeters_net",
-          "contributorProfile": "https://pixabay.com/users/christophpeters_net-5661234/",
-          "sourcePageUrl": "https://pixabay.com/photos/travel-cristiano-ronaldo-cr7-bronze-3063482/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "86394790",
+          "contributor": "W.carter",
+          "contributorProfile": "https://commons.wikimedia.org/wiki/User:W.carter",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Motorboats_in_Rixö_Marina.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "licenseType": "cc0",
+          "attributionRequired": false,
+          "attributionText": "W.carter",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1094,7 +1454,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/rhae-1009277/",
           "sourcePageUrl": "https://pixabay.com/photos/cruise-ship-night-port-ship-759796/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "rhae",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1103,7 +1468,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/tomchill-11724380/",
           "sourcePageUrl": "https://pixabay.com/photos/fireworks-harbour-night-celebration-4021214/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "tomchill",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1111,28 +1481,38 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupId": "pic-mix",
         "groupName": "Pic & Mix",
         "hint": "Picture Prompt • Pic & Mix 5",
-        "main": "Pop Star Portrait",
-        "imposter": "Celebrity Chef in Kitchen",
+        "main": "Empty Concert Stage",
+        "imposter": "Home Kitchen Counter",
         "mainMediaFile": "celebrities-05-main.jpg",
         "imposterMediaFile": "celebrities-05-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
-          "provider": "pixabay",
-          "providerId": "749861",
-          "contributor": "Meromex",
-          "contributorProfile": "https://pixabay.com/users/Meromex-839066/",
-          "sourcePageUrl": "https://pixabay.com/photos/rihanna-singer-pop-star-musician-749861/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "81108916",
+          "contributor": "Anthony Sertel Dean",
+          "contributorProfile": "",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Tank_-_98_Seat_Theater.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseType": "cc-by-sa",
+          "attributionRequired": true,
+          "attributionText": "Anthony Sertel Dean, CC BY-SA 4.0, via Wikimedia Commons",
+          "subjectRights": "none",
+          "rightsNotes": "Share-alike: adaptations must be distributed under CC BY-SA 4.0 or a compatible license."
         },
         "sourceImposter": {
-          "provider": "pixabay",
-          "providerId": "8295997",
-          "contributor": "jamestahhan",
-          "contributorProfile": "https://pixabay.com/users/jamestahhan-36779964/",
-          "sourcePageUrl": "https://pixabay.com/photos/chef-james-tahhan-kitchen-8295997/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "75845225",
+          "contributor": "Infrogmation of New Orleans",
+          "contributorProfile": "https://www.flickr.com/photos/infrogmation/",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Maple_St_House_Kitchen_Counter_New_Orleans.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseType": "cc-by",
+          "attributionRequired": true,
+          "attributionText": "Infrogmation of New Orleans, CC BY 2.0, via Wikimedia Commons",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1152,7 +1532,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/johnnyyip35-2741935/",
           "sourcePageUrl": "https://pixabay.com/photos/clownfish-sea-fish-tank-nemo-1453910/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "johnnyyip35",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1161,7 +1546,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/black07jack-5775335/",
           "sourcePageUrl": "https://pixabay.com/photos/spectrum-engineers-wenzhou-ryan-2457746/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "black07jack",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1181,7 +1571,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/corgaasbeek-905824/",
           "sourcePageUrl": "https://pixabay.com/photos/bronze-statue-the-lion-and-the-mouse-931205/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "corgaasbeek",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1190,7 +1585,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/cocoparisienne-127419/",
           "sourcePageUrl": "https://pixabay.com/photos/cat-animal-cat-portrait-cats-eyes-1045782/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "cocoparisienne",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1210,7 +1610,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Erik_Karits-15012370/",
           "sourcePageUrl": "https://pixabay.com/photos/reptile-lizard-species-wildlife-7002082/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Erik_Karits",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1219,7 +1624,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Aurélien-Barre-3842842/",
           "sourcePageUrl": "https://pixabay.com/photos/river-rocks-dusk-evening-sky-6302869/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Aurélien-Barre",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1239,7 +1649,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/12photography-43147013/",
           "sourcePageUrl": "https://pixabay.com/photos/gordon-dog-animal-setter-mammal-8664726/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "12photography",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1248,7 +1663,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/stux-12364/",
           "sourcePageUrl": "https://pixabay.com/photos/restaurant-drinks-menu-water-glass-425598/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "stux",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1256,19 +1676,24 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupId": "pic-mix",
         "groupName": "Pic & Mix",
         "hint": "Picture Prompt • Pic & Mix 10",
-        "main": "Albert Einstein Forest Artwork",
+        "main": "Charles Darwin, 1868",
         "imposter": "Rosary and First-Communion Booklet",
         "mainMediaFile": "celebrities-10-main.jpg",
         "imposterMediaFile": "celebrities-10-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
-          "provider": "pixabay",
-          "providerId": "2699432",
-          "contributor": "TOZ969",
-          "contributorProfile": "https://pixabay.com/users/TOZ969-6038028/",
-          "sourcePageUrl": "https://pixabay.com/photos/celebrity-forest-einstein-2699432/",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "provider": "wikimedia",
+          "providerId": "5823491",
+          "contributor": "Julia Margaret Cameron",
+          "contributorProfile": "https://commons.wikimedia.org/wiki/Creator:Julia_Margaret_Cameron",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_photograph_by_Julia_Margaret_Cameron,_1868.jpg",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licenseType": "public-domain",
+          "attributionRequired": false,
+          "attributionText": "Julia Margaret Cameron, 1868",
+          "subjectRights": "public-domain-person",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1277,7 +1702,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/pompi-2101529/",
           "sourcePageUrl": "https://pixabay.com/photos/rosary-first-communion-booklet-1756636/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "pompi",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1297,7 +1727,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Pexels-2286921/",
           "sourcePageUrl": "https://pixabay.com/photos/bleachers-soccer-field-stadium-1867992/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Pexels",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1306,7 +1741,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Pexels-2286921/",
           "sourcePageUrl": "https://pixabay.com/photos/athletes-american-football-players-1867185/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Pexels",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1326,7 +1766,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Nolde-4379/",
           "sourcePageUrl": "https://pixabay.com/photos/red-bull-automobile-f1-2387317/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Nolde",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1335,7 +1780,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/edinikolic-4685873/",
           "sourcePageUrl": "https://pixabay.com/photos/indycar-sebring-international-raceway-6951839/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "edinikolic",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1355,7 +1805,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/hansmarkutt-6479460/",
           "sourcePageUrl": "https://pixabay.com/photos/tennis-play-tennis-court-ball-5782695/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "hansmarkutt",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1364,7 +1819,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/saif71-20338051/",
           "sourcePageUrl": "https://pixabay.com/photos/badminton-racket-shuttlecock-sport-6030861/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "saif71",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1384,7 +1844,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/KeithJJ-2328014/",
           "sourcePageUrl": "https://pixabay.com/photos/basketball-professional-nba-action-1544370/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "KeithJJ",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1393,7 +1858,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/MARTINOPHUC-13713779/",
           "sourcePageUrl": "https://pixabay.com/photos/italy-rome-colosseum-sunset-9505450/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "MARTINOPHUC",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1413,7 +1883,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/janeb13-725943/",
           "sourcePageUrl": "https://pixabay.com/photos/olympic-swimming-pool-water-sport-1185774/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "janeb13",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1422,7 +1897,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/kidsnewshu-5999490/",
           "sourcePageUrl": "https://pixabay.com/photos/water-polo-ball-ball-water-polo-5537642/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "kidsnewshu",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1442,7 +1922,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/chabotphoto-568036/",
           "sourcePageUrl": "https://pixabay.com/photos/baseball-field-sports-field-1495659/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "chabotphoto",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1451,7 +1936,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/shents-941341/",
           "sourcePageUrl": "https://pixabay.com/photos/cricket-bowling-cricketer-wicket-724614/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "shents",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1471,7 +1961,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/WikiImages-1897/",
           "sourcePageUrl": "https://pixabay.com/photos/boxing-sport-boxing-match-athletes-62867/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "WikiImages",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1480,7 +1975,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/GoldBJJ-38090518/",
           "sourcePageUrl": "https://pixabay.com/photos/men-jiu-jitsu-jujutsu-sports-8151667/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "GoldBJJ",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1500,7 +2000,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/markusspiske-670330/",
           "sourcePageUrl": "https://pixabay.com/photos/golf-tee-golf-course-golf-club-1486354/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "markusspiske",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1509,7 +2014,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/jatocreate-5529266/",
           "sourcePageUrl": "https://pixabay.com/photos/disc-golf-frisbee-golf-basket-sport-5389182/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "jatocreate",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1529,7 +2039,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/MrTozzo-4504333/",
           "sourcePageUrl": "https://pixabay.com/photos/skate-skateboard-sport-fun-jump-6781021/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "MrTozzo",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1538,7 +2053,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/bottomlayercz0-728373/",
           "sourcePageUrl": "https://pixabay.com/photos/child-bmx-bike-bikepark-skate-park-613197/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "bottomlayercz0",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1558,7 +2078,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/mystraysoul-10217405/",
           "sourcePageUrl": "https://pixabay.com/photos/snow-skiing-people-trees-forest-5828736/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "mystraysoul",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1567,7 +2092,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Antelao-1296365/",
           "sourcePageUrl": "https://pixabay.com/photos/riders-snowboarder-snowboard-1939640/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Antelao",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1587,7 +2117,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/OrnaW-8155178/",
           "sourcePageUrl": "https://pixabay.com/photos/flight-airplane-passengers-plane-4516478/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "OrnaW",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1596,7 +2131,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/ArminEP-8300920/",
           "sourcePageUrl": "https://pixabay.com/photos/shinkansen-bullet-train-5237269/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "ArminEP",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1616,7 +2156,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/susindia30-282773/",
           "sourcePageUrl": "https://pixabay.com/photos/hotel-lobby-interior-design-decor-362568/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "susindia30",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1625,7 +2170,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/palacioerick-12046063/",
           "sourcePageUrl": "https://pixabay.com/photos/indoors-vacation-table-wine-4234071/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "palacioerick",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1645,7 +2195,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/romaneau-834195/",
           "sourcePageUrl": "https://pixabay.com/photos/beach-resort-jetty-pier-boardwalk-666122/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "romaneau",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1654,7 +2209,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Julius_Silver-4371822/",
           "sourcePageUrl": "https://pixabay.com/photos/schilthorn-mountain-station-summit-3033448/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Julius_Silver",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1674,7 +2234,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/jprohaszka-75254/",
           "sourcePageUrl": "https://pixabay.com/photos/bangkok-river-market-boats-5863391/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "jprohaszka",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1683,7 +2248,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/DEZALB-1045091/",
           "sourcePageUrl": "https://pixabay.com/photos/marrakech-souk-market-lamp-893639/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "DEZALB",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1703,7 +2273,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Ildigo-5925188/",
           "sourcePageUrl": "https://pixabay.com/photos/gondola-gondola-ride-venice-water-2814777/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Ildigo",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1712,7 +2287,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/solihinkentjana-13204956/",
           "sourcePageUrl": "https://pixabay.com/photos/dancing-house-canal-cruise-amsterdam-4381840/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "solihinkentjana",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1732,7 +2312,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/xiSerge-15871962/",
           "sourcePageUrl": "https://pixabay.com/photos/island-waves-sunset-ocean-shore-7710290/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "xiSerge",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1741,7 +2326,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/Kanenori-4749850/",
           "sourcePageUrl": "https://pixabay.com/photos/lighthouse-starry-sky-universe-6785763/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "Kanenori",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1761,7 +2351,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/ejakob-43751/",
           "sourcePageUrl": "https://pixabay.com/photos/leopard-safari-africa-kenya-163035/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "ejakob",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1770,7 +2365,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/finalcall90-14783712/",
           "sourcePageUrl": "https://pixabay.com/photos/dubai-desert-girl-sand-4736936/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "finalcall90",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1790,7 +2390,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/getluckman-2297328/",
           "sourcePageUrl": "https://pixabay.com/photos/japan-train-station-train-tokyo-1874458/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "getluckman",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1799,7 +2404,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/TheOtherKev-9436196/",
           "sourcePageUrl": "https://pixabay.com/photos/book-person-reading-railway-train-6606414/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "TheOtherKev",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1819,7 +2429,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/TieuBaoTruong-9985330/",
           "sourcePageUrl": "https://pixabay.com/photos/chilli-nature-terrace-9202873/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "TieuBaoTruong",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1828,7 +2443,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/user32212-763448/",
           "sourcePageUrl": "https://pixabay.com/photos/trastevere-rome-roman-urban-street-2394554/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "user32212",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
       },
       {
@@ -1848,7 +2468,12 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/diksharathorealwar-25013596/",
           "sourcePageUrl": "https://pixabay.com/photos/buildings-skyline-architecture-6899298/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "diksharathorealwar",
+          "subjectRights": "none",
+          "rightsNotes": ""
         },
         "sourceImposter": {
           "provider": "pixabay",
@@ -1857,206 +2482,13 @@ export const PICTURE_DLC_MANIFESTS = [
           "contributorProfile": "https://pixabay.com/users/zephylwer0-621585/",
           "sourcePageUrl": "https://pixabay.com/photos/buildings-skyline-city-lights-647400/",
           "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/"
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseType": "pixabay",
+          "attributionRequired": false,
+          "attributionText": "zephylwer0",
+          "subjectRights": "none",
+          "rightsNotes": ""
         }
-      }
-    ]
-  },
-  {
-    "id": "music-albums-complete-v1",
-    "version": 1,
-    "label": "Completed Music Albums Picture Pack",
-    "category": "picture",
-    "releaseChannel": "dlc",
-    "enabled": true,
-    "basePath": "/assets/graphic-packs/picture/music-albums-complete-v1/images",
-    "entries": [
-      {
-        "entryId": "albums-complete-01",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 1",
-        "main": "the Beatles - Sgt Peppers Lonely Hearts Club Band",
-        "imposter": "the Beach Boys - Pet Sounds",
-        "mainMediaFile": "the-beatles---sgt-peppers-lonely-hearts-club-band.png",
-        "imposterMediaFile": "the-beach-boys---pet-sounds.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-02",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 2",
-        "main": "the Beach Boys - Pet Sounds",
-        "imposter": "the Beatles - Sgt Peppers Lonely Hearts Club Band",
-        "mainMediaFile": "the-beach-boys---pet-sounds.png",
-        "imposterMediaFile": "the-beatles---sgt-peppers-lonely-hearts-club-band.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-03",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 3",
-        "main": "Blur - Parklife",
-        "imposter": "Oasis - Definitely Maybe",
-        "mainMediaFile": "blur---parklife.png",
-        "imposterMediaFile": "oasis---definitely-maybe.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-04",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 4",
-        "main": "Oasis - Definitely Maybe",
-        "imposter": "Blur - Parklife",
-        "mainMediaFile": "oasis---definitely-maybe.png",
-        "imposterMediaFile": "blur---parklife.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-05",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 5",
-        "main": "Radiohead - OK Computer",
-        "imposter": "Nirvana - Nevermind",
-        "mainMediaFile": "radiohead---ok-computer.png",
-        "imposterMediaFile": "nirvana---nevermind.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-06",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 6",
-        "main": "Nirvana - Nevermind",
-        "imposter": "Radiohead - OK Computer",
-        "mainMediaFile": "nirvana---nevermind.png",
-        "imposterMediaFile": "radiohead---ok-computer.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-07",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 7",
-        "main": "the Clash - London Calling",
-        "imposter": "the Rolling Stones - Let It Bleed",
-        "mainMediaFile": "the-clash---london-calling.png",
-        "imposterMediaFile": "the-rolling-stones---let-it-bleed.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-08",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 8",
-        "main": "the Rolling Stones - Let It Bleed",
-        "imposter": "the Clash - London Calling",
-        "mainMediaFile": "the-rolling-stones---let-it-bleed.png",
-        "imposterMediaFile": "the-clash---london-calling.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-09",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 9",
-        "main": "Metallica - Master of Puppets",
-        "imposter": "Slipknot - Slipknot",
-        "mainMediaFile": "metallica---master-of-puppets.png",
-        "imposterMediaFile": "slipknot---slipknot.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-10",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 10",
-        "main": "Slipknot - Slipknot",
-        "imposter": "Limp Bizkit - Significant Other",
-        "mainMediaFile": "slipknot---slipknot.png",
-        "imposterMediaFile": "limp-bizkit---significant-other.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-11",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 11",
-        "main": "No Doubt - Tragic Kingdom",
-        "imposter": "Blondie - Parallel Lines",
-        "mainMediaFile": "no-doubt---tragic-kingdom.png",
-        "imposterMediaFile": "blondie---parallel-lines.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-12",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 12",
-        "main": "Blondie - Parallel Lines",
-        "imposter": "No Doubt - Tragic Kingdom",
-        "mainMediaFile": "blondie---parallel-lines.png",
-        "imposterMediaFile": "no-doubt---tragic-kingdom.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-13",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 13",
-        "main": "Aqua - Aquarium",
-        "imposter": "Robbie Williams - Escapology",
-        "mainMediaFile": "aqua---aquarium.png",
-        "imposterMediaFile": "robbie-williams---escapology.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-14",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 14",
-        "main": "the Smashing Pumpkins - Mellon Collie and the Infinite Sadness",
-        "imposter": "Radiohead - OK Computer",
-        "mainMediaFile": "the-smashing-pumpkins---mellon-collie-and-the-infinite-sadness.png",
-        "imposterMediaFile": "radiohead---ok-computer.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-15",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 15",
-        "main": "2Pac - All Eyez on Me",
-        "imposter": "Robbie Williams - Escapology",
-        "mainMediaFile": "2pac---all-eyez-on-me.png",
-        "imposterMediaFile": "robbie-williams---escapology.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-16",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 16",
-        "main": "Robbie Williams - Escapology",
-        "imposter": "2Pac - All Eyez on Me",
-        "mainMediaFile": "robbie-williams---escapology.png",
-        "imposterMediaFile": "2pac---all-eyez-on-me.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
-      },
-      {
-        "entryId": "albums-complete-17",
-        "groupId": "music-albums-complete",
-        "groupName": "Music Albums Complete",
-        "hint": "Picture Prompt • Albums Complete 17",
-        "main": "Limp Bizkit - Significant Other",
-        "imposter": "Metallica - Master of Puppets",
-        "mainMediaFile": "limp-bizkit---significant-other.png",
-        "imposterMediaFile": "metallica---master-of-puppets.png",
-        "previewLabel": "Describe the completed album-cover parody image clearly without naming the exact album."
       }
     ]
   }

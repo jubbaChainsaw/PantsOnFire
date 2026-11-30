@@ -7,20 +7,25 @@
   "entries": [
     {
       "entryId": "city-01",
-      "mainQuery": "Times Square, New York",
-      "imposterQuery": "Shibuya Crossing, Tokyo",
-      "selectedMainQuery": "Times Square, New York",
-      "selectedImposterQuery": "Shibuya Crossing, Tokyo",
+      "mainQuery": "Bellevue Skyline from Cougar Mountain",
+      "imposterQuery": "Rainy Night Umbrella",
+      "selectedMainQuery": "Bellevue Skyline from Cougar Mountain",
+      "selectedImposterQuery": "Rainy Night Umbrella",
       "relaxedDedupMain": false,
       "relaxedDedupImposter": false,
       "sourceMain": {
-        "provider": "pixabay",
-        "providerId": "1587558",
-        "contributor": "ahundt",
-        "contributorProfile": "https://pixabay.com/users/ahundt-663354/",
-        "sourcePageUrl": "https://pixabay.com/photos/new-york-sightseeing-traffic-jam-1587558/",
-        "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "provider": "wikimedia",
+        "providerId": "79271870",
+        "contributor": "CommunistSquared",
+        "contributorProfile": "https://commons.wikimedia.org/wiki/User:CommunistSquared",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bellevue_Skyline_Cougar_Mountain.jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "licenseType": "cc0",
+        "attributionRequired": false,
+        "attributionText": "CommunistSquared",
+        "subjectRights": "none",
+        "rightsNotes": ""
       },
       "sourceImposter": {
         "provider": "pixabay",
@@ -29,7 +34,12 @@
         "contributorProfile": "https://pixabay.com/users/binmassam-15041405/",
         "sourcePageUrl": "https://pixabay.com/photos/umbrella-street-night-tokyo-4807314/",
         "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "licenseUrl": "https://pixabay.com/service/license-summary/",
+        "licenseType": "pixabay",
+        "attributionRequired": false,
+        "attributionText": "binmassam",
+        "subjectRights": "none",
+        "rightsNotes": "Background lights are out of focus and are not the subject."
       }
     },
     {
@@ -47,7 +57,12 @@
         "contributorProfile": "https://pixabay.com/users/12019-12019/",
         "sourcePageUrl": "https://pixabay.com/photos/panorama-golden-gate-bridge-2154194/",
         "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "licenseUrl": "https://pixabay.com/service/license-summary/",
+        "licenseType": "pixabay",
+        "attributionRequired": false,
+        "attributionText": "12019",
+        "subjectRights": "none",
+        "rightsNotes": ""
       },
       "sourceImposter": {
         "provider": "pixabay",
@@ -56,7 +71,12 @@
         "contributorProfile": "https://pixabay.com/users/schliff-14384302/",
         "sourcePageUrl": "https://pixabay.com/photos/usa-america-bridge-brooklyn-bridge-5043071/",
         "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "licenseUrl": "https://pixabay.com/service/license-summary/",
+        "licenseType": "pixabay",
+        "attributionRequired": false,
+        "attributionText": "schliff",
+        "subjectRights": "none",
+        "rightsNotes": ""
       }
     }
   ]
