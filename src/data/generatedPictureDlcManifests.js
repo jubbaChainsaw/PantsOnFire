@@ -4119,7 +4119,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "Pain au chocolat aux amandes fourré à la crème by Syced, CC0",
           "subjectRights": "none",
-          "rightsNotes": ""
+          "rightsNotes": "Cropped to the pastry so the bakery name on the wrapper is not readable."
         }
       },
       {
@@ -4768,7 +4768,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": false,
           "attributionText": "De Buffel, Stuurrad foto 7 by Alf van Beem, CC0",
           "subjectRights": "none",
-          "rightsNotes": "Distant figures on the deck are not recognizable."
+          "rightsNotes": "Cropped to the wheel, removing people standing on the deck."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -5326,9 +5326,9 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
           "licenseType": "cc-by",
           "attributionRequired": true,
-          "attributionText": "Bow-tie-colour-isolated by Pete; isolated by Themightyquill, CC BY 2.0. Resized to 1280px width for in-game clue display",
+          "attributionText": "Bow-tie-colour-isolated by Pete; isolated by Themightyquill, CC BY 2.0. Cropped to the bow tie, removing the wearer's chin. Resized to 1088px width for in-game clue display",
           "subjectRights": "none",
-          "rightsNotes": "Close crop of a worn bow tie; no face is visible."
+          "rightsNotes": "Close crop of the bow tie; no face is visible. CC BY 2.0."
         }
       },
       {
