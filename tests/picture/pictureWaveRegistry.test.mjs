@@ -411,6 +411,115 @@ test('wave-05 superstitions school roommate and weird is shipped with ten pairs 
   }
 });
 
+const WAVE_06_PRIOR_PACK_IDS = [
+  ...WAVE_05_PRIOR_PACK_IDS,
+  'wave-05-superstitions-school-roommate-weird-v1',
+];
+
+const WAVE_06_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+
+const WAVE_06_BLOCKED_TITLE = /\b(taylor swift|beyonc[eé]|rihanna|zendaya|messi|ronaldo|adele|keanu|harry potter|hunger games|percy jackson|lord of the rings|persistence of memory|guernica|nighthawks|the son of man|weeping woman|einstein|hollywood sign|atomium|oscar|academy award|nike|lego|barbie|coca-cola|starbucks|logo)\b/i;
+
+test('wave-06 art books pic-mix and history props is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-06');
+  assert.ok(wave, 'wave-06 must be registered');
+  assert.equal(wave.packId, 'wave-06-art-books-picmix-history-v1');
+  assert.equal(wave.label, 'Art, Books, Pic & Mix, History props');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-06 must be shipped');
+
+  const art = wave.categories.find((category) => category.id === 'art');
+  const books = wave.categories.find((category) => category.id === 'books');
+  const picMix = wave.categories.find((category) => category.id === 'pic-mix');
+  const celebrities = wave.categories.find((category) => category.id === 'celebrities');
+  assert.equal(art?.minPairs, 10);
+  assert.equal(books?.minPairs, 10);
+  assert.equal(picMix?.minPairs, 10);
+  assert.equal(celebrities?.minPairs, 10);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-06: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-06 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-06 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_06_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of living celebrities, trademarks, and copyrighted works: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const source = entry[key];
+      assert.ok(
+        WAVE_06_FREE_LICENSES.has(source?.licenseType),
+        `${entry.entryId} ${key} licenseType ${source?.licenseType} is not a free license`,
+      );
+      assert.notEqual(source?.subjectRights, 'living-person');
+      assert.notEqual(source?.subjectRights, 'estate-controlled');
+      assert.notEqual(source?.subjectRights, 'editorial');
+      if (entry.groupId === 'celebrities' && source?.subjectRights === 'public-domain-person') {
+        assert.equal(
+          source.licenseType,
+          'public-domain',
+          `${entry.entryId} ${key} historical portrait must be public domain`,
+        );
+      } else {
+        assert.equal(
+          source?.subjectRights,
+          'none',
+          `${entry.entryId} ${key} must be an object or artwork clue with subjectRights none`,
+        );
+      }
+    }
+  }
+  assert.equal(counts.get('art'), 10, 'wave-06 art must ship exactly 10 pairs');
+  assert.equal(counts.get('books'), 10, 'wave-06 books must ship exactly 10 pairs');
+  assert.equal(counts.get('pic-mix'), 10, 'wave-06 pic-mix must ship exactly 10 pairs');
+  assert.equal(counts.get('celebrities'), 10, 'wave-06 celebrities must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_06_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-06 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
