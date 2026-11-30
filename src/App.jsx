@@ -62,6 +62,7 @@ import {
 } from "./components/ui/dialog";
 import { Switch } from "./components/ui/switch";
 import { PASS_THE_PHONE_ROUND_TYPES, ROUND_TYPES } from "./data/roundTypes";
+import { caughtLiarIds } from "./game/caughtLiars";
 import { THEME_META } from "./data/themes";
 import { getThemeHostAssets, THEME_ASSETS } from "./data/themeAssets";
 import {
@@ -1169,10 +1170,7 @@ function calculateRoundResolutionLocal(players, round, votesByPlayerId = {}) {
     tally[targetId] = (tally[targetId] || 0) + 1;
   });
   const liarIds = round?.imposterIds || [];
-  const topVotes = Math.max(0, ...Object.values(tally));
-  const caughtLiars = liarIds.filter(
-    (id) => (tally[id] || 0) > 0 && (tally[id] || 0) === topVotes,
-  );
+  const caughtLiars = caughtLiarIds({ players, liarIds, tally });
   const imposterCaught =
     liarIds.length > 0 ? caughtLiars.length === liarIds.length : false;
   const isGrillRound = round?.roundTypeId === "grill";

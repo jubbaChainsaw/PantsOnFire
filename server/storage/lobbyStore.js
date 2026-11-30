@@ -2,6 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { buildDefaultHotSeatCategories } from '../../src/data/buildDefaultHotSeatCategories.js';
 import { makePromptId } from '../../src/prompts/promptId.js';
 import { pickPrompt } from '../../src/prompts/promptPicker.js';
+import { caughtLiarIds } from '../../src/game/caughtLiars.js';
 import {
   createLobbyHistory,
   ingestPlayerHistory,
@@ -206,8 +207,7 @@ function scoreRoundServer(players, round, votesByPlayerId = {}) {
     tally[votedFor] = (tally[votedFor] || 0) + 1;
   }
   const liarIds = round.imposterIds || [];
-  const topVotes = Math.max(0, ...Object.values(tally));
-  const caughtLiars = liarIds.filter((id) => (tally[id] || 0) > 0 && (tally[id] || 0) === topVotes);
+  const caughtLiars = caughtLiarIds({ players, liarIds, tally });
   const imposterCaught = caughtLiars.length === liarIds.length;
   const isGrillRound = round.roundTypeId === 'grill';
   const grillData = isGrillRound && round?.grillData && typeof round.grillData === 'object'
