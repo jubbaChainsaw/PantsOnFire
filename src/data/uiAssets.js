@@ -44,6 +44,7 @@ export const UI_GAME_MODE_ICON_BY_ID = Object.freeze({
   noise: `${UI_GAME_MODE_ICON_BASE}/noise.png`,
   chain: `${UI_GAME_MODE_ICON_BASE}/chain.png`,
   grill: `${UI_GAME_MODE_ICON_BASE}/grill.png`,
+  boxonfire: '/assets/images/round-types/boxonfire-logo.svg',
   sound: `${UI_GAME_MODE_ICON_BASE}/sound.png`,
   video: `${UI_GAME_MODE_ICON_BASE}/video.png`,
 });

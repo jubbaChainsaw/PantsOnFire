@@ -6,7 +6,7 @@ export function buildRequiredPictureCredits(manifests) {
     if (manifest?.enabled === false) continue;
 
     for (const entry of manifest.entries || []) {
-      for (const key of ['sourceMain', 'sourceImposter']) {
+      for (const key of ['sourceMain', 'sourceImposter', 'source']) {
         const source = entry?.[key];
         if (!source || source.attributionRequired !== true) continue;
         if (!source.attributionText || !String(source.attributionText).trim()) continue;

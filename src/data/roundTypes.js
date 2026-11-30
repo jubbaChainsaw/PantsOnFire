@@ -1,3 +1,5 @@
+import { BOX_ON_FIRE_AVAILABLE } from '../rounds/boxOnFire/layerPool.js';
+
 export const ROUND_TYPES = {
   prompt: {
     id: 'prompt',
@@ -65,10 +67,10 @@ export const ROUND_TYPES = {
   boxonfire: {
     id: 'boxonfire',
     name: 'Liar Liar, Box on Fire',
-    tagline: 'Same box for the room. An empty box means invent.',
-    passThePhoneReady: false,
+    tagline: 'Open your box. Tell the truth, or set it alight.',
+    logoSrc: '/assets/images/round-types/boxonfire-logo.svg',
+    passThePhoneReady: BOX_ON_FIRE_AVAILABLE,
     onlineOnly: false,
-    hiddenWithoutContent: true,
   },
   sound: {
     id: 'sound',
