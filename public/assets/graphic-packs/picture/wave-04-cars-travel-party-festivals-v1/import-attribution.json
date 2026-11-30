@@ -4,7 +4,7 @@
   "specPath": "tools/royalty-free-import-template/wave-04.spec.json",
   "packId": "wave-04-cars-travel-party-festivals-v1",
   "label": "Cars, Travel Disasters, Party, Festivals",
-  "note": "Each file was checked against the live Wikimedia Commons imageinfo API or the NASA image metadata API, opened, and kept as a JPEG at least 800 pixels wide and between 8 KB and 800 KB. CC BY-SA crops and resizes are named in attributionText. Images with living faces, manufacturer logo close-ups, airline marks, or the wrong subject were replaced or cropped.",
+  "note": "Each file was checked against the live Wikimedia Commons imageinfo API or the NASA image metadata API, opened, and kept as a JPEG at least 800 pixels wide and between 8 KB and 800 KB. CC BY-SA crops and resizes are named in attributionText. Images with living faces, manufacturer logo close-ups, airline marks, or the wrong subject were replaced or cropped. After review, the gate seats were cropped away from the aircraft and strap lettering, and the ambulance was cropped to the light bar.",
   "entries": [
     {
       "entryId": "cars-01",
@@ -15,14 +15,14 @@
       "sourceMain": {
         "provider": "wikimedia",
         "providerId": "File:Moskvich 400 4-door sedan, Moscow, 2010. side view.jpg",
-        "contributor": "Zac allan ( talk )",
+        "contributor": "Zac allan",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Moskvich%20400%204-door%20sedan%2C%20Moscow%2C%202010.%20side%20view.jpg",
         "license": "Public domain",
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "licenseType": "public-domain",
         "attributionRequired": false,
-        "attributionText": "Moskvich 400 4-door sedan, Moscow, 2010. side view by Zac allan ( talk ), Public domain",
+        "attributionText": "Moskvich 400 4-door sedan, Moscow, 2010. side view by Zac allan, Public domain",
         "subjectRights": "none",
         "rightsNotes": "Resized from 2592px width."
       },
@@ -59,7 +59,7 @@
         "attributionRequired": true,
         "attributionText": "Black pickup truck in birnin kebbi by Livingstone Imonitie, CC BY-SA 4.0. Cropped and resized to 844px width for in-game clue display",
         "subjectRights": "none",
-        "rightsNotes": "Cropped to the truck so the pedestrian, bank sign, and fuel-station canopy are outside the frame. Source file is 4160px wide."
+        "rightsNotes": "Cropped to the truck so the pedestrian and fuel-station canopy are outside the frame. A small workshop sign remains in the background and is not the clue."
       },
       "sourceImposter": {
         "provider": "wikimedia",
@@ -178,7 +178,7 @@
         "attributionRequired": false,
         "attributionText": "Parked Ambulance by Beendy234, CC0",
         "subjectRights": "none",
-        "rightsNotes": "Cropped to the light bar, red cross, and side stripe so the no-parking sign and license plate are outside the frame."
+        "rightsNotes": "Cropped to the light bar so the red cross, side stripe, no-parking sign, and license plate are outside the frame."
       }
     },
     {
@@ -619,7 +619,7 @@
         "attributionRequired": false,
         "attributionText": "Seats blocked off at BOS by Mx. Granger, CC0",
         "subjectRights": "none",
-        "rightsNotes": "Resized from 4096px width."
+        "rightsNotes": "Cropped to the seat backs so the aircraft outside the window and the readable distancing-strap lettering are outside the frame."
       },
       "sourceImposter": {
         "provider": "wikimedia",
@@ -855,14 +855,14 @@
       "sourceMain": {
         "provider": "wikimedia",
         "providerId": "File:Punch Bowl MET DT7939.jpg",
-        "contributor": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+        "contributor": "Metropolitan Museum of Art",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Punch%20Bowl%20MET%20DT7939.jpg",
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "licenseType": "cc0",
         "attributionRequired": false,
-        "attributionText": "Punch Bowl by This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy, CC0",
+        "attributionText": "Punch Bowl by Metropolitan Museum of Art, CC0",
         "subjectRights": "none",
         "rightsNotes": "Resized from 4000px width."
       },
@@ -995,14 +995,14 @@
       "sourceMain": {
         "provider": "wikimedia",
         "providerId": "File:Chemical-light01.jpg",
-        "contributor": "Snow64 ( talk )",
+        "contributor": "Snow64",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Chemical-light01.jpg",
         "license": "Public domain",
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "licenseType": "public-domain",
         "attributionRequired": false,
-        "attributionText": "Chemical-light01 by Snow64 ( talk ), Public domain",
+        "attributionText": "Chemical-light01 by Snow64, Public domain",
         "subjectRights": "none",
         "rightsNotes": "Resized from 1600px width."
       },
@@ -1394,14 +1394,14 @@
       "sourceImposter": {
         "provider": "wikimedia",
         "providerId": "File:Wreath MET 178377.jpg",
-        "contributor": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+        "contributor": "Metropolitan Museum of Art",
         "contributorProfile": "",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Wreath%20MET%20178377.jpg",
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "licenseType": "cc0",
         "attributionRequired": false,
-        "attributionText": "Wreath by This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy, CC0",
+        "attributionText": "Wreath by Metropolitan Museum of Art, CC0",
         "subjectRights": "none",
         "rightsNotes": "Resized from 1480px width."
       }
