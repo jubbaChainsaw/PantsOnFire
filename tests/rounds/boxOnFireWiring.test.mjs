@@ -20,19 +20,15 @@ test('Box on Fire is registered but stays out of the default pass-the-phone list
   );
 });
 
-test('the client loads dev layers only behind the Vite dev flag and both modes call the shared builder', () => {
+test('the dev harness loads only in Vite dev, and both modes call the shared builder', () => {
   const app = readRepo('src/App.jsx');
+  const main = readRepo('src/main.jsx');
   const engine = readRepo('src/rounds/boxOnFire.js');
-  const session = readRepo('src/rounds/boxOnFireSession.js');
   const server = readRepo('server/storage/lobbyStore.js');
   assert.equal(engine.includes('boxOnFireDevLayers'), false);
-  assert.equal(session.includes('boxOnFireDevLayers'), false);
-  const devImportAt = app.indexOf('boxOnFireDevLayers.js');
-  assert.ok(devImportAt > 0, 'App.jsx should be able to load the dev preview');
-  const devGateAt = app.lastIndexOf('import.meta.env.DEV', devImportAt);
-  assert.ok(devGateAt > -1 && devGateAt < devImportAt);
+  assert.equal(app.includes('boxOnFireDevLayers.js'), false);
+  assert.match(main, /import\.meta\.env\.DEV && new URLSearchParams\(window\.location\.search\)\.get\("pofDevPreview"\) === "boxonfire"/);
   assert.match(app, /buildBoxOnFireRound\(/);
   assert.match(server, /buildBoxOnFireRound\(/);
-  assert.match(server, /lockSingleVote\(/);
-  assert.match(server, /NODE_ENV !== 'production'/);
+  assert.equal(server.includes('lockSingleVote'), false);
 });

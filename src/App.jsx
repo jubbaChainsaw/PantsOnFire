@@ -62,20 +62,19 @@ import {
 } from "./components/ui/dialog";
 import { Switch } from "./components/ui/switch";
 import { PASS_THE_PHONE_ROUND_TYPES, ROUND_TYPES } from "./data/roundTypes";
-import { caughtLiarIds } from "./game/caughtLiars";
-import { liarAnnouncementNames } from "./game/liarAnnouncement";
+import { MASHUP_LAYER_MANIFESTS } from "./data/generatedMashupLayerManifests";
+import { buildBoxOnFireRound } from "./rounds/boxOnFire/buildBoxOnFireRound.js";
+import { recordBoxHistory } from "./rounds/boxOnFire/recordBoxHistory.js";
+import { collectBoxLayerHistoryIds } from "./rounds/boxOnFire/layerHistoryIds.js";
+import { collectBoxImageSources } from "./rounds/boxOnFire/layerLayout.js";
+import { makeClientRoundSeed } from "./rounds/boxOnFire/seededRng.js";
+import { BOX_ON_FIRE_AVAILABLE, BOX_ON_FIRE_POOL, buildLayerPool } from "./rounds/boxOnFire/layerPool.js";
 import {
-  BOX_ON_FIRE_ROUND_ID,
-  buildBoxOnFireRound,
-  isBoxOnFireSelectable,
-} from "./rounds/boxOnFire";
-import { BOX_ON_FIRE_LAYERS } from "./rounds/boxOnFireLayers";
-import {
-  armBoxOnFireDevPreview,
-  getBoxOnFirePlayLayers,
-  isBoxOnFireSessionOffered,
-  noteBoxOnFireDevLayers,
-} from "./rounds/boxOnFireSession";
+  getBoxRuleText, getBoxInstructionLines, getBoxHostExamplePrompts, VOIDED_ROUND_LINE,
+} from "./rounds/boxOnFire/boxOnFireCopy.js";
+import BoxRevealPanel from "./features/rounds/boxOnFire/BoxRevealPanel.jsx";
+import DeclareOrderPanel from "./features/rounds/boxOnFire/DeclareOrderPanel.jsx";
+import BoxGallery from "./features/rounds/boxOnFire/BoxGallery.jsx";
 import { THEME_META } from "./data/themes";
 import { getThemeHostAssets, THEME_ASSETS } from "./data/themeAssets";
 import {
@@ -960,17 +959,11 @@ function getCompatibleRoundTypes(
   categories,
   { excludeRoundTypeId = null } = {},
 ) {
-  const pool = PASS_THE_PHONE_ROUND_TYPES.filter(
-    (roundType) => roundType.id !== BOX_ON_FIRE_ROUND_ID,
+  return PASS_THE_PHONE_ROUND_TYPES.filter(
+    (roundType) => roundType.id !== excludeRoundTypeId,
+  ).filter((roundType) =>
+    hasAllowedCategoriesForRoundType(categories, roundType.id),
   );
-  if (isBoxOnFireSessionOffered() && ROUND_TYPES[BOX_ON_FIRE_ROUND_ID]) {
-    pool.push(ROUND_TYPES[BOX_ON_FIRE_ROUND_ID]);
-  }
-  return pool
-    .filter((roundType) => roundType.id !== excludeRoundTypeId)
-    .filter((roundType) =>
-      hasAllowedCategoriesForRoundType(categories, roundType.id),
-    );
 }
 
 function pickCompatibleRoundTypeId(
@@ -1005,13 +998,27 @@ function buildLocalRound(
   const selectedRoundType = selectedRoundTypeId
     ? ROUND_TYPES[selectedRoundTypeId]
     : pickRandom(PASS_THE_PHONE_ROUND_TYPES);
-  if (selectedRoundType?.id === BOX_ON_FIRE_ROUND_ID) {
-    return buildBoxOnFireRound({
+  if (selectedRoundType?.id === "boxonfire") {
+    const core = buildBoxOnFireRound({
       players,
       roundNumber,
-      layers: getBoxOnFirePlayLayers(),
-      random: Math.random,
+      seed: makeClientRoundSeed(),
+      pool: adultMode ? buildLayerPool(MASHUP_LAYER_MANIFESTS, { adultMode: true }) : BOX_ON_FIRE_POOL,
+      history: promptHistory,
+      currentGameIndex,
+      hostLiarCount: liarCount,
     });
+    if (!core) return null;
+    return {
+      ...core,
+      chooserId: pickRandom(players).id,
+      leaderId: pickRandom(players).id,
+      grillData: {
+        questionsPerPlayer: 0, micEnabled: false, ttsEnabled: false, transcript: [], askedCounts: {},
+        cheatStrikesByPlayerId: {}, disqualifiedPlayerIds: [], scoreAdjustmentsByPlayerId: {},
+        guessWinnerId: "", endedByCorrectGuess: false,
+      },
+    };
   }
   const effectiveCategory = usesNoCategorySelection(selectedRoundType?.id)
     ? {
@@ -1205,7 +1212,10 @@ function calculateRoundResolutionLocal(players, round, votesByPlayerId = {}) {
     tally[targetId] = (tally[targetId] || 0) + 1;
   });
   const liarIds = round?.imposterIds || [];
-  const caughtLiars = caughtLiarIds({ players, liarIds, tally });
+  const topVotes = Math.max(0, ...Object.values(tally));
+  const caughtLiars = liarIds.filter(
+    (id) => (tally[id] || 0) > 0 && (tally[id] || 0) === topVotes,
+  );
   const imposterCaught =
     liarIds.length > 0 ? caughtLiars.length === liarIds.length : false;
   const isGrillRound = round?.roundTypeId === "grill";
@@ -1784,6 +1794,7 @@ const MASCOT_BY_ROUND_TYPE = {
     blurb: "Connect the clues, expose the break.",
   },
   grill: { name: "Blaze Byte", face: "🤖", blurb: "AI host for Grill 'Em." },
+  boxonfire: { name: "Ian Poster", face: "📦", blurb: "Mystery-box ringmaster." },
 };
 function RoundMascot({ roundTypeId }) {
   const mascot =
@@ -2176,6 +2187,7 @@ function GameIntroScreen({
   );
 }
 function getRoundRuleText(roundTypeId = "prompt") {
+  if (roundTypeId === "boxonfire") return getBoxRuleText();
   if (roundTypeId === "opinion") {
     return "Truth or Twisted: everyone got the same scenario. Liars must ragebait and argue opposite to their natural take.";
   }
@@ -2418,7 +2430,8 @@ function applyUiCategoryMetaToList(list = []) {
     };
   });
 }
-function getInstructionHostLines(roundTypeId = "prompt") {
+function getInstructionHostLines(roundTypeId = "prompt", { liarCountHint = "one" } = {}) {
+  if (roundTypeId === "boxonfire") return getBoxInstructionLines(liarCountHint);
   if (roundTypeId === "opinion") {
     return [
       "Everyone got the same scenario this round.",
@@ -2482,6 +2495,7 @@ function getInstructionHostLines(roundTypeId = "prompt") {
   ];
 }
 function getHostExamplePrompts(roundTypeId = "prompt") {
+  if (roundTypeId === "boxonfire") return getBoxHostExamplePrompts();
   if (roundTypeId === "picture") {
     return {
       normal: "Eiffel Tower at sunset",
@@ -3558,9 +3572,9 @@ function OnlineLobbySetupScreen({
   onBack,
   onContinue,
   setupError = "",
-  boxOnFireOffered = false,
-  onlineRoundTypeId = "prompt",
-  setOnlineRoundTypeId = () => {},
+  roundTypeIds = ["prompt"],
+  setRoundTypeIds = () => {},
+  boxOnFireAvailable = false,
 }) {
   const selectableThemeOptions = themeOptions.length
     ? themeOptions.filter((themeOption) => themeOption?.isUnlocked !== false)
@@ -3773,20 +3787,28 @@ function OnlineLobbySetupScreen({
               )}
             </div>
           </div>
-          {boxOnFireOffered && (
-            <div className="mt-4">
-              <Label className="text-white/80">Round</Label>
-              <select
-                value={onlineRoundTypeId}
-                onChange={(event) => setOnlineRoundTypeId(event.target.value)}
-                className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-white"
-              >
-                <option value="prompt">Hot Seat</option>
-                <option value="boxonfire">Liar Liar, Box on Fire</option>
-              </select>
-              <p className="mt-1 text-xs text-white/60">
-                The number of liars stays secret until the reveal. One vote each.
-              </p>
+          {boxOnFireAvailable && (
+            <div className="mt-4 space-y-2">
+              <Label className="text-white">Round types</Label>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {[
+                  { label: "Hot Seat only", ids: ["prompt"] },
+                  { label: "Mix in Box on Fire", ids: ["prompt", "boxonfire"] },
+                  { label: "Box on Fire only", ids: ["boxonfire"] },
+                ].map((option) => {
+                  const active = option.ids.join() === roundTypeIds.join();
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      className={`rounded-2xl px-4 py-3 ${active ? "bg-[#f500c8] text-white" : "border border-white/10 bg-white/5 text-white"}`}
+                      onClick={() => setRoundTypeIds(option.ids)}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
           <div className="mt-5 flex flex-wrap gap-3">
@@ -6106,6 +6128,7 @@ function DiscussionScreen({
   onContinue,
   line,
   theme,
+  topSlot = null,
   onlineVoiceEnabled = false,
   onlineVoiceMuted = false,
   setOnlineVoiceMuted = () => {},
@@ -6135,6 +6158,7 @@ function DiscussionScreen({
           onToggleChat={onToggleChat}
           themeName={theme}
         />
+        {topSlot}
         <GlassPanel className="rounded-[2.5rem] border-emerald-400/20 bg-black/25 p-8 text-center">
           <Badge className="rounded-full border border-emerald-400/20 bg-emerald-500/20 px-4 py-1.5 text-emerald-100">
             All prompts delivered
@@ -6366,7 +6390,6 @@ function LiarRevealScreen({
   personaOnlyMode = false,
   playSfx = () => {},
 }) {
-  const liarNames = liarAnnouncementNames(players, round);
   const liars = players.filter((p) => (round.imposterIds || []).includes(p.id));
   const primaryLiar = liars[0] || null;
   const liarPersonaCalloutLine = getPersonaCalloutLineTextForPlayer(
@@ -6403,9 +6426,9 @@ function LiarRevealScreen({
     playSfx(IMPOSTER_ANNOUNCED_SFX_SRC, { volume: 0.72 });
   }, [playSfx]);
   const announcementLines = [
-    liarNames.length > 1 ? "The Liars are......" : "The Liar was......",
-    liarNames.length > 0
-      ? `${liarNames.join(", ")}`
+    liars.length > 1 ? "The Liars are......" : "The Liar was......",
+    liars.length > 0
+      ? `${liars.map((player) => player.name).join(", ")}`
       : "No liar data available.",
     "Hearts pounding. Friendships wobbling. Truth incoming.",
   ];
@@ -6568,6 +6591,7 @@ function ResultsScreen({
   onEndGame,
   resultLine,
   theme,
+  gallery = null,
 }) {
   const [resultsStage, setResultsStage] = useState("summary");
   const lastRound = round.roundNumber >= totalRounds;
@@ -6610,6 +6634,7 @@ function ResultsScreen({
         <GlassPanel className="flex-1 rounded-[2.3rem] border-white/15 bg-black/25 p-4 sm:p-6">
           {resultsStage === "summary" ? (
             <div className="flex h-full flex-col">
+              {gallery}
               <div className="text-center">
                 <h2 className="text-3xl leading-tight sm:text-4xl font-black text-[#ff7d87] [text-shadow:0_4px_16px_rgba(0,0,0,0.45)]">
                   🔥 WHO WAS THE LIAR? 🔥
@@ -7275,7 +7300,7 @@ function SettingsScreen({
       })),
     [allCategories],
   );
-  const creditItems = buildSettingsCreditItems(PICTURE_DLC_MANIFESTS, [
+  const creditItems = buildSettingsCreditItems([...PICTURE_DLC_MANIFESTS, ...MASHUP_LAYER_MANIFESTS], [
     {
       name: "Pexels",
       blurb: "Royalty-free photo provider used by the picture-pack importer.",
@@ -7730,10 +7755,7 @@ export default function App() {
     );
   });
   const [liarCount, setLiarCount] = useState(1);
-  const [boxOnFireOffered, setBoxOnFireOffered] = useState(() =>
-    isBoxOnFireSelectable(BOX_ON_FIRE_LAYERS),
-  );
-  const [onlineRoundTypeId, setOnlineRoundTypeId] = useState("prompt");
+  const [onlineRoundTypeIds, setOnlineRoundTypeIds] = useState(["prompt"]);
   const [nameTheme, setNameTheme] = useState(
     toCanonicalThemeName(getStored("imposter-theme-v3", "Default")),
   );
@@ -8811,19 +8833,6 @@ export default function App() {
       ),
     [players.length],
   );
-  useEffect(() => {
-    if (!import.meta.env.DEV) return undefined;
-    let cancelled = false;
-    import("./rounds/boxOnFireDevLayers.js").then((mod) => {
-      if (cancelled) return;
-      noteBoxOnFireDevLayers(mod.DEV_BOX_ON_FIRE_LAYERS);
-      armBoxOnFireDevPreview();
-      setBoxOnFireOffered(isBoxOnFireSessionOffered());
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
   const themedKey = (key) => {
     if (isIanPosterVoiceTheme(canonicalThemeName)) return key;
     const overridesByTheme =
@@ -8870,6 +8879,9 @@ export default function App() {
       const nextPrompt = payload?.round || null;
       if (nextPrompt) {
         setOnlinePrivatePrompt(nextPrompt);
+        if (Array.isArray(nextPrompt?.box?.layerHistoryIds)) {
+          recordBoxHistory(devicePromptHistory, { layerHistoryIds: nextPrompt.box.layerHistoryIds });
+        }
         if (clearErrorOnSuccess) setOnlinePrivatePromptError("");
       }
       return nextPrompt;
@@ -8901,6 +8913,9 @@ export default function App() {
     setRound(serverRound);
     if (typeof serverRound.promptKey === "string") {
       devicePromptHistory.recordSeen(serverRound.promptKey);
+    }
+    if (serverRound.roundTypeId === "boxonfire" && serverRound.boxesByPlayerId) {
+      recordBoxHistory(devicePromptHistory, { layerHistoryIds: collectBoxLayerHistoryIds(serverRound.boxesByPlayerId) });
     }
     setRoundNumber(serverRound.roundNumber || 1);
     setRevealIndex(0);
@@ -9220,6 +9235,7 @@ export default function App() {
     setRound(built);
     setPreviousRoundType(built.roundTypeId);
     devicePromptHistory.recordSeen(built.promptKey);
+    if (built.roundTypeId === "boxonfire") recordBoxHistory(devicePromptHistory, built);
     setRevealIndex(0);
     setVotesByPlayerId({});
     setOnlinePrivatePrompt(null);
@@ -9385,10 +9401,7 @@ export default function App() {
           grillSettings,
           allowFriendsJoinLobby: Boolean(allowFriendsJoinLobby),
           inviteUsernames: selectedFriendInviteUsernames,
-          roundTypeId:
-            boxOnFireOffered && onlineRoundTypeId === BOX_ON_FIRE_ROUND_ID
-              ? BOX_ON_FIRE_ROUND_ID
-              : "prompt",
+          roundTypeIds: BOX_ON_FIRE_AVAILABLE ? onlineRoundTypeIds : ["prompt"],
         },
         seenPromptIds: promptHistoryPayload.seenPromptIds,
         blockedPromptIds: promptHistoryPayload.blockedPromptIds,
@@ -10105,9 +10118,9 @@ export default function App() {
           }}
           onContinue={createOnlineLobby}
           setupError={onlineLobbyError}
-          boxOnFireOffered={boxOnFireOffered}
-          onlineRoundTypeId={onlineRoundTypeId}
-          setOnlineRoundTypeId={setOnlineRoundTypeId}
+          roundTypeIds={onlineRoundTypeIds}
+          setRoundTypeIds={setOnlineRoundTypeIds}
+          boxOnFireAvailable={BOX_ON_FIRE_AVAILABLE}
         />
       )}
       {screen === "online-join" && (
@@ -10439,7 +10452,7 @@ export default function App() {
           theme={canonicalThemeName}
         />
       )}
-      {screen === "reveal" && round && (
+      {screen === "reveal" && round && round.roundTypeId !== "boxonfire" && (
         <BrandedScreen
           wallpaperSrc={UI_WALLPAPER_IN_GAME_SRC}
           overlayClassName="bg-black/45"
@@ -10504,6 +10517,24 @@ export default function App() {
           }}
         />
       )}
+      {screen === "reveal" && round && round.roundTypeId === "boxonfire" && (
+        <BrandedScreen wallpaperSrc={UI_WALLPAPER_IN_GAME_SRC} overlayClassName="bg-black/45">
+          <BoxRevealPanel
+            key={`${round.promptKey || round.id || "online-round"}-${revealIndex}-${onlinePrivatePrompt?.roundId || "local"}`}
+            playerName={onlineMode ? onlinePlayerName : players[revealIndex]?.name || ""}
+            box={onlineMode ? onlinePrivatePrompt?.box || null : round.boxesByPlayerId?.[players[revealIndex]?.id] || null}
+            onlineMode={onlineMode}
+            isLast={revealIndex === players.length - 1}
+            nextPlayerName={players[revealIndex + 1]?.name || ""}
+            passLine={copyState.passPhone}
+            preloadSources={onlineMode ? collectBoxImageSources([onlinePrivatePrompt?.box]) : collectBoxImageSources(round.boxesByPlayerId)}
+            onDone={handleAdvanceReveal}
+            playSfx={playSfx}
+            flipSfxSrc={CARD_FLIP_SFX_SRC}
+            errorText={onlineMode ? onlinePrivatePromptError : ""}
+          />
+        </BrandedScreen>
+      )}
       {screen === "discussion" && round && (
         <DiscussionScreen
           players={players}
@@ -10522,6 +10553,9 @@ export default function App() {
           }}
           line={copyState.discussion}
           theme={canonicalThemeName}
+          topSlot={round.roundTypeId === "boxonfire" ? (
+            <DeclareOrderPanel players={players} declareOrder={round.declareOrder || []} liarCountHint={round.liarCountHint || "one"} />
+          ) : null}
           onlineVoiceEnabled={onlineMode}
           onlineVoiceMuted={onlineVoiceMuted}
           setOnlineVoiceMuted={setOnlineVoiceMuted}
@@ -10554,7 +10588,15 @@ export default function App() {
           onToggleChat={() => setPartyChatOpen((current) => !current)}
         />
       )}
-      {screen === "liar-reveal" && round && (
+      {screen === "liar-reveal" && round && round.voided && (
+        <BrandedScreen wallpaperSrc={UI_WALLPAPER_IN_GAME_SRC} overlayClassName="bg-black/45">
+          <div className="mx-auto mt-24 max-w-md space-y-4 rounded-[1.6rem] bg-black/40 p-6 text-center text-white">
+            <p className="text-2xl font-black">{VOIDED_ROUND_LINE}</p>
+            <Button className={UI_PRIMARY_BUTTON_CLASS} onClick={finishLiarReveal}>Continue</Button>
+          </div>
+        </BrandedScreen>
+      )}
+      {screen === "liar-reveal" && round && !round.voided && (
         <LiarRevealScreen
           players={players}
           round={round}
@@ -10579,7 +10621,8 @@ export default function App() {
               : nextRound
           }
           onEndGame={endGame}
-          resultLine={copyState.result}
+          gallery={round.roundTypeId === "boxonfire" ? <BoxGallery players={players} round={round} /> : null}
+          resultLine={round.voided ? VOIDED_ROUND_LINE : copyState.result}
           theme={canonicalThemeName}
         />
       )}
