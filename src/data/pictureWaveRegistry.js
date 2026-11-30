@@ -26,7 +26,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-03-food-jobs-hobbies-fashion-v1',
     label: 'Food, Jobs, Hobbies, Fashion Fails',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'food', minPairs: 10, clueTypes: 'dishes and ingredients; avoid trademarked restaurant interiors' },
       { id: 'jobs', minPairs: 10, clueTypes: 'tools and workplaces with unrecognizable or no faces' },
