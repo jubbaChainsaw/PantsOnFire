@@ -30,11 +30,22 @@ async function main() {
   fs.mkdirSync(output, { recursive: true });
   const attribution = [];
   for (const entry of external) {
-    const response = await fetch(entry.downloadUrl, { headers: { 'User-Agent': USER_AGENT } });
-    if (!response.ok) throw new Error(`${entry.entryId}: HTTP ${response.status}`);
     const ext = path.extname(new URL(entry.downloadUrl).pathname).toLowerCase() || '.png';
     const file = path.join(output, `${entry.entryId}.raw${ext}`);
-    fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+    if (!fs.existsSync(file)) {
+      const response = await fetch(entry.downloadUrl, { headers: { 'User-Agent': USER_AGENT } });
+      if (response.status === 429) {
+        await new Promise((resolve) => setTimeout(resolve, 15000));
+        const retry = await fetch(entry.downloadUrl, { headers: { 'User-Agent': USER_AGENT } });
+        if (!retry.ok) throw new Error(`${entry.entryId}: HTTP ${retry.status}`);
+        fs.writeFileSync(file, Buffer.from(await retry.arrayBuffer()));
+      } else if (!response.ok) {
+        throw new Error(`${entry.entryId}: HTTP ${response.status}`);
+      } else {
+        fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+    }
     attribution.push({ entryId: entry.entryId, downloadUrl: entry.downloadUrl, source: entry.source, downloadedAt: new Date().toISOString() });
     console.log(`[importMashupLayers] ${entry.entryId} -> ${path.basename(file)}`);
   }

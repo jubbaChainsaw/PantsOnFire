@@ -1,1 +1,1769 @@
-[]
+[
+  {
+    "entryId": "sb-dinosaur",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Achelousaurus_dinosaur.png/960px-Achelousaurus_dinosaur.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Achelousaurus dinosaur.png",
+      "contributor": "Mariana Ruiz ( LadyofHats )",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAchelousaurus_dinosaur.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.932Z"
+  },
+  {
+    "entryId": "sb-penguin",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/A_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg/960px-A_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "A chinstrap penguin (Pygoscelis antarcticus) on Deception Island in Antarctica.jpg",
+      "contributor": "Christopher Michel",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Christopher Michel, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.934Z"
+  },
+  {
+    "entryId": "sb-octopus",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Octopus_8_September_2023.png/960px-Octopus_8_September_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Octopus 8 September 2023.png",
+      "contributor": "NOAA Office of Ocean Exploration and Research",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AOctopus_8_September_2023.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.934Z"
+  },
+  {
+    "entryId": "sb-robot",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Stressed_toy_robot_%2825338629731%29.jpg/960px-Stressed_toy_robot_%2825338629731%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Stressed toy robot (25338629731).jpg",
+      "contributor": "Thomas Quine",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStressed_toy_robot_%2825338629731%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-goose",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Brent-Goose%2C_Iceland.jpg/960px-Brent-Goose%2C_Iceland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Brent-Goose, Iceland.jpg",
+      "contributor": "Hobbyfotowiki",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABrent-Goose%2C_Iceland.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-flamingo",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/American_flamingo_in_Gal%C3%A1pagos_%28Phoenicopterus_ruber%29.jpg/960px-American_flamingo_in_Gal%C3%A1pagos_%28Phoenicopterus_ruber%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "American flamingo in Galápagos (Phoenicopterus ruber).jpg",
+      "contributor": "E bailey",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAmerican_flamingo_in_Gal%C3%A1pagos_%28Phoenicopterus_ruber%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-tortoise",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/African_Spur_Thigh_Tortoise.JPG/960px-African_Spur_Thigh_Tortoise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "African Spur Thigh Tortoise.JPG",
+      "contributor": "ShajiA at Malayalam Wikipedia",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAfrican_Spur_Thigh_Tortoise.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-owl",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Eurasian_eagle-owl%2C_Almaty_01.jpg/960px-Eurasian_eagle-owl%2C_Almaty_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Eurasian eagle-owl, Almaty 01.jpg",
+      "contributor": "Bgag",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEurasian_eagle-owl%2C_Almaty_01.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-fish",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Common_goldfish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Common goldfish.JPG",
+      "contributor": "Bjwebb at English Wikipedia",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_goldfish.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-fox",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Red_Fox_2025_09_28_03.jpg/960px-Red_Fox_2025_09_28_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Red Fox 2025 09 28 03.jpg",
+      "contributor": "Alexis Lours",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ARed_Fox_2025_09_28_03.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Alexis Lours, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-duck",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Female_Mallard_Duck_Rest_3.jpg/960px-Female_Mallard_Duck_Rest_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Female Mallard Duck Rest 3.jpg",
+      "contributor": "Acarpentier",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFemale_Mallard_Duck_Rest_3.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Acarpentier, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-bee",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/European_honey_bee_extracts_nectar.jpg/960px-European_honey_bee_extracts_nectar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "European honey bee extracts nectar.jpg",
+      "contributor": "John Severns ( Severnjc )",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEuropean_honey_bee_extracts_nectar.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-parrot",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Chilean_Parrot_%28Parrot-from-valley-below-Tololo16x9-CC%29.jpg/960px-Chilean_Parrot_%28Parrot-from-valley-below-Tololo16x9-CC%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Chilean Parrot (Parrot-from-valley-below-Tololo16x9-CC).jpg",
+      "contributor": "NOIRLab/AURA/NSF",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AChilean_Parrot_%28Parrot-from-valley-below-Tololo16x9-CC%29.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "NOIRLab/AURA/NSF, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-seal",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Harbor_Seal_%28Phoca_Vitulina%29_in_Puget_Sound_Washington.jpg/960px-Harbor_Seal_%28Phoca_Vitulina%29_in_Puget_Sound_Washington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Harbor Seal (Phoca Vitulina) in Puget Sound Washington.jpg",
+      "contributor": "Mrkoww",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHarbor_Seal_%28Phoca_Vitulina%29_in_Puget_Sound_Washington.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Mrkoww, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-bathtub",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Baignoire_en_Argent_%28Silver_bathtub%29.png/960px-Baignoire_en_Argent_%28Silver_bathtub%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Baignoire en Argent (Silver bathtub).png",
+      "contributor": "Théodore Ralli",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABaignoire_en_Argent_%28Silver_bathtub%29.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-trolley",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Abandoned_shopping_cart_in_Rotterdam.jpg/960px-Abandoned_shopping_cart_in_Rotterdam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Abandoned shopping cart in Rotterdam.jpg",
+      "contributor": "trougnouf",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAbandoned_shopping_cart_in_Rotterdam.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "trougnouf, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-teacup",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lemonade_and_teacup.jpg/960px-Lemonade_and_teacup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Lemonade and teacup.jpg",
+      "contributor": "Fumikas Sagisavas",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALemonade_and_teacup.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-barrow",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/A_Wheelbarrow_and_a_waste_disposter_in_Nigeria.jpg/960px-A_Wheelbarrow_and_a_waste_disposter_in_Nigeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "A Wheelbarrow and a waste disposter in Nigeria.jpg",
+      "contributor": "Jonywikis",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_Wheelbarrow_and_a_waste_disposter_in_Nigeria.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-pot",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flowerpot_1.jpg/960px-Flowerpot_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Flowerpot 1.jpg",
+      "contributor": "Lombroso",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFlowerpot_1.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-nest",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bird_Nest_Box_1.jpg/960px-Bird_Nest_Box_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Bird Nest Box 1.jpg",
+      "contributor": "JarroNevsbaru",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABird_Nest_Box_1.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-canoe",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A_Nicobarese_canoe_at_Nancowry.jpg/960px-A_Nicobarese_canoe_at_Nancowry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "A Nicobarese canoe at Nancowry.jpg",
+      "contributor": "Coxon, Stanley William",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_Nicobarese_canoe_at_Nancowry.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-picnic",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Picnic_Basket_%285409996580%29.jpg/960px-Picnic_Basket_%285409996580%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Picnic Basket (5409996580).jpg",
+      "contributor": "sv1ambo",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APicnic_Basket_%285409996580%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "sv1ambo, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "ct-tub",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Brown_plastic_washtub.jpg/960px-Brown_plastic_washtub.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Brown plastic washtub.jpg",
+      "contributor": "Zhnka",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABrown_plastic_washtub.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-llama",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Llama_willu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Llama willu.jpg",
+      "contributor": "Asiri1512",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALlama_willu.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-cat",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Domestic_cat_2019_G1.jpg/960px-Domestic_cat_2019_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Domestic cat 2019 G1.jpg",
+      "contributor": "George Chernilevsky",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADomestic_cat_2019_G1.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.935Z"
+  },
+  {
+    "entryId": "sb-mouse",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Harvest_mouse_and_blossom.jpg/960px-Harvest_mouse_and_blossom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Harvest mouse and blossom.jpg",
+      "contributor": "Charlie Marshall",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHarvest_mouse_and_blossom.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Charlie Marshall, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "sb-bear",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Polar_Bear_with_its_tongue_sticking_out.jpg/960px-Polar_Bear_with_its_tongue_sticking_out.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Polar Bear with its tongue sticking out.jpg",
+      "contributor": "Christopher Michel",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APolar_Bear_with_its_tongue_sticking_out.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Christopher Michel, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "sb-rabbit",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunny_rabbit_flop.jpg/960px-Sunny_rabbit_flop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Sunny rabbit flop.jpg",
+      "contributor": "Declan M Martin",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASunny_rabbit_flop.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "sb-whale",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Male_white_whale_Platon-1.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Male white whale Platon-1.jpeg",
+      "contributor": "Premier.gov.ru",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMale_white_whale_Platon-1.jpeg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Premier.gov.ru, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-custard",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/CUSTARD_PAP.jpg/960px-CUSTARD_PAP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "CUSTARD PAP.jpg",
+      "contributor": "Salma kyari",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACUSTARD_PAP.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-boot",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Taihape_Gumboot%2C_2023.jpg/960px-Taihape_Gumboot%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Taihape Gumboot, 2023.jpg",
+      "contributor": "MurielMary",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATaihape_Gumboot%2C_2023.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-pool",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Zoey_is_fascinated_-_little_inflatable_pool%2C_NYC.jpg/960px-Zoey_is_fascinated_-_little_inflatable_pool%2C_NYC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Zoey is fascinated - little inflatable pool, NYC.jpg",
+      "contributor": "Studio Sarah Lou",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AZoey_is_fascinated_-_little_inflatable_pool%2C_NYC.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Studio Sarah Lou, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-shoe",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Shoe_MET_DP165968.jpg/960px-Shoe_MET_DP165968.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Shoe MET DP165968.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AShoe_MET_DP165968.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-box",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Adventure_of_the_Cardboard_Box_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "The Adventure of the Cardboard Box 01.jpg",
+      "contributor": "Sidney Paget (1860-1908) / Сидни Паджет",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Adventure_of_the_Cardboard_Box_01.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-basket",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pashley_wicker_basket.jpg/960px-Pashley_wicker_basket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Pashley wicker basket.jpg",
+      "contributor": "https://www.flickr.com/photos/baudman/",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APashley_wicker_basket.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "https://www.flickr.com/photos/baudman/, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-bucket",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Bucket_shop.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Bucket shop.png",
+      "contributor": "Unknown author Unknown author",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABucket_shop.png",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-case",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Suitcase_lock.jpg/960px-Suitcase_lock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Suitcase lock.jpg",
+      "contributor": "Mx. Granger",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASuitcase_lock.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:27.936Z"
+  },
+  {
+    "entryId": "ct-hammock",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Madeira_Hammock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Madeira Hammock.jpg",
+      "contributor": "Anonymous Unknown author",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMadeira_Hammock.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:29.219Z"
+  },
+  {
+    "entryId": "ct-tank",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Georgia-Aquarium-Atlanta.jpg/960px-Georgia-Aquarium-Atlanta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Georgia-Aquarium-Atlanta.jpg",
+      "contributor": "Rundvald",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGeorgia-Aquarium-Atlanta.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:30.447Z"
+  },
+  {
+    "entryId": "ct-pan",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Saucepan_MET_57650.jpg/960px-Saucepan_MET_57650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Saucepan MET 57650.jpg",
+      "contributor": "Creator:John McMullin",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASaucepan_MET_57650.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:31.675Z"
+  },
+  {
+    "entryId": "hw-crown",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Hyatt_Regency_Crown_Center_Kansas_City_MO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Hyatt Regency Crown Center Kansas City MO.jpg",
+      "contributor": "user:Charvex",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHyatt_Regency_Crown_Center_Kansas_City_MO.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:32.903Z"
+  },
+  {
+    "entryId": "hw-cone",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Traffic_cone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Traffic cone.jpg",
+      "contributor": "paperdog2005",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATraffic_cone.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "paperdog2005, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:34.108Z"
+  },
+  {
+    "entryId": "hw-party",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Farm-Fresh_party_hat.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Farm-Fresh party hat.png",
+      "contributor": "FatCow",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFarm-Fresh_party_hat.png",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "FatCow, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:35.314Z"
+  },
+  {
+    "entryId": "hw-cosy",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tea_cosy_%28AM_16841-3%29.jpg/960px-Tea_cosy_%28AM_16841-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Tea cosy (AM 16841-3).jpg",
+      "contributor": "Unknown author Unknown author",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATea_cosy_%28AM_16841-3%29.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Unknown author Unknown author, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:36.540Z"
+  },
+  {
+    "entryId": "hw-sun",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Studio_Sun-Hat_%2816273729209%29.jpg/960px-Studio_Sun-Hat_%2816273729209%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Studio Sun-Hat (16273729209).jpg",
+      "contributor": "Charlie Marshall from Bristol UK, United Kingdom",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStudio_Sun-Hat_%2816273729209%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Charlie Marshall from Bristol UK, United Kingdom, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:37.774Z"
+  },
+  {
+    "entryId": "hw-swim",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Swim-cap_colour-isolated.jpg/960px-Swim-cap_colour-isolated.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Swim-cap colour-isolated.jpg",
+      "contributor": "Oussama_Mellouli_1.jpg : User:Kassus derivative work: Themightyquill ( talk )",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASwim-cap_colour-isolated.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Oussama_Mellouli_1.jpg : User:Kassus derivative work: Themightyquill ( talk ), CC BY 2.5. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:39.026Z"
+  },
+  {
+    "entryId": "hw-beret",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Egf_beret.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Egf beret.png",
+      "contributor": "EUROGENDFOR",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEgf_beret.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:40.302Z"
+  },
+  {
+    "entryId": "hw-lamp",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Lampshade_01.jpg/960px-Lampshade_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Lampshade 01.jpg",
+      "contributor": "Արարատ Թրվանց",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALampshade_01.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:41.569Z"
+  },
+  {
+    "entryId": "hw-colander",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Colander_%28PSF%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Colander (PSF).jpg",
+      "contributor": "Pearson Scott Foresman",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AColander_%28PSF%29.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:42.777Z"
+  },
+  {
+    "entryId": "hw-boat",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Paper_boat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Paper boat.jpg",
+      "contributor": "Mohanraj55",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APaper_boat.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:28:43.985Z"
+  },
+  {
+    "entryId": "hw-nightcap",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Nightcap_MET_08.187.6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Nightcap MET 08.187.6.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ANightcap_MET_08.187.6.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:00.258Z"
+  },
+  {
+    "entryId": "hw-hardhat",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Hard_Hat_Tour_%284681945599%29.jpg/960px-Hard_Hat_Tour_%284681945599%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Hard Hat Tour (4681945599).jpg",
+      "contributor": "Siena College",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHard_Hat_Tour_%284681945599%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Siena College, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:01.537Z"
+  },
+  {
+    "entryId": "hw-bowler",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bowler_hat_barnstar.jpg/960px-Bowler_hat_barnstar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Bowler hat barnstar.jpg",
+      "contributor": "Original_Barnstar_Hires.png : User:Antonu Oxfordian_with_Bowler_Hat_02.jpg : User:Oxfordian Kissuth derivative work: Stevie Benton",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABowler_hat_barnstar.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Original_Barnstar_Hires.png : User:Antonu Oxfordian_with_Bowler_Hat_02.jpg : User:Oxfordian Kissuth derivative work: Stevie Benton, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:02.789Z"
+  },
+  {
+    "entryId": "hw-mortar",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Mortarboard_and_trashcan.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Mortarboard and trashcan.png",
+      "contributor": "Steamroller Assault ( talk )",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMortarboard_and_trashcan.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:04.022Z"
+  },
+  {
+    "entryId": "hw-shower",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Shower_Cap_12.jpg/960px-Shower_Cap_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Shower Cap 12.jpg",
+      "contributor": "Carina Daun",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AShower_Cap_12.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:05.279Z"
+  },
+  {
+    "entryId": "hd-trumpet",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Trumpet_MET_MUS567A1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Trumpet MET MUS567A1.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATrumpet_MET_MUS567A1.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:21.520Z"
+  },
+  {
+    "entryId": "hd-duck",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/First_City_Rotary%27s_Rubber_Duck_Race_2020_02.jpg/960px-First_City_Rotary%27s_Rubber_Duck_Race_2020_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "First City Rotary's Rubber Duck Race 2020 02.jpg",
+      "contributor": "United States Congress, Office of Don Young",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFirst_City_Rotary%27s_Rubber_Duck_Race_2020_02.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:22.796Z"
+  },
+  {
+    "entryId": "hd-balloon",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Balloon_Tytler.jpg/960px-Balloon_Tytler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Balloon Tytler.jpg",
+      "contributor": "James Tytler",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABalloon_Tytler.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:24.060Z"
+  },
+  {
+    "entryId": "hd-baguette",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Baguette-246424.jpg/960px-Baguette-246424.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Baguette-246424.jpg",
+      "contributor": "cocoparisienne",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABaguette-246424.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:25.284Z"
+  },
+  {
+    "entryId": "hd-can",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Watering_Can_Flowers.jpg/960px-Watering_Can_Flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Watering Can Flowers.jpg",
+      "contributor": "TheBrick",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AWatering_Can_Flowers.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "TheBrick, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:26.565Z"
+  },
+  {
+    "entryId": "hd-kite",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Kite_shop_in_Lucknow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Kite shop in Lucknow.jpg",
+      "contributor": "Jainrajat11 ( talk )",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AKite_shop_in_Lucknow.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:27.813Z"
+  },
+  {
+    "entryId": "hd-brolly",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Rain_on_a_blue_umbrella.jpg/960px-Rain_on_a_blue_umbrella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Rain on a blue umbrella.jpg",
+      "contributor": "CorraleH",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ARain_on_a_blue_umbrella.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:29.055Z"
+  },
+  {
+    "entryId": "hd-duster",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sleeping_feather_duster.jpg/960px-Sleeping_feather_duster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Sleeping feather duster.jpg",
+      "contributor": "Chris Willis",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASleeping_feather_duster.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Chris Willis, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:30.309Z"
+  },
+  {
+    "entryId": "hd-spoon",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Spoon_MET_17904.jpg/960px-Spoon_MET_17904.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Spoon MET 17904.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASpoon_MET_17904.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:31.565Z"
+  },
+  {
+    "entryId": "hd-brush",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Toothbrush_20050716_004.jpg/960px-Toothbrush_20050716_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Toothbrush 20050716 004.jpg",
+      "contributor": "Jonas Bergsten",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AToothbrush_20050716_004.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:32.795Z"
+  },
+  {
+    "entryId": "hd-racket",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Table_Tennis_Racket.jpg/960px-Table_Tennis_Racket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Table Tennis Racket.jpg",
+      "contributor": "Erlkönig1732",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATable_Tennis_Racket.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:34.019Z"
+  },
+  {
+    "entryId": "hd-book",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cigarette_smuggling_with_a_book.JPG/960px-Cigarette_smuggling_with_a_book.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Cigarette smuggling with a book.JPG",
+      "contributor": "High Contrast",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACigarette_smuggling_with_a_book.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:35.278Z"
+  },
+  {
+    "entryId": "hd-flower",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Flowers_in_snow_2022_G4.jpg/960px-Flowers_in_snow_2022_G4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Flowers in snow 2022 G4.jpg",
+      "contributor": "George Chernilevsky",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFlowers_in_snow_2022_G4.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "George Chernilevsky, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:36.487Z"
+  },
+  {
+    "entryId": "hd-lantern",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lantern_at_Sinheungsa.jpg/960px-Lantern_at_Sinheungsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Lantern at Sinheungsa.jpg",
+      "contributor": "Bernard Gagnon",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALantern_at_Sinheungsa.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:37.729Z"
+  },
+  {
+    "entryId": "hd-mug",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mug_MET_14825.jpg/960px-Mug_MET_14825.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Mug MET 14825.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMug_MET_14825.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:38.972Z"
+  },
+  {
+    "entryId": "hd-maraca",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Maraca_cham%C3%A1nica_piaroa_%28uso_ceremonial%29.jpg/960px-Maraca_cham%C3%A1nica_piaroa_%28uso_ceremonial%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Maraca chamánica piaroa (uso ceremonial).jpg",
+      "contributor": "Maria Gabriela Yejo",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMaraca_cham%C3%A1nica_piaroa_%28uso_ceremonial%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:40.217Z"
+  },
+  {
+    "entryId": "hd-pillow",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pillow_MET_DP275204.jpg/960px-Pillow_MET_DP275204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Pillow MET DP275204.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APillow_MET_DP275204.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:41.427Z"
+  },
+  {
+    "entryId": "bg-beach",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Beach_of_Cape_Fiolent%2C_Crimea.jpg/960px-Beach_of_Cape_Fiolent%2C_Crimea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Beach of Cape Fiolent, Crimea.jpg",
+      "contributor": "Vyacheslav Argenberg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABeach_of_Cape_Fiolent%2C_Crimea.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Vyacheslav Argenberg, CC BY 4.0. Resized from a Wikimedia thumbnail.",
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:42.637Z"
+  },
+  {
+    "entryId": "bg-carpark",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Dock1A_carpark_entry.jpg/960px-Dock1A_carpark_entry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Dock1A carpark entry.jpg",
+      "contributor": "Tangodigital01",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADock1A_carpark_entry.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:43.891Z"
+  },
+  {
+    "entryId": "bg-library",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/NYC_Public_Library_Research_Room_Jan_2006-1-_3.jpg/960px-NYC_Public_Library_Research_Room_Jan_2006-1-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "NYC Public Library Research Room Jan 2006-1- 3.jpg",
+      "contributor": "Diliff",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ANYC_Public_Library_Research_Room_Jan_2006-1-_3.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Diliff, CC BY 2.5. Resized from a Wikimedia thumbnail.",
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:45.100Z"
+  },
+  {
+    "entryId": "bg-bowling",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Frick_bowling_alley%2C_1923.jpg/960px-Frick_bowling_alley%2C_1923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Frick bowling alley, 1923.jpg",
+      "contributor": "Ira W. Martin",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFrick_bowling_alley%2C_1923.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Ira W. Martin, CC BY 4.0. Resized from a Wikimedia thumbnail.",
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:46.309Z"
+  },
+  {
+    "entryId": "bg-forest",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Snowy_forest_in_Austria.jpg/960px-Snowy_forest_in_Austria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Snowy forest in Austria.jpg",
+      "contributor": "www.Pixel.la Free Stock Photos",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASnowy_forest_in_Austria.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:47.582Z"
+  },
+  {
+    "entryId": "bg-courtyard",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Courtyard_of_a_mosque_in_Tlemcen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Courtyard of a mosque in Tlemcen.jpg",
+      "contributor": "Hercules Brabazon Brabazon",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACourtyard_of_a_mosque_in_Tlemcen.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:48.846Z"
+  },
+  {
+    "entryId": "sb-elephant",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/African_Elephant_%2815112308234%29.jpg/960px-African_Elephant_%2815112308234%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "African Elephant (15112308234).jpg",
+      "contributor": "USFWS Headquarters",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAfrican_Elephant_%2815112308234%29.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:50.102Z"
+  },
+  {
+    "entryId": "hd-scope",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Antique_brass_telescope_%2830037438655%29.jpg/960px-Antique_brass_telescope_%2830037438655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Antique brass telescope (30037438655).jpg",
+      "contributor": "Thomas Quine",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAntique_brass_telescope_%2830037438655%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:51.351Z"
+  },
+  {
+    "entryId": "hd-broom",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Golden_Broom_%281917%29.png/960px-Golden_Broom_%281917%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Golden Broom (1917).png",
+      "contributor": "L. S. Sutcliffe",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGolden_Broom_%281917%29.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:52.604Z"
+  },
+  {
+    "entryId": "bg-moon",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ISS-45_Lunar_landscape.jpg/960px-ISS-45_Lunar_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "ISS-45 Lunar landscape.jpg",
+      "contributor": "NASA",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AISS-45_Lunar_landscape.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:53.843Z"
+  },
+  {
+    "entryId": "bg-kitchen",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Street_to_Kitchen_interior.jpg/960px-Street_to_Kitchen_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Street to Kitchen interior.jpg",
+      "contributor": "Valereee",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStreet_to_Kitchen_interior.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:55.074Z"
+  },
+  {
+    "entryId": "bg-snow",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bosso--snowy_landscape_2.jpg/960px-Bosso--snowy_landscape_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Bosso--snowy landscape 2.jpg",
+      "contributor": "Francesco Bosso (1864-1933)",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABosso--snowy_landscape_2.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:56.322Z"
+  },
+  {
+    "entryId": "bg-sea",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Coral_reef_near_Marsa_Alam_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Coral reef near Marsa Alam II.jpg",
+      "contributor": "Thomas Hubauer (DrTH80)",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACoral_reef_near_Marsa_Alam_II.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Thomas Hubauer (DrTH80), CC BY 2.0. Resized from a Wikimedia thumbnail.",
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:29:57.575Z"
+  },
+  {
+    "entryId": "sb-sloth",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Three-toed_Sloth_NYZS.jpg/960px-Three-toed_Sloth_NYZS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Three-toed Sloth NYZS.jpg",
+      "contributor": "New York Zoological Society",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AThree-toed_Sloth_NYZS.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:29:58.837Z"
+  },
+  {
+    "entryId": "sb-snowman",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Snowman-Ri.jpg/960px-Snowman-Ri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Snowman-Ri.jpg",
+      "contributor": "Richard from Hamilton, Canada",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASnowman-Ri.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Richard from Hamilton, Canada, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:00.048Z"
+  },
+  {
+    "entryId": "sb-cactus",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Saguaro_Cactus_In_Arizona%2C_Sonoran_Desert-2013.jpg/960px-Saguaro_Cactus_In_Arizona%2C_Sonoran_Desert-2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Saguaro Cactus In Arizona, Sonoran Desert-2013.jpg",
+      "contributor": "Angwinar",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASaguaro_Cactus_In_Arizona%2C_Sonoran_Desert-2013.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:01.265Z"
+  },
+  {
+    "entryId": "sb-crab",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Striped_Shore_Crab.jpg/960px-Striped_Shore_Crab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Striped Shore Crab.jpg",
+      "contributor": "Kizrashrimp",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStriped_Shore_Crab.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:02.508Z"
+  },
+  {
+    "entryId": "sb-frog",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mashpi_stream_tree_frog.jpg/960px-Mashpi_stream_tree_frog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Mashpi stream tree frog.jpg",
+      "contributor": "E bailey",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMashpi_stream_tree_frog.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:03.802Z"
+  },
+  {
+    "entryId": "sb-snail",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/01a-garden-snail.JPG/960px-01a-garden-snail.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "01a-garden-snail.JPG",
+      "contributor": "Fdb",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3A01a-garden-snail.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:05.012Z"
+  },
+  {
+    "entryId": "sb-hedgehog",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/European_hedgehog%28js%2904.jpg/960px-European_hedgehog%28js%2904.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "European hedgehog(js)04.jpg",
+      "contributor": "Jerzystrzelecki",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEuropean_hedgehog%28js%2904.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Jerzystrzelecki, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:06.244Z"
+  },
+  {
+    "entryId": "sb-panda",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ailuropoda_melanoleuca_in_San_Diego_Zoo_-_11.jpg/960px-Ailuropoda_melanoleuca_in_San_Diego_Zoo_-_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Ailuropoda melanoleuca in San Diego Zoo - 11.jpg",
+      "contributor": "Jason \"Textfiles\" Scott",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAiluropoda_melanoleuca_in_San_Diego_Zoo_-_11.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Jason \"Textfiles\" Scott, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:07.454Z"
+  },
+  {
+    "entryId": "sb-gnome",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Garden_gnome_01050.jpg/960px-Garden_gnome_01050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Garden gnome 01050.jpg",
+      "contributor": "User User:Nutmeg designs",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGarden_gnome_01050.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:08.732Z"
+  },
+  {
+    "entryId": "hw-top-hat",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Top_hat_MET_DT7973.jpg/960px-Top_hat_MET_DT7973.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Top hat MET DT7973.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATop_hat_MET_DT7973.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:09.975Z"
+  },
+  {
+    "entryId": "hw-bobble",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Madeira_-_Machico_-_typical_bobble_hat_%2832761530723%29.jpg/960px-Madeira_-_Machico_-_typical_bobble_hat_%2832761530723%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Madeira - Machico - typical bobble hat (32761530723).jpg",
+      "contributor": "muffinn from Worcester, UK",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMadeira_-_Machico_-_typical_bobble_hat_%2832761530723%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "muffinn from Worcester, UK, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:11.252Z"
+  },
+  {
+    "entryId": "hw-chef",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Toque_MET_1984.285.2_F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Toque MET 1984.285.2 F.jpg",
+      "contributor": "Wikimedia Commons contributor",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AToque_MET_1984.285.2_F.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:12.473Z"
+  },
+  {
+    "entryId": "hw-flowers",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Olive-wreath-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Olive-wreath-10.jpg",
+      "contributor": "Odysses",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AOlive-wreath-10.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:13.695Z"
+  },
+  {
+    "entryId": "hw-propeller",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Military_hat_with_pom-pom_%2834820074122%29.jpg/960px-Military_hat_with_pom-pom_%2834820074122%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Military hat with pom-pom (34820074122).jpg",
+      "contributor": "Thomas Quine",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMilitary_hat_with_pom-pom_%2834820074122%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "licenseType": "cc-by",
+      "subjectRights": "none",
+      "attributionRequired": true,
+      "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:14.948Z"
+  },
+  {
+    "entryId": "hd-lolly",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Strawberry_and_Vanilla_Flavored_Lollipop_on_a_Napkin.jpg/960px-Strawberry_and_Vanilla_Flavored_Lollipop_on_a_Napkin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Strawberry and Vanilla Flavored Lollipop on a Napkin.jpg",
+      "contributor": "Brassluff",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStrawberry_and_Vanilla_Flavored_Lollipop_on_a_Napkin.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+    },
+    "downloadedAt": "2026-11-30T23:30:16.175Z"
+  },
+  {
+    "entryId": "bg-jungle",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chiapas_Rainforest_crop.jpg/960px-Chiapas_Rainforest_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Chiapas Rainforest crop.jpg",
+      "contributor": "Bild von bere von awstburg auf Pixabay https://pixabay.com/de/photos/die-dschungel-von-chiapas-1865639/",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AChiapas_Rainforest_crop.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseType": "cc0",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:30:17.393Z"
+  },
+  {
+    "entryId": "bg-picnic",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Desna_river_Vinn_meadow_2019_G01.jpg/960px-Desna_river_Vinn_meadow_2019_G01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": {
+      "provider": "wikimedia",
+      "providerId": "Desna river Vinn meadow 2019 G01.jpg",
+      "contributor": "George Chernilevsky",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADesna_river_Vinn_meadow_2019_G01.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseType": "public-domain",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Resized from a Wikimedia thumbnail."
+    },
+    "downloadedAt": "2026-11-30T23:30:18.620Z"
+  }
+]
