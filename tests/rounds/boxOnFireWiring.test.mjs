@@ -17,15 +17,15 @@ const DEAD_PROTOTYPE = [
   'src/game/liarAnnouncement.js',
 ];
 
-test('Box on Fire is registered but stays out of the default pass-the-phone list', () => {
+test('Box on Fire is registered and the launch pack puts it in pass-the-phone', () => {
   const roundType = ROUND_TYPES[BOX_ON_FIRE_ID];
   assert.ok(roundType);
   assert.equal(roundType.name, 'Liar Liar, Box on Fire');
-  assert.equal(roundType.passThePhoneReady, false);
+  assert.equal(roundType.passThePhoneReady, true);
   assert.equal(roundType.onlineOnly, false);
   assert.equal(
     PASS_THE_PHONE_ROUND_TYPES.some((entry) => entry.id === BOX_ON_FIRE_ID),
-    false,
+    true,
   );
 });
 

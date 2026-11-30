@@ -1,0 +1,3333 @@
+{
+  "id": "mashup-core-v1",
+  "label": "Box on Fire: core layers",
+  "category": "mashup-layers",
+  "basePath": "/assets/graphic-packs/mashup/mashup-core-v1",
+  "enabled": true,
+  "entries": [
+    {
+      "entryId": "bg-moon",
+      "slot": "background",
+      "file": "layers/bg-moon.jpg",
+      "scenePhrase": "on the Moon",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-moon",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-beach",
+      "slot": "background",
+      "file": "layers/bg-beach.jpg",
+      "scenePhrase": "at the beach",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-beach",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-carpark",
+      "slot": "background",
+      "file": "layers/bg-carpark.jpg",
+      "scenePhrase": "in a car park",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-carpark",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-library",
+      "slot": "background",
+      "file": "layers/bg-library.jpg",
+      "scenePhrase": "in a library",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-library",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-bowling",
+      "slot": "background",
+      "file": "layers/bg-bowling.jpg",
+      "scenePhrase": "in a bowling alley",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-bowling",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-forest",
+      "slot": "background",
+      "file": "layers/bg-forest.jpg",
+      "scenePhrase": "in a snowy forest",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-forest",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-kitchen",
+      "slot": "background",
+      "file": "layers/bg-kitchen.jpg",
+      "scenePhrase": "in a kitchen",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-kitchen",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-jungle",
+      "slot": "background",
+      "file": "layers/bg-jungle.jpg",
+      "scenePhrase": "in a jungle",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-jungle",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-snow",
+      "slot": "background",
+      "file": "layers/bg-snow.jpg",
+      "scenePhrase": "on a snowfield",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-snow",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-courtyard",
+      "slot": "background",
+      "file": "layers/bg-courtyard.jpg",
+      "scenePhrase": "in a castle courtyard",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-courtyard",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-sea",
+      "slot": "background",
+      "file": "layers/bg-sea.jpg",
+      "scenePhrase": "under the sea",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-sea",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "bg-picnic",
+      "slot": "background",
+      "file": "layers/bg-picnic.jpg",
+      "scenePhrase": "at a picnic",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-bg-picnic",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-custard",
+      "slot": "container",
+      "file": "layers/ct-custard.png",
+      "noun": "bowl of custard",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-custard-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-custard",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-bathtub",
+      "slot": "container",
+      "file": "layers/ct-bathtub.png",
+      "noun": "bathtub",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-bathtub-front.png",
+      "normality": 2,
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-bathtub",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-trolley",
+      "slot": "container",
+      "file": "layers/ct-trolley.png",
+      "noun": "shopping trolley",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-trolley-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-trolley",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-teacup",
+      "slot": "container",
+      "file": "layers/ct-teacup.png",
+      "noun": "teacup",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-teacup-front.png",
+      "normality": 2,
+      "tags": [
+        "hot"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-teacup",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-boot",
+      "slot": "container",
+      "file": "layers/ct-boot.png",
+      "noun": "wellington boot",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-boot-front.png",
+      "normality": 0,
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-boot",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-barrow",
+      "slot": "container",
+      "file": "layers/ct-barrow.png",
+      "noun": "wheelbarrow",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-barrow-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-barrow",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-pool",
+      "slot": "container",
+      "file": "layers/ct-pool.png",
+      "noun": "paddling pool",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-pool-front.png",
+      "normality": 1,
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-pool",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-shoe",
+      "slot": "container",
+      "file": "layers/ct-shoe.png",
+      "noun": "giant shoe",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-shoe-front.png",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-shoe",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-box",
+      "slot": "container",
+      "file": "layers/ct-box.png",
+      "noun": "cardboard box",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-box-front.png",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-box",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-basket",
+      "slot": "container",
+      "file": "layers/ct-basket.png",
+      "noun": "balloon basket",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-basket-front.png",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-basket",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-pot",
+      "slot": "container",
+      "file": "layers/ct-pot.png",
+      "noun": "flowerpot",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-pot-front.png",
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-pot",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-bucket",
+      "slot": "container",
+      "file": "layers/ct-bucket.png",
+      "noun": "bucket",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-bucket-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-bucket",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-nest",
+      "slot": "container",
+      "file": "layers/ct-nest.png",
+      "noun": "nest",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-nest-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-nest",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-case",
+      "slot": "container",
+      "file": "layers/ct-case.png",
+      "noun": "suitcase",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-case-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-case",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-canoe",
+      "slot": "container",
+      "file": "layers/ct-canoe.png",
+      "noun": "canoe",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-canoe-front.png",
+      "normality": 1,
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-canoe",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-hammock",
+      "slot": "container",
+      "file": "layers/ct-hammock.png",
+      "noun": "hammock",
+      "article": "a",
+      "relation": "lying in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-hammock-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-hammock",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-tank",
+      "slot": "container",
+      "file": "layers/ct-tank.png",
+      "noun": "fish tank",
+      "article": "a",
+      "relation": "floating in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-tank-front.png",
+      "normality": 0,
+      "tags": [
+        "wet"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-tank",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-picnic",
+      "slot": "container",
+      "file": "layers/ct-picnic.png",
+      "noun": "picnic basket",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-picnic-front.png",
+      "normality": 2,
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-picnic",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-pan",
+      "slot": "container",
+      "file": "layers/ct-pan.png",
+      "noun": "saucepan",
+      "article": "a",
+      "relation": "sitting in",
+      "holds": [
+        "small",
+        "medium"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.48,
+      "frontFile": "layers/ct-pan-front.png",
+      "normality": 1,
+      "tags": [
+        "hot"
+      ],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-pan",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "ct-tub",
+      "slot": "container",
+      "file": "layers/ct-tub.png",
+      "noun": "wooden tub",
+      "article": "a",
+      "relation": "standing in",
+      "holds": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "seat": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "widthFrac": 0.62,
+      "frontFile": "layers/ct-tub-front.png",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 576,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-ct-tub",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-dinosaur",
+      "slot": "subject",
+      "file": "layers/sb-dinosaur.png",
+      "noun": "dinosaur",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-dinosaur",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-penguin",
+      "slot": "subject",
+      "file": "layers/sb-penguin.png",
+      "noun": "penguin",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-penguin",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-octopus",
+      "slot": "subject",
+      "file": "layers/sb-octopus.png",
+      "noun": "octopus",
+      "article": "an",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-octopus",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-robot",
+      "slot": "subject",
+      "file": "layers/sb-robot.png",
+      "noun": "robot",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-robot",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-gnome",
+      "slot": "subject",
+      "file": "layers/sb-gnome.png",
+      "noun": "garden gnome",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-gnome",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-sloth",
+      "slot": "subject",
+      "file": "layers/sb-sloth.png",
+      "noun": "sloth",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-sloth",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-goose",
+      "slot": "subject",
+      "file": "layers/sb-goose.png",
+      "noun": "goose",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-goose",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-flamingo",
+      "slot": "subject",
+      "file": "layers/sb-flamingo.png",
+      "noun": "flamingo",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-flamingo",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-tortoise",
+      "slot": "subject",
+      "file": "layers/sb-tortoise.png",
+      "noun": "tortoise",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-tortoise",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-snowman",
+      "slot": "subject",
+      "file": "layers/sb-snowman.png",
+      "noun": "snowman",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-snowman",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-cactus",
+      "slot": "subject",
+      "file": "layers/sb-cactus.png",
+      "noun": "cactus",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-cactus",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-owl",
+      "slot": "subject",
+      "file": "layers/sb-owl.png",
+      "noun": "owl",
+      "article": "an",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-owl",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-llama",
+      "slot": "subject",
+      "file": "layers/sb-llama.png",
+      "noun": "llama",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-llama",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-crab",
+      "slot": "subject",
+      "file": "layers/sb-crab.png",
+      "noun": "crab",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-crab",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-frog",
+      "slot": "subject",
+      "file": "layers/sb-frog.png",
+      "noun": "frog",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-frog",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-cat",
+      "slot": "subject",
+      "file": "layers/sb-cat.png",
+      "noun": "cat",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-cat",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-fish",
+      "slot": "subject",
+      "file": "layers/sb-fish.png",
+      "noun": "fish",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-fish",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-mouse",
+      "slot": "subject",
+      "file": "layers/sb-mouse.png",
+      "noun": "mouse",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-mouse",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-elephant",
+      "slot": "subject",
+      "file": "layers/sb-elephant.png",
+      "noun": "elephant",
+      "article": "an",
+      "sizeClass": "large",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-elephant",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-bear",
+      "slot": "subject",
+      "file": "layers/sb-bear.png",
+      "noun": "bear",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 2,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-bear",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-fox",
+      "slot": "subject",
+      "file": "layers/sb-fox.png",
+      "noun": "fox",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-fox",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-rabbit",
+      "slot": "subject",
+      "file": "layers/sb-rabbit.png",
+      "noun": "rabbit",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-rabbit",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-duck",
+      "slot": "subject",
+      "file": "layers/sb-duck.png",
+      "noun": "duck",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-duck",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-snail",
+      "slot": "subject",
+      "file": "layers/sb-snail.png",
+      "noun": "snail",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-snail",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-bee",
+      "slot": "subject",
+      "file": "layers/sb-bee.png",
+      "noun": "bee",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-bee",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-whale",
+      "slot": "subject",
+      "file": "layers/sb-whale.png",
+      "noun": "whale",
+      "article": "a",
+      "sizeClass": "large",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.62,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-whale",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-parrot",
+      "slot": "subject",
+      "file": "layers/sb-parrot.png",
+      "noun": "parrot",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 0,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-parrot",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-hedgehog",
+      "slot": "subject",
+      "file": "layers/sb-hedgehog.png",
+      "noun": "hedgehog",
+      "article": "a",
+      "sizeClass": "small",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.42,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-hedgehog",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-seal",
+      "slot": "subject",
+      "file": "layers/sb-seal.png",
+      "noun": "seal",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": -6
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-seal",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "sb-panda",
+      "slot": "subject",
+      "file": "layers/sb-panda.png",
+      "noun": "panda",
+      "article": "a",
+      "sizeClass": "medium",
+      "normality": 1,
+      "tags": [
+        "animal"
+      ],
+      "incompatibleTags": [
+        "hot"
+      ],
+      "tintable": true,
+      "heightFrac": 0.52,
+      "anchors": {
+        "head": {
+          "x": 0.5,
+          "y": 0.16,
+          "angle": 4
+        },
+        "hold": {
+          "x": 0.32,
+          "y": 0.52
+        },
+        "base": {
+          "x": 0.5,
+          "y": 0.94
+        }
+      },
+      "width": 576,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-sb-panda",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-top-hat",
+      "slot": "headwear",
+      "file": "layers/hw-top-hat.png",
+      "noun": "top hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-top-hat",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-crown",
+      "slot": "headwear",
+      "file": "layers/hw-crown.png",
+      "noun": "crown",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-crown",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-cone",
+      "slot": "headwear",
+      "file": "layers/hw-cone.png",
+      "noun": "traffic cone",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-cone",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-party",
+      "slot": "headwear",
+      "file": "layers/hw-party.png",
+      "noun": "party hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-party",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-cosy",
+      "slot": "headwear",
+      "file": "layers/hw-cosy.png",
+      "noun": "tea cosy",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-cosy",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-sun",
+      "slot": "headwear",
+      "file": "layers/hw-sun.png",
+      "noun": "sun hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-sun",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-bobble",
+      "slot": "headwear",
+      "file": "layers/hw-bobble.png",
+      "noun": "bobble hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-bobble",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-chef",
+      "slot": "headwear",
+      "file": "layers/hw-chef.png",
+      "noun": "chef hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-chef",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-swim",
+      "slot": "headwear",
+      "file": "layers/hw-swim.png",
+      "noun": "swimming cap",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-swim",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-flowers",
+      "slot": "headwear",
+      "file": "layers/hw-flowers.png",
+      "noun": "flower crown",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-flowers",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-beret",
+      "slot": "headwear",
+      "file": "layers/hw-beret.png",
+      "noun": "beret",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-beret",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-lamp",
+      "slot": "headwear",
+      "file": "layers/hw-lamp.png",
+      "noun": "lampshade",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-lamp",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-colander",
+      "slot": "headwear",
+      "file": "layers/hw-colander.png",
+      "noun": "colander",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-colander",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-boat",
+      "slot": "headwear",
+      "file": "layers/hw-boat.png",
+      "noun": "paper boat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-boat",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-propeller",
+      "slot": "headwear",
+      "file": "layers/hw-propeller.png",
+      "noun": "propeller cap",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-propeller",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-nightcap",
+      "slot": "headwear",
+      "file": "layers/hw-nightcap.png",
+      "noun": "nightcap",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-nightcap",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-hardhat",
+      "slot": "headwear",
+      "file": "layers/hw-hardhat.png",
+      "noun": "hard hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-hardhat",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-bowler",
+      "slot": "headwear",
+      "file": "layers/hw-bowler.png",
+      "noun": "bowler hat",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-bowler",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-mortar",
+      "slot": "headwear",
+      "file": "layers/hw-mortar.png",
+      "noun": "mortarboard",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-mortar",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hw-shower",
+      "slot": "headwear",
+      "file": "layers/hw-shower.png",
+      "noun": "shower cap",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "scale": 0.4,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 768,
+      "height": 655,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hw-shower",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-trumpet",
+      "slot": "held",
+      "file": "layers/hd-trumpet.png",
+      "noun": "trumpet",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-trumpet",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-duck",
+      "slot": "held",
+      "file": "layers/hd-duck.png",
+      "noun": "rubber duck",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-duck",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-balloon",
+      "slot": "held",
+      "file": "layers/hd-balloon.png",
+      "noun": "balloon",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-balloon",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-baguette",
+      "slot": "held",
+      "file": "layers/hd-baguette.png",
+      "noun": "baguette",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-baguette",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-can",
+      "slot": "held",
+      "file": "layers/hd-can.png",
+      "noun": "watering can",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-can",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-kite",
+      "slot": "held",
+      "file": "layers/hd-kite.png",
+      "noun": "kite",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-kite",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-brolly",
+      "slot": "held",
+      "file": "layers/hd-brolly.png",
+      "noun": "umbrella",
+      "article": "an",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-brolly",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-duster",
+      "slot": "held",
+      "file": "layers/hd-duster.png",
+      "noun": "feather duster",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-duster",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-spoon",
+      "slot": "held",
+      "file": "layers/hd-spoon.png",
+      "noun": "giant spoon",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-spoon",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-lolly",
+      "slot": "held",
+      "file": "layers/hd-lolly.png",
+      "noun": "lollipop",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 0,
+      "tags": [
+        "food"
+      ],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-lolly",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-brush",
+      "slot": "held",
+      "file": "layers/hd-brush.png",
+      "noun": "toothbrush",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-brush",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-racket",
+      "slot": "held",
+      "file": "layers/hd-racket.png",
+      "noun": "tennis racket",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-racket",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-book",
+      "slot": "held",
+      "file": "layers/hd-book.png",
+      "noun": "book",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-book",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-flower",
+      "slot": "held",
+      "file": "layers/hd-flower.png",
+      "noun": "flower",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-flower",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-lantern",
+      "slot": "held",
+      "file": "layers/hd-lantern.png",
+      "noun": "lantern",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-lantern",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-mug",
+      "slot": "held",
+      "file": "layers/hd-mug.png",
+      "noun": "mug",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-mug",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-maraca",
+      "slot": "held",
+      "file": "layers/hd-maraca.png",
+      "noun": "maraca",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 0,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-maraca",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-scope",
+      "slot": "held",
+      "file": "layers/hd-scope.png",
+      "noun": "telescope",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-scope",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-pillow",
+      "slot": "held",
+      "file": "layers/hd-pillow.png",
+      "noun": "pillow",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 2,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-pillow",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    },
+    {
+      "entryId": "hd-broom",
+      "slot": "held",
+      "file": "layers/hd-broom.png",
+      "noun": "broom",
+      "article": "a",
+      "grip": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "scale": 0.32,
+      "normality": 1,
+      "tags": [],
+      "incompatibleTags": [],
+      "width": 655,
+      "height": 768,
+      "source": {
+        "provider": "pof-original",
+        "providerId": "pof-art-hd-broom",
+        "contributor": "Pants on Fire",
+        "license": "POF original artwork",
+        "licenseType": "pof-original",
+        "subjectRights": "none",
+        "attributionRequired": false,
+        "rightsNotes": "Drawn flat for Pants on Fire. No background to remove, no source photo."
+      }
+    }
+  ]
+}
