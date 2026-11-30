@@ -140,6 +140,7 @@ import {
   sanitizeBannedWords,
 } from "./data/categories";
 import { PICTURE_DLC_MANIFESTS } from "./data/pictureDlcManifests";
+import { buildSettingsCreditItems } from "./data/pictureLicenseCredits.js";
 import { getHostVoiceSrcCandidatesForLine } from "./data/hostVoiceLineMap";
 import {
   buildIanPosterGreetingLine,
@@ -7165,7 +7166,7 @@ function SettingsScreen({
       })),
     [allCategories],
   );
-  const creditItems = [
+  const creditItems = buildSettingsCreditItems(PICTURE_DLC_MANIFESTS, [
     {
       name: "Pexels",
       blurb: "Royalty-free photo provider used by the picture-pack importer.",
@@ -7186,7 +7187,7 @@ function SettingsScreen({
       blurb: "AI services used for Grill 'Em response generation workflows.",
       url: "https://www.anthropic.com/",
     },
-  ];
+  ]);
   return (
     <TopFrame theme={theme} allowScroll>
       <div className="mx-auto max-w-4xl space-y-6">

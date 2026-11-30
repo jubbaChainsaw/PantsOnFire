@@ -58,11 +58,11 @@ import {
   PICTURE_DLC_MANIFESTS,
   buildPictureRoundsFromManifest,
   validatePictureDlcManifest,
-} from './pictureDlcManifests';
+} from './pictureDlcManifests.js';
 import {
   NAME_AND_BLAME_ROUNDS as UPLOADED_NAME_AND_BLAME_ROUNDS,
   SOUND_CLUES_ROUNDS as UPLOADED_SOUND_CLUES_ROUNDS,
-} from './specialRoundPromptPools';
+} from './specialRoundPromptPools.js';
 import { buildDefaultHotSeatCategories } from './buildDefaultHotSeatCategories.js';
 
 export const DEFAULT_CATEGORIES = buildDefaultHotSeatCategories();

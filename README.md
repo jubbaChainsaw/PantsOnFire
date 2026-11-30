@@ -126,7 +126,7 @@ npm install
 npm run dev
 ```
 
-## Royalty-free picture pack importer (Pexels / Pixabay)
+## Royalty-free picture pack importer (Pexels / Pixabay / Wikimedia / NASA)
 
 You can auto-populate picture clue packs from royalty-free sources and generate
 `manifest.json` entries with one command.
@@ -159,19 +159,30 @@ then falls back to the other provider if available.
 npm run dlc:import-picture-pack -- --spec tools/royalty-free-import-template/picture-import.spec.example.json
 ```
 
+Wikimedia and NASA (no API key on the spec):
+
+```bash
+npm run dlc:import-picture-pack -- --spec tools/royalty-free-import-template/wave-01.spec.json --provider wikimedia
+npm run dlc:import-picture-pack -- --spec path/to/spec.json --provider nasa
+```
+
+**Unsplash** and **Smithsonian Open Access** are not fetched via API. After someone opens the source page and confirms the license, put file URLs and metadata in the spec entry's **`mainSource`** / **`imposterSource`** blocks (see `picture-import.spec.example.json`), then run the importer. Do not call the Unsplash API.
+
+Every `sourceMain` / `sourceImposter` object written to the manifest must include **`licenseType`** (`cc0`, `public-domain`, `cc-by`, `cc-by-sa`, `unsplash`, `pexels`, `pixabay`, `nasa`, `smithsonian-cc0`, etc.).
+
 Importer output:
 
 - downloads images into `public/assets/graphic-packs/picture/<pack-id>/images/`
 - writes/updates `public/assets/graphic-packs/picture/<pack-id>/manifest.json`
-- writes attribution info to `public/assets/graphic-packs/picture/<pack-id>/attribution.json`
+- writes attribution info to `public/assets/graphic-packs/picture/<pack-id>/import-attribution.json`
 - runs:
   - `npm run dlc:lint-picture-manifests`
   - `npm run dlc:sync-picture-manifests`
 
 ### Notes
 
-- Saved image files use `.png` names for manifest compatibility, even if source media is jpg/webp.
-- Keep attribution metadata (`attribution.json`) for legal/audit tracking.
+- Saved image files use `.jpg` names by default (also `.jpeg`, `.png`, `.webp` when specified); manifest `mainMediaFile` / `imposterMediaFile` must match on disk.
+- Keep attribution metadata (`import-attribution.json`) for legal/audit tracking.
 - Check source site terms before shipping; provider terms may change over time.
 
 ## Ian Poster host voice (ElevenLabs)

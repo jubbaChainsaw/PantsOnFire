@@ -24,13 +24,67 @@
           "hint": { "type": "string" },
           "main": { "type": "string" },
           "imposter": { "type": "string" },
-          "mainMediaFile": { "type": "string", "pattern": "\\.png$" },
-          "imposterMediaFile": { "type": "string", "pattern": "\\.png$" },
+          "mainMediaFile": { "type": "string", "pattern": "\\.(jpg|jpeg|png|webp)$" },
+          "imposterMediaFile": { "type": "string", "pattern": "\\.(jpg|jpeg|png|webp)$" },
           "previewLabel": { "type": "string" },
-          "adultOnly": { "type": "boolean" }
+          "adultOnly": { "type": "boolean" },
+          "sourceMain": { "$ref": "#/$defs/pictureSource" },
+          "sourceImposter": { "$ref": "#/$defs/pictureSource" }
         },
         "additionalProperties": true
       }
+    }
+  },
+  "$defs": {
+    "pictureSource": {
+      "type": "object",
+      "description": "License and attribution metadata for one side of a main/imposter pair. Required on new packs; enforced by dlc:lint-picture-manifests.",
+      "required": [
+        "provider",
+        "providerId",
+        "contributor",
+        "sourcePageUrl",
+        "license",
+        "licenseUrl",
+        "licenseType",
+        "attributionRequired",
+        "subjectRights"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["pixabay", "pexels", "unsplash", "wikimedia", "nasa", "smithsonian", "nps", "loc"]
+        },
+        "providerId": { "type": "string" },
+        "contributor": { "type": "string" },
+        "contributorProfile": { "type": "string", "format": "uri" },
+        "sourcePageUrl": { "type": "string", "format": "uri" },
+        "license": { "type": "string" },
+        "licenseUrl": { "type": "string", "format": "uri" },
+        "licenseType": {
+          "type": "string",
+          "enum": [
+            "cc0",
+            "public-domain",
+            "cc-by",
+            "cc-by-sa",
+            "unsplash",
+            "pexels",
+            "pixabay",
+            "nasa",
+            "smithsonian-cc0"
+          ]
+        },
+        "attributionRequired": { "type": "boolean" },
+        "attributionText": { "type": "string" },
+        "subjectRights": {
+          "type": "string",
+          "enum": ["none", "public-domain-person", "architecture-public"],
+          "description": "Lint rejects living-person, estate-controlled, and editorial."
+        },
+        "rightsNotes": { "type": "string" }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": true

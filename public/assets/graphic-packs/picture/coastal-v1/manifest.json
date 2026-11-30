@@ -24,7 +24,12 @@
         "contributorProfile": "https://pixabay.com/users/RitaE-19628/",
         "sourcePageUrl": "https://pixabay.com/photos/steak-meat-beef-steak-food-beef-3640560/",
         "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "licenseUrl": "https://pixabay.com/service/license-summary/",
+        "licenseType": "pixabay",
+        "attributionRequired": false,
+        "attributionText": "RitaE",
+        "subjectRights": "none",
+        "rightsNotes": ""
       },
       "sourceImposter": {
         "provider": "pixabay",
@@ -33,7 +38,12 @@
         "contributorProfile": "https://pixabay.com/users/Alexandra_Koch-621802/",
         "sourcePageUrl": "https://pixabay.com/photos/ai-generated-monster-robot-future-7783344/",
         "license": "Pixabay Content License",
-        "licenseUrl": "https://pixabay.com/service/license-summary/"
+        "licenseUrl": "https://pixabay.com/service/license-summary/",
+        "licenseType": "pixabay",
+        "attributionRequired": false,
+        "attributionText": "Alexandra_Koch",
+        "subjectRights": "none",
+        "rightsNotes": ""
       }
     }
   ]

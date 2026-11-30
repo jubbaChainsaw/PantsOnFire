@@ -2,6 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { lintManifest } = require('./lib/pictureManifestLicense.cjs');
+
 const repoRoot = path.resolve(__dirname, '..');
 const picturePacksRoot = path.join(repoRoot, 'public', 'assets', 'graphic-packs', 'picture');
 const outputFile = path.join(repoRoot, 'src', 'data', 'generatedPictureDlcManifests.js');
@@ -34,43 +36,10 @@ function loadManifest(filePath) {
 }
 
 function validateManifest(manifest, filePath) {
-  const problems = [];
-  if (!manifest || typeof manifest !== 'object') problems.push('Manifest is not an object');
-  if (!manifest?.id) problems.push('Missing id');
-  if (!manifest?.category) problems.push('Missing category');
-  if (manifest?.category && manifest.category !== 'picture') problems.push(`Unsupported category: ${manifest.category}`);
-  if (!manifest?.basePath) problems.push('Missing basePath');
-  if (!Array.isArray(manifest?.entries) || manifest.entries.length === 0) problems.push('entries must be a non-empty array');
-  if (Array.isArray(manifest?.entries)) {
-    const entryIds = new Set();
-    manifest.entries.forEach((entry, index) => {
-      if (!entry?.entryId) problems.push(`entries[${index}] missing entryId`);
-      if (entry?.entryId) {
-        if (entryIds.has(entry.entryId)) {
-          problems.push(`entries[${index}] duplicate entryId "${entry.entryId}"`);
-        } else {
-          entryIds.add(entry.entryId);
-        }
-      }
-      if (!entry?.main) problems.push(`entries[${index}] missing main`);
-      if (!entry?.imposter) problems.push(`entries[${index}] missing imposter`);
-      if (!entry?.mainMediaFile) problems.push(`entries[${index}] missing mainMediaFile`);
-      if (!entry?.imposterMediaFile) problems.push(`entries[${index}] missing imposterMediaFile`);
-      const mediaBase = path.join(repoRoot, 'public');
-      const basePath = String(manifest?.basePath || '').replace(/^\/+/, '');
-      const mainMediaPath = entry?.mainMediaFile ? path.join(mediaBase, basePath, entry.mainMediaFile) : null;
-      const imposterMediaPath = entry?.imposterMediaFile ? path.join(mediaBase, basePath, entry.imposterMediaFile) : null;
-      if (mainMediaPath && !fs.existsSync(mainMediaPath)) {
-        problems.push(`entries[${index}] main media file missing at ${mainMediaPath}`);
-      }
-      if (imposterMediaPath && !fs.existsSync(imposterMediaPath)) {
-        problems.push(`entries[${index}] imposter media file missing at ${imposterMediaPath}`);
-      }
-    });
-  }
-  if (problems.length) {
+  const result = lintManifest(manifest, { repoRoot, checkFiles: true });
+  if (!result.ok) {
     console.error(`[syncPictureDlcManifests] Invalid manifest ${filePath}:`);
-    problems.forEach((problem) => console.error(`  - ${problem}`));
+    result.problems.forEach((problem) => console.error(`  - ${problem}`));
     return false;
   }
   return true;
@@ -78,11 +47,24 @@ function validateManifest(manifest, filePath) {
 
 function sync() {
   const manifestFiles = walk(picturePacksRoot);
-  const manifests = manifestFiles
-    .map((filePath) => ({ filePath, manifest: loadManifest(filePath) }))
-    .filter((item) => item.manifest)
-    .filter((item) => validateManifest(item.manifest, item.filePath))
-    .map((item) => item.manifest);
+  const loaded = manifestFiles.map((filePath) => ({ filePath, manifest: loadManifest(filePath) }));
+  let failed = false;
+  const manifests = [];
+  for (const item of loaded) {
+    if (!item.manifest) {
+      failed = true;
+      continue;
+    }
+    if (!validateManifest(item.manifest, item.filePath)) {
+      failed = true;
+      continue;
+    }
+    manifests.push(item.manifest);
+  }
+  if (failed) {
+    console.error('[syncPictureDlcManifests] Validation failed. Refusing to write a partial manifest.');
+    process.exit(1);
+  }
 
   manifests.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
