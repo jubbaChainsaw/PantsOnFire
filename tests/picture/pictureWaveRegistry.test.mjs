@@ -227,6 +227,98 @@ test('wave-03 food jobs hobbies and fashion is shipped with ten pairs in each ca
   }
 });
 
+const WAVE_04_PRIOR_PACK_IDS = [
+  ...PRIOR_PACK_IDS,
+  'wave-03-food-jobs-hobbies-fashion-v1',
+];
+
+const WAVE_04_BRAND_TITLE = /\b(delta|emirates|lufthansa|ryanair|easyjet|klm|jetblue|ferrari|lamborghini|porsche|bmw|mercedes|toyota|honda|tesla|audi|volkswagen|nissan|ford|chevrolet)\b|\b(united|american|british|qatar|southwest|spirit|alaska)\s+air|\bairline\b|\blogo\b/i;
+
+test('wave-04 cars travel party and festivals is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-04');
+  assert.ok(wave, 'wave-04 must be registered');
+  assert.equal(wave.packId, 'wave-04-cars-travel-party-festivals-v1');
+  assert.equal(wave.label, 'Cars, Travel Disasters, Party, Festivals');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-04 must be shipped');
+
+  const cars = wave.categories.find((category) => category.id === 'cars-motors');
+  const travel = wave.categories.find((category) => category.id === 'travel-disasters');
+  const party = wave.categories.find((category) => category.id === 'party');
+  const festivals = wave.categories.find((category) => category.id === 'festivals-holidays');
+  assert.equal(cars?.minPairs, 10);
+  assert.equal(travel?.minPairs, 10);
+  assert.equal(party?.minPairs, 10);
+  assert.equal(festivals?.minPairs, 10);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-04: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-04 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-04 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_04_BRAND_TITLE,
+        `${entry.entryId} title must not use an airline or manufacturer brand as the clue: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      assert.equal(
+        entry[key]?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object clue with subjectRights none`,
+      );
+      assert.notEqual(entry[key]?.subjectRights, 'living-person');
+    }
+  }
+  assert.equal(counts.get('cars-motors'), 10, 'wave-04 cars-motors must ship exactly 10 pairs');
+  assert.equal(counts.get('travel-disasters'), 10, 'wave-04 travel-disasters must ship exactly 10 pairs');
+  assert.equal(counts.get('party'), 10, 'wave-04 party must ship exactly 10 pairs');
+  assert.equal(counts.get('festivals-holidays'), 10, 'wave-04 festivals-holidays must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_04_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-04 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
