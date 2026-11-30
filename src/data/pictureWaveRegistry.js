@@ -65,7 +65,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-06-art-books-picmix-history-v1',
     label: 'Art, Books, Pic & Mix, History props',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'art', minPairs: 10, clueTypes: 'public-domain paintings, palettes, galleries, empty frames — no living-artist portraits' },
       { id: 'books', minPairs: 10, clueTypes: 'generic books, libraries, typography of public-domain titles — no current cover art' },
