@@ -63,6 +63,18 @@ import {
 import { Switch } from "./components/ui/switch";
 import { PASS_THE_PHONE_ROUND_TYPES, ROUND_TYPES } from "./data/roundTypes";
 import { caughtLiarIds } from "./game/caughtLiars";
+import {
+  BOX_ON_FIRE_ROUND_ID,
+  buildBoxOnFireRound,
+  isBoxOnFireSelectable,
+} from "./rounds/boxOnFire";
+import { BOX_ON_FIRE_LAYERS } from "./rounds/boxOnFireLayers";
+import {
+  armBoxOnFireDevPreview,
+  getBoxOnFirePlayLayers,
+  isBoxOnFireSessionOffered,
+  noteBoxOnFireDevLayers,
+} from "./rounds/boxOnFireSession";
 import { THEME_META } from "./data/themes";
 import { getThemeHostAssets, THEME_ASSETS } from "./data/themeAssets";
 import {
@@ -318,7 +330,11 @@ const DESKTOP_LANDSCAPE_SCREENS = new Set([
   "online-lobby-created",
   "online-lobby-waiting",
 ]);
-const NO_CATEGORY_SELECTION_ROUND_TYPE_IDS = new Set(["noise", "nameblame"]);
+const NO_CATEGORY_SELECTION_ROUND_TYPE_IDS = new Set([
+  "noise",
+  "nameblame",
+  "boxonfire",
+]);
 const IN_GAME_PERSONA_BIO_MAX = 140;
 const PERSONA_PROFILE_STORAGE_KEY = "imposter-persona-profile-v1";
 const FRIENDS_STORAGE_KEY = "imposter-friends-v1";
@@ -939,11 +955,17 @@ function getCompatibleRoundTypes(
   categories,
   { excludeRoundTypeId = null } = {},
 ) {
-  return PASS_THE_PHONE_ROUND_TYPES.filter(
-    (roundType) => roundType.id !== excludeRoundTypeId,
-  ).filter((roundType) =>
-    hasAllowedCategoriesForRoundType(categories, roundType.id),
+  const pool = PASS_THE_PHONE_ROUND_TYPES.filter(
+    (roundType) => roundType.id !== BOX_ON_FIRE_ROUND_ID,
   );
+  if (isBoxOnFireSessionOffered() && ROUND_TYPES[BOX_ON_FIRE_ROUND_ID]) {
+    pool.push(ROUND_TYPES[BOX_ON_FIRE_ROUND_ID]);
+  }
+  return pool
+    .filter((roundType) => roundType.id !== excludeRoundTypeId)
+    .filter((roundType) =>
+      hasAllowedCategoriesForRoundType(categories, roundType.id),
+    );
 }
 
 function pickCompatibleRoundTypeId(
@@ -978,6 +1000,14 @@ function buildLocalRound(
   const selectedRoundType = selectedRoundTypeId
     ? ROUND_TYPES[selectedRoundTypeId]
     : pickRandom(PASS_THE_PHONE_ROUND_TYPES);
+  if (selectedRoundType?.id === BOX_ON_FIRE_ROUND_ID) {
+    return buildBoxOnFireRound({
+      players,
+      roundNumber,
+      layers: getBoxOnFirePlayLayers(),
+      random: Math.random,
+    });
+  }
   const effectiveCategory = usesNoCategorySelection(selectedRoundType?.id)
     ? {
         id: "global",
@@ -2159,6 +2189,9 @@ function getRoundRuleText(roundTypeId = "prompt") {
   if (roundTypeId === "grill") {
     return "Grill 'Em: players ask by microphone and Blaze Byte talks back with AI answers. Liars already saw the hidden prompt and will try to steer the room.";
   }
+  if (roundTypeId === "boxonfire") {
+    return "Liar Liar, Box on Fire: most players see the same layered box. An empty box means invent what is inside. The number of empty boxes stays secret until the reveal. One vote each.";
+  }
   return "Give one clue, blend in, and avoid revealing your exact prompt.";
 }
 function getCategoryIconSrc(categoryId = "") {
@@ -2430,6 +2463,13 @@ function getInstructionHostLines(roundTypeId = "prompt") {
       "After questioning, vote out whoever sounded too prepared.",
     ];
   }
+  if (roundTypeId === "boxonfire") {
+    return [
+      "Everyone else can see the same box. Describe it without unpacking every layer.",
+      "If your box is empty, invent something and commit to it.",
+      "You get one vote. The number of empty boxes is revealed at the end.",
+    ];
+  }
   return [
     "Classic Hot Seat round. Keep your clue short, natural, and indirect.",
     "Liars have a different prompt and must blend into normal clues.",
@@ -2477,6 +2517,12 @@ function getHostExamplePrompts(roundTypeId = "prompt") {
     return {
       normal: "Stonehenge",
       liar: "Eiffel Tower",
+    };
+  }
+  if (roundTypeId === "boxonfire") {
+    return {
+      normal: "a rubber duck + a library stamp + a power cut",
+      liar: "The box is empty. Invent what is inside.",
     };
   }
   return {
@@ -3507,6 +3553,9 @@ function OnlineLobbySetupScreen({
   onBack,
   onContinue,
   setupError = "",
+  boxOnFireOffered = false,
+  onlineRoundTypeId = "prompt",
+  setOnlineRoundTypeId = () => {},
 }) {
   const selectableThemeOptions = themeOptions.length
     ? themeOptions.filter((themeOption) => themeOption?.isUnlocked !== false)
@@ -3719,6 +3768,22 @@ function OnlineLobbySetupScreen({
               )}
             </div>
           </div>
+          {boxOnFireOffered && (
+            <div className="mt-4">
+              <Label className="text-white/80">Round</Label>
+              <select
+                value={onlineRoundTypeId}
+                onChange={(event) => setOnlineRoundTypeId(event.target.value)}
+                className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-white"
+              >
+                <option value="prompt">Hot Seat</option>
+                <option value="boxonfire">Liar Liar, Box on Fire</option>
+              </select>
+              <p className="mt-1 text-xs text-white/60">
+                The number of liars stays secret until the reveal. One vote each.
+              </p>
+            </div>
+          )}
           <div className="mt-5 flex flex-wrap gap-3">
             <Button
               className="rounded-[1.4rem] bg-white/5 border border-white/10 px-4 py-2 text-white"
@@ -4999,7 +5064,9 @@ function RevealScreen({
                         lineHeight: 1.06,
                       }}
                     >
-                      {prompt}
+                      {round.roundTypeId === "boxonfire" && !String(prompt || "").trim()
+                        ? "The box is empty. Invent what is inside."
+                        : prompt}
                     </div>
                   </div>
                   {onlineMode && privatePromptLoading && (
@@ -6213,10 +6280,18 @@ function VotingScreen({
                         key={target.id}
                         className={`rounded-2xl h-11 ${votesByPlayerId[voter.id] === target.id ? "bg-yellow-300 text-zinc-950" : "bg-white/5 border border-white/10 text-white"}`}
                         onClick={() =>
-                          setVotesByPlayerId((cur) => ({
-                            ...cur,
-                            [voter.id]: target.id,
-                          }))
+                          setVotesByPlayerId((cur) => {
+                            if (
+                              round.roundTypeId === "boxonfire" &&
+                              cur[voter.id]
+                            ) {
+                              return cur;
+                            }
+                            return {
+                              ...cur,
+                              [voter.id]: target.id,
+                            };
+                          })
                         }
                         disabled={submitPending}
                       >
@@ -6532,10 +6607,22 @@ function ResultsScreen({
                 <div
                   className={`mt-2 text-2xl sm:text-3xl font-black tracking-tight ${imposterCaught ? "text-yellow-300" : "text-fuchsia-400"}`}
                 >
-                  {imposterCaught
-                    ? "THE LIAR WAS CAUGHT 😤"
-                    : "THE LIAR ESCAPED 😈"}
+                  {round.roundTypeId === "boxonfire" &&
+                  (round.imposterIds || []).length > 1
+                    ? imposterCaught
+                      ? "THE LIARS WERE CAUGHT 😤"
+                      : "THE LIARS ESCAPED 😈"
+                    : imposterCaught
+                      ? "THE LIAR WAS CAUGHT 😤"
+                      : "THE LIAR ESCAPED 😈"}
                 </div>
+                {round.roundTypeId === "boxonfire" && (
+                  <div className="mt-1 text-sm font-black uppercase tracking-[0.14em] text-white/80">
+                    {(round.imposterIds || []).length === 1
+                      ? "1 liar this round"
+                      : `${(round.imposterIds || []).length} liars this round`}
+                  </div>
+                )}
                 <p className="mx-auto mt-2 max-w-3xl text-sm sm:text-base font-semibold text-white/75">
                   {resultLine}
                 </p>
@@ -7619,6 +7706,10 @@ export default function App() {
     );
   });
   const [liarCount, setLiarCount] = useState(1);
+  const [boxOnFireOffered, setBoxOnFireOffered] = useState(() =>
+    isBoxOnFireSelectable(BOX_ON_FIRE_LAYERS),
+  );
+  const [onlineRoundTypeId, setOnlineRoundTypeId] = useState("prompt");
   const [nameTheme, setNameTheme] = useState(
     toCanonicalThemeName(getStored("imposter-theme-v3", "Default")),
   );
@@ -8696,6 +8787,19 @@ export default function App() {
       ),
     [players.length],
   );
+  useEffect(() => {
+    if (!import.meta.env.DEV) return undefined;
+    let cancelled = false;
+    import("./rounds/boxOnFireDevLayers.js").then((mod) => {
+      if (cancelled) return;
+      noteBoxOnFireDevLayers(mod.DEV_BOX_ON_FIRE_LAYERS);
+      armBoxOnFireDevPreview();
+      setBoxOnFireOffered(isBoxOnFireSessionOffered());
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const themedKey = (key) => {
     if (isIanPosterVoiceTheme(canonicalThemeName)) return key;
     const overridesByTheme =
@@ -9257,6 +9361,10 @@ export default function App() {
           grillSettings,
           allowFriendsJoinLobby: Boolean(allowFriendsJoinLobby),
           inviteUsernames: selectedFriendInviteUsernames,
+          roundTypeId:
+            boxOnFireOffered && onlineRoundTypeId === BOX_ON_FIRE_ROUND_ID
+              ? BOX_ON_FIRE_ROUND_ID
+              : "prompt",
         },
         seenPromptIds: promptHistoryPayload.seenPromptIds,
         blockedPromptIds: promptHistoryPayload.blockedPromptIds,
@@ -9973,6 +10081,9 @@ export default function App() {
           }}
           onContinue={createOnlineLobby}
           setupError={onlineLobbyError}
+          boxOnFireOffered={boxOnFireOffered}
+          onlineRoundTypeId={onlineRoundTypeId}
+          setOnlineRoundTypeId={setOnlineRoundTypeId}
         />
       )}
       {screen === "online-join" && (

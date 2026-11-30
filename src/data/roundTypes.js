@@ -62,6 +62,14 @@ export const ROUND_TYPES = {
     passThePhoneReady: true,
     onlineOnly: false,
   },
+  boxonfire: {
+    id: 'boxonfire',
+    name: 'Liar Liar, Box on Fire',
+    tagline: 'Same box for the room. An empty box means invent.',
+    passThePhoneReady: false,
+    onlineOnly: false,
+    hiddenWithoutContent: true,
+  },
   sound: {
     id: 'sound',
     name: 'Dodgy Audio',

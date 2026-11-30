@@ -4,6 +4,14 @@ import { makePromptId } from '../../src/prompts/promptId.js';
 import { pickPrompt } from '../../src/prompts/promptPicker.js';
 import { caughtLiarIds } from '../../src/game/caughtLiars.js';
 import {
+  BOX_ON_FIRE_ROUND_ID,
+  buildBoxOnFireRound,
+  isBoxOnFireSelectable,
+  lockSingleVote,
+  realBoxLayers,
+} from '../../src/rounds/boxOnFire.js';
+import { BOX_ON_FIRE_LAYERS } from '../../src/rounds/boxOnFireLayers.js';
+import {
   createLobbyHistory,
   ingestPlayerHistory,
   toPickerHistory,
@@ -151,6 +159,9 @@ function sanitizeLobbySettings(raw = {}) {
     roundsPerPlayer: Number.isFinite(roundsPerPlayer)
       ? Math.max(1, Math.min(6, Math.floor(roundsPerPlayer)))
       : DEFAULT_LOBBY_SETTINGS.roundsPerPlayer,
+    roundTypeId: String(raw.roundTypeId || '').trim() === BOX_ON_FIRE_ROUND_ID
+      ? BOX_ON_FIRE_ROUND_ID
+      : 'prompt',
     adultMode: Boolean(raw.adultMode),
     allowFriendsJoinLobby: Boolean(raw.allowFriendsJoinLobby),
     inviteUsernames,
@@ -317,9 +328,39 @@ function hydrateRound(rawRound, playerCount = 0) {
   };
 }
 
-function buildAuthoritativeRound(lobby, roundNumber = 1) {
+async function loadBoxOnFireLayersForServer() {
+  if (isBoxOnFireSelectable(BOX_ON_FIRE_LAYERS)) return realBoxLayers(BOX_ON_FIRE_LAYERS);
+  if (process.env.NODE_ENV !== 'production') {
+    const devLayers = await import('../../src/rounds/boxOnFireDevLayers.js');
+    return devLayers.DEV_BOX_ON_FIRE_LAYERS;
+  }
+  return [];
+}
+
+async function buildAuthoritativeRound(lobby, roundNumber = 1) {
   const players = lobby.players || [];
   if (!players.length) return null;
+  if (lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID) {
+    const layers = await loadBoxOnFireLayersForServer();
+    const built = buildBoxOnFireRound({
+      players,
+      roundNumber,
+      layers,
+      random: Math.random,
+    });
+    if (!built) return null;
+    return {
+      id: randomId('round'),
+      createdAt: nowIso(),
+      ...built,
+      phase: 'host-intro',
+      phaseUpdatedAt: nowIso(),
+      votesByPlayerId: {},
+      voteCompletionCount: 0,
+      voteTargetCount: players.length,
+      resolution: null,
+    };
+  }
   const pool = buildHotSeatPool(Boolean(lobby.settings?.adultMode));
   if (!pool.length) return null;
   const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
@@ -391,8 +432,10 @@ function toPublicRound(round) {
     imposterPrompt,
     commonPrompt,
     grillData,
+    liarCount,
     ...publicRound
   } = round;
+  void liarCount;
   // Liar identity and the real/imposter prompt pair stay server-side until the
   // round reaches a reveal phase; before that they would leak who the liar is
   // to anyone watching lobby snapshots.
@@ -412,7 +455,8 @@ function toPublicRound(round) {
 function toPrivateRoundForPlayer(round, playerId) {
   if (!round || !playerId) return null;
   const prompt = round.promptsByPlayerId?.[playerId];
-  if (!prompt) return null;
+  const emptyBox = round.roundTypeId === BOX_ON_FIRE_ROUND_ID && prompt === '';
+  if (typeof prompt !== 'string' || (!prompt && !emptyBox)) return null;
   return {
     roundId: round.id,
     roundNumber: round.roundNumber,
@@ -848,8 +892,14 @@ function buildStoreCore({
       lobby.endedWinnerScore = 0;
     }
     if (!lobby.activeRound) {
-      const firstRound = buildAuthoritativeRound(lobby, 1);
-      if (!firstRound) return { error: 'round-generation-failed' };
+      const firstRound = await buildAuthoritativeRound(lobby, 1);
+      if (!firstRound) {
+        return {
+          error: lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID
+            ? 'round-type-unavailable'
+            : 'round-generation-failed',
+        };
+      }
       lobby.activeRound = firstRound;
       lobby.roundCounter = 1;
       lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), firstRound.promptKey].filter(Boolean);
@@ -884,8 +934,14 @@ function buildStoreCore({
     }
 
     const nextRoundNumber = Math.max(1, Number(lobby.roundCounter || 0) + 1);
-    const nextRound = buildAuthoritativeRound(lobby, nextRoundNumber);
-    if (!nextRound) return { error: 'round-generation-failed' };
+    const nextRound = await buildAuthoritativeRound(lobby, nextRoundNumber);
+    if (!nextRound) {
+      return {
+        error: lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID
+          ? 'round-type-unavailable'
+          : 'round-generation-failed',
+      };
+    }
     lobby.activeRound = nextRound;
     lobby.roundCounter = nextRoundNumber;
     lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), nextRound.promptKey].filter(Boolean);
@@ -993,12 +1049,18 @@ function buildStoreCore({
       return { error: 'vote-target-invalid' };
     }
     const normalizedVotes = normalizeVotes(round.votesByPlayerId, lobby.players);
-    normalizedVotes[normalizedPlayerId] = normalizedTargetId;
-    round.votesByPlayerId = normalizedVotes;
+    if (round.roundTypeId === BOX_ON_FIRE_ROUND_ID) {
+      const locked = lockSingleVote(normalizedVotes, normalizedPlayerId, normalizedTargetId);
+      if (!locked.ok) return { error: locked.error };
+      round.votesByPlayerId = locked.votes;
+    } else {
+      normalizedVotes[normalizedPlayerId] = normalizedTargetId;
+      round.votesByPlayerId = normalizedVotes;
+    }
     round.voteTargetCount = lobby.players.length;
-    round.voteCompletionCount = Object.values(normalizedVotes).filter(Boolean).length;
+    round.voteCompletionCount = Object.values(round.votesByPlayerId).filter(Boolean).length;
     if (round.voteCompletionCount >= round.voteTargetCount) {
-      const resolution = scoreRoundServer(lobby.players, round, normalizedVotes);
+      const resolution = scoreRoundServer(lobby.players, round, round.votesByPlayerId);
       lobby.players = resolution.nextPlayers;
       round.resolution = {
         tally: resolution.tally,
