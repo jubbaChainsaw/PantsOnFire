@@ -19,6 +19,8 @@
     "dlc:lint-picture-manifests": "node scripts/lintPictureDlcManifests.cjs",
     "dlc:lint-mashup-layers": "node scripts/lintMashupLayerManifests.cjs",
     "dlc:sync-mashup-layers": "node scripts/syncMashupLayerManifests.cjs",
+    "dlc:rasterize-mashup-art": "node scripts/rasterizeMashupArt.cjs",
+    "dlc:import-mashup-layers": "node scripts/importMashupLayers.cjs",
     "dlc:new-picture-pack": "node scripts/newPictureDlcPack.cjs",
     "dlc:populate-picture-images": "node scripts/populateAllPicturePromptImages.cjs",
     "dlc:import-picture-pack": "node scripts/importPicturePackFromRoyaltyFree.cjs",
