@@ -2,15 +2,9 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { buildDefaultHotSeatCategories } from '../../src/data/buildDefaultHotSeatCategories.js';
 import { makePromptId } from '../../src/prompts/promptId.js';
 import { pickPrompt } from '../../src/prompts/promptPicker.js';
-import { caughtLiarIds } from '../../src/game/caughtLiars.js';
-import {
-  BOX_ON_FIRE_ROUND_ID,
-  buildBoxOnFireRound,
-  isBoxOnFireSelectable,
-  lockSingleVote,
-  realBoxLayers,
-} from '../../src/rounds/boxOnFire.js';
-import { BOX_ON_FIRE_LAYERS } from '../../src/rounds/boxOnFireLayers.js';
+import { buildBoxOnFireRound } from '../../src/rounds/boxOnFire/buildBoxOnFireRound.js';
+import { buildLayerPool, isBoxOnFireAvailable } from '../../src/rounds/boxOnFire/layerPool.js';
+import { MASHUP_LAYER_MANIFESTS } from '../../src/data/generatedMashupLayerManifests.js';
 import {
   createLobbyHistory,
   ingestPlayerHistory,
@@ -35,11 +29,38 @@ const DEFAULT_LOBBY_SETTINGS = {
   adultMode: false,
   allowFriendsJoinLobby: false,
   inviteUsernames: [],
+  roundTypeIds: ['prompt'],
   grillSettings: {
     micEnabled: true,
     ttsEnabled: true,
   },
 };
+
+export const ONLINE_ROUND_TYPE_IDS = Object.freeze(['prompt', 'boxonfire']);
+
+export function sanitizeRoundTypeIds(raw) {
+  const list = Array.isArray(raw)
+    ? raw.map((value) => String(value || '').trim()).filter((value) => ONLINE_ROUND_TYPE_IDS.includes(value))
+    : [];
+  const unique = [...new Set(list)];
+  return unique.length ? unique : ['prompt'];
+}
+
+export function chooseServerRoundTypeId(settings = {}, roundNumber = 1, pool = null) {
+  const ids = sanitizeRoundTypeIds(settings?.roundTypeIds)
+    .filter((id) => id !== 'boxonfire' || isBoxOnFireAvailable(pool));
+  if (!ids.length) return 'prompt';
+  return ids[(Math.max(1, Math.floor(Number(roundNumber) || 1)) - 1) % ids.length];
+}
+
+function createLayerPoolGetter(manifests) {
+  const cache = new Map();
+  return (adultMode = false) => {
+    const key = adultMode ? 'adult' : 'family';
+    if (!cache.has(key)) cache.set(key, buildLayerPool(manifests, { adultMode }));
+    return cache.get(key);
+  };
+}
 
 const SERVER_BANNED_WORD_FILLERS = [
   'bluff',
@@ -136,7 +157,7 @@ function clampLobbyMaxPlayers(rawValue) {
 }
 
 function sanitizeLobbySettings(raw = {}) {
-  if (!raw || typeof raw !== 'object') return { ...DEFAULT_LOBBY_SETTINGS };
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_LOBBY_SETTINGS, roundTypeIds: ['prompt'] };
   const winCondition = String(raw.winCondition || DEFAULT_LOBBY_SETTINGS.winCondition).trim();
   const pointsToWin = Number(raw.pointsToWin);
   const roundsPerPlayer = Number(raw.roundsPerPlayer);
@@ -159,9 +180,7 @@ function sanitizeLobbySettings(raw = {}) {
     roundsPerPlayer: Number.isFinite(roundsPerPlayer)
       ? Math.max(1, Math.min(6, Math.floor(roundsPerPlayer)))
       : DEFAULT_LOBBY_SETTINGS.roundsPerPlayer,
-    roundTypeId: String(raw.roundTypeId || '').trim() === BOX_ON_FIRE_ROUND_ID
-      ? BOX_ON_FIRE_ROUND_ID
-      : 'prompt',
+    roundTypeIds: sanitizeRoundTypeIds(raw.roundTypeIds),
     adultMode: Boolean(raw.adultMode),
     allowFriendsJoinLobby: Boolean(raw.allowFriendsJoinLobby),
     inviteUsernames,
@@ -218,7 +237,8 @@ function scoreRoundServer(players, round, votesByPlayerId = {}) {
     tally[votedFor] = (tally[votedFor] || 0) + 1;
   }
   const liarIds = round.imposterIds || [];
-  const caughtLiars = caughtLiarIds({ players, liarIds, tally });
+  const topVotes = Math.max(0, ...Object.values(tally));
+  const caughtLiars = liarIds.filter((id) => (tally[id] || 0) > 0 && (tally[id] || 0) === topVotes);
   const imposterCaught = caughtLiars.length === liarIds.length;
   const isGrillRound = round.roundTypeId === 'grill';
   const grillData = isGrillRound && round?.grillData && typeof round.grillData === 'object'
@@ -328,39 +348,9 @@ function hydrateRound(rawRound, playerCount = 0) {
   };
 }
 
-async function loadBoxOnFireLayersForServer() {
-  if (isBoxOnFireSelectable(BOX_ON_FIRE_LAYERS)) return realBoxLayers(BOX_ON_FIRE_LAYERS);
-  if (process.env.NODE_ENV !== 'production') {
-    const devLayers = await import('../../src/rounds/boxOnFireDevLayers.js');
-    return devLayers.DEV_BOX_ON_FIRE_LAYERS;
-  }
-  return [];
-}
-
-async function buildAuthoritativeRound(lobby, roundNumber = 1) {
+function buildHotSeatRound(lobby, roundNumber = 1) {
   const players = lobby.players || [];
   if (!players.length) return null;
-  if (lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID) {
-    const layers = await loadBoxOnFireLayersForServer();
-    const built = buildBoxOnFireRound({
-      players,
-      roundNumber,
-      layers,
-      random: Math.random,
-    });
-    if (!built) return null;
-    return {
-      id: randomId('round'),
-      createdAt: nowIso(),
-      ...built,
-      phase: 'host-intro',
-      phaseUpdatedAt: nowIso(),
-      votesByPlayerId: {},
-      voteCompletionCount: 0,
-      voteTargetCount: players.length,
-      resolution: null,
-    };
-  }
   const pool = buildHotSeatPool(Boolean(lobby.settings?.adultMode));
   if (!pool.length) return null;
   const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
@@ -422,6 +412,50 @@ async function buildAuthoritativeRound(lobby, roundNumber = 1) {
   };
 }
 
+function buildServerBoxRound(lobby, roundNumber, pool) {
+  const players = lobby.players || [];
+  const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
+  const core = buildBoxOnFireRound({
+    players,
+    roundNumber,
+    seed: randomInt(0, 0xffffffff),
+    pool,
+    history,
+    currentGameIndex,
+    hostLiarCount: 1,
+  });
+  if (!core) return null;
+  return {
+    id: randomId('round'),
+    createdAt: nowIso(),
+    ...core,
+    chooserId: pickRandom(players)?.id || players[0].id,
+    leaderId: pickRandom(players)?.id || players[0].id,
+    grillData: { questionsPerPlayer: 0, micEnabled: false, ttsEnabled: false, transcript: [], askedCounts: {} },
+    phase: 'host-intro',
+    phaseUpdatedAt: nowIso(),
+    votesByPlayerId: {},
+    voteCompletionCount: 0,
+    voteTargetCount: players.length,
+    resolution: null,
+  };
+}
+
+function buildAuthoritativeRound(lobby, roundNumber = 1, getLayerPool = null) {
+  const pool = getLayerPool ? getLayerPool(Boolean(lobby.settings?.adultMode)) : null;
+  if (chooseServerRoundTypeId(lobby.settings, roundNumber, pool) === 'boxonfire') {
+    const boxRound = buildServerBoxRound(lobby, roundNumber, pool);
+    if (boxRound) return boxRound;
+  }
+  return buildHotSeatRound(lobby, roundNumber);
+}
+
+function recordRoundInSession(lobby, round) {
+  const ids = [round.promptKey, ...(Array.isArray(round.layerHistoryIds) ? round.layerHistoryIds : [])].filter(Boolean);
+  lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), ...ids];
+  ingestPlayerHistory(lobby.promptHistory, { seenPromptIds: ids, blockedPromptIds: ids });
+}
+
 function toPublicRound(round) {
   if (!round || typeof round !== 'object') return null;
   const {
@@ -433,13 +467,16 @@ function toPublicRound(round) {
     commonPrompt,
     grillData,
     liarCount,
-    departedPlayers,
+    boxesByPlayerId,
+    layerHistoryIds,
+    boxSeed,
     ...publicRound
   } = round;
   void liarCount;
+  void boxSeed;
   // Liar identity and the real/imposter prompt pair stay server-side until the
-  // round reaches a reveal phase; before that they would leak who the liar is
-  // to anyone watching lobby snapshots.
+  // round reaches a reveal phase. Box on Fire boxes would leak the secret liar
+  // count, and boxSeed would let a client rebuild every box, so the seed is never sent.
   const phase = normalizeRoundPhase(round.phase, round.roundTypeId);
   if (ROUND_REVEAL_PHASES.has(phase)) {
     return {
@@ -448,46 +485,35 @@ function toPublicRound(round) {
       imposterPrompt: imposterPrompt ?? null,
       commonPrompt: commonPrompt ?? null,
       grillData: grillData ?? null,
-      departedPlayers: Array.isArray(departedPlayers)
-        ? departedPlayers.map((player) => ({
-          id: player.id,
-          name: player.name || 'Player',
-        }))
-        : [],
+      boxesByPlayerId: boxesByPlayerId ?? null,
+      layerHistoryIds: Array.isArray(layerHistoryIds) ? [...layerHistoryIds] : [],
     };
   }
   return publicRound;
 }
 
-function resolveVotingIfComplete(lobby) {
-  const round = lobby?.activeRound;
-  if (!round || round.resolution) return;
-  if (normalizeRoundPhase(round.phase, round.roundTypeId) !== 'voting') return;
-  const players = Array.isArray(lobby.players) ? lobby.players : [];
-  if (!players.length) return;
-  const votes = normalizeVotes(round.votesByPlayerId, players);
-  round.votesByPlayerId = votes;
-  round.voteTargetCount = players.length;
-  round.voteCompletionCount = Object.values(votes).filter(Boolean).length;
-  if (round.voteCompletionCount < round.voteTargetCount) return;
-  const resolution = scoreRoundServer(players, round, votes);
-  lobby.players = resolution.nextPlayers;
-  round.resolution = {
-    tally: resolution.tally,
-    imposterCaught: resolution.imposterCaught,
-    roundGains: resolution.roundGains,
-    roundBreakdown: resolution.roundBreakdown,
-    resolvedAt: nowIso(),
-  };
+export function applyBoxLeaver(round, leavingPlayerId) {
+  if (!round || round.roundTypeId !== 'boxonfire') return { voided: false };
+  if (ROUND_REVEAL_PHASES.has(normalizeRoundPhase(round.phase, round.roundTypeId))) return { voided: false };
+  if (round.boxesByPlayerId) delete round.boxesByPlayerId[leavingPlayerId];
+  if (round.promptsByPlayerId) delete round.promptsByPlayerId[leavingPlayerId];
+  round.declareOrder = (round.declareOrder || []).filter((id) => id !== leavingPlayerId);
+  const liarIds = round.imposterIds || [];
+  if (!liarIds.includes(leavingPlayerId)) return { voided: false };
+  round.imposterIds = liarIds.filter((id) => id !== leavingPlayerId);
+  if (round.imposterIds.length) return { voided: false };
+  round.voided = true;
+  round.voidReason = 'liar-left';
+  round.resolution = { tally: {}, imposterCaught: false, roundGains: {}, roundBreakdown: {}, voided: true, resolvedAt: nowIso() };
   round.phase = 'liar-reveal';
   round.phaseUpdatedAt = nowIso();
+  return { voided: true };
 }
 
 function toPrivateRoundForPlayer(round, playerId) {
   if (!round || !playerId) return null;
   const prompt = round.promptsByPlayerId?.[playerId];
-  const emptyBox = round.roundTypeId === BOX_ON_FIRE_ROUND_ID && prompt === '';
-  if (typeof prompt !== 'string' || (!prompt && !emptyBox)) return null;
+  if (typeof prompt !== 'string' || !prompt) return null;
   return {
     roundId: round.id,
     roundNumber: round.roundNumber,
@@ -502,6 +528,9 @@ function toPrivateRoundForPlayer(round, playerId) {
     categoryEmoji: round.categoryEmoji,
     promptKey: round.promptKey,
     phase: normalizeRoundPhase(round.phase, round.roundTypeId),
+    box: round.boxesByPlayerId?.[playerId] || null,
+    declareOrder: Array.isArray(round.declareOrder) ? round.declareOrder : [],
+    liarCountHint: round.liarCountHint || null,
     voteCompletionCount: Number(round.voteCompletionCount || 0),
     voteTargetCount: Number(round.voteTargetCount || 0),
     currentVoteTargetId: String(round.votesByPlayerId?.[playerId] || ''),
@@ -598,6 +627,7 @@ function buildStoreCore({
   writeLobbyRaw,
   removeLobbyRaw,
   shutdown = async () => {},
+  getLayerPool = () => null,
 }) {
   const helpers = createStoreHelpers({ sessionTokenTtlMs });
 
@@ -770,15 +800,6 @@ function buildStoreCore({
     if (lobby.playerSessions) delete lobby.playerSessions[playerId];
     const leavingPlayer = lobby.players.find((player) => player.id === playerId) || null;
     const wasHost = Boolean(leavingPlayer?.isHost);
-    if (lobby.activeRound && leavingPlayer) {
-      const departed = Array.isArray(lobby.activeRound.departedPlayers)
-        ? lobby.activeRound.departedPlayers
-        : [];
-      lobby.activeRound.departedPlayers = [
-        ...departed,
-        { id: leavingPlayer.id, name: leavingPlayer.name || 'Player' },
-      ];
-    }
     lobby.players = lobby.players.filter((player) => player.id !== playerId);
     if (lobby.activeRound?.votesByPlayerId) {
       delete lobby.activeRound.votesByPlayerId[playerId];
@@ -789,6 +810,7 @@ function buildStoreCore({
       lobby.activeRound.voteTargetCount = lobby.players.length;
       lobby.activeRound.voteCompletionCount = Object.values(lobby.activeRound.votesByPlayerId).filter(Boolean).length;
     }
+    if (lobby.activeRound) applyBoxLeaver(lobby.activeRound, playerId);
     if (!lobby.players.length) {
       await deleteLobby(code);
       return { lobby: null };
@@ -836,9 +858,6 @@ function buildStoreCore({
       lobby.endedWinnerName = String(winner?.name || '');
       lobby.endedWinnerScore = Math.max(0, Number(winner?.score || 0));
       lobby.activeRound = null;
-    }
-    if (lobby.status === 'started' && lobby.activeRound) {
-      resolveVotingIfComplete(lobby);
     }
     await saveLobby(lobby);
     return { lobby };
@@ -935,21 +954,11 @@ function buildStoreCore({
       lobby.endedWinnerScore = 0;
     }
     if (!lobby.activeRound) {
-      const firstRound = await buildAuthoritativeRound(lobby, 1);
-      if (!firstRound) {
-        return {
-          error: lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID
-            ? 'round-type-unavailable'
-            : 'round-generation-failed',
-        };
-      }
+      const firstRound = buildAuthoritativeRound(lobby, 1, getLayerPool);
+      if (!firstRound) return { error: 'round-generation-failed' };
       lobby.activeRound = firstRound;
       lobby.roundCounter = 1;
-      lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), firstRound.promptKey].filter(Boolean);
-      ingestPlayerHistory(lobby.promptHistory, {
-        seenPromptIds: [firstRound.promptKey],
-        blockedPromptIds: [firstRound.promptKey],
-      });
+      recordRoundInSession(lobby, firstRound);
     }
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);
@@ -977,21 +986,11 @@ function buildStoreCore({
     }
 
     const nextRoundNumber = Math.max(1, Number(lobby.roundCounter || 0) + 1);
-    const nextRound = await buildAuthoritativeRound(lobby, nextRoundNumber);
-    if (!nextRound) {
-      return {
-        error: lobby.settings?.roundTypeId === BOX_ON_FIRE_ROUND_ID
-          ? 'round-type-unavailable'
-          : 'round-generation-failed',
-      };
-    }
+    const nextRound = buildAuthoritativeRound(lobby, nextRoundNumber, getLayerPool);
+    if (!nextRound) return { error: 'round-generation-failed' };
     lobby.activeRound = nextRound;
     lobby.roundCounter = nextRoundNumber;
-    lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), nextRound.promptKey].filter(Boolean);
-    ingestPlayerHistory(lobby.promptHistory, {
-      seenPromptIds: [nextRound.promptKey],
-      blockedPromptIds: [nextRound.promptKey],
-    });
+    recordRoundInSession(lobby, nextRound);
 
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);
@@ -1092,18 +1091,12 @@ function buildStoreCore({
       return { error: 'vote-target-invalid' };
     }
     const normalizedVotes = normalizeVotes(round.votesByPlayerId, lobby.players);
-    if (round.roundTypeId === BOX_ON_FIRE_ROUND_ID) {
-      const locked = lockSingleVote(normalizedVotes, normalizedPlayerId, normalizedTargetId);
-      if (!locked.ok) return { error: locked.error };
-      round.votesByPlayerId = locked.votes;
-    } else {
-      normalizedVotes[normalizedPlayerId] = normalizedTargetId;
-      round.votesByPlayerId = normalizedVotes;
-    }
+    normalizedVotes[normalizedPlayerId] = normalizedTargetId;
+    round.votesByPlayerId = normalizedVotes;
     round.voteTargetCount = lobby.players.length;
-    round.voteCompletionCount = Object.values(round.votesByPlayerId).filter(Boolean).length;
+    round.voteCompletionCount = Object.values(normalizedVotes).filter(Boolean).length;
     if (round.voteCompletionCount >= round.voteTargetCount) {
-      const resolution = scoreRoundServer(lobby.players, round, round.votesByPlayerId);
+      const resolution = scoreRoundServer(lobby.players, round, normalizedVotes);
       lobby.players = resolution.nextPlayers;
       round.resolution = {
         tally: resolution.tally,
@@ -1207,6 +1200,7 @@ export function toClientSnapshot(lobby) {
 export function createInMemoryLobbyStore({
   sessionTokenTtlMs = 1000 * 60 * 60 * 12,
   lobbyIdleTtlMs = DEFAULT_LOBBY_IDLE_TTL_MS,
+  mashupLayerManifests = MASHUP_LAYER_MANIFESTS,
 } = {}) {
   const lobbies = new Map();
   async function ensureUniqueCode() {
@@ -1238,6 +1232,7 @@ export function createInMemoryLobbyStore({
     shutdown: async () => {
       clearInterval(sweepTimer);
     },
+    getLayerPool: createLayerPoolGetter(mashupLayerManifests),
   });
 }
 
@@ -1246,6 +1241,7 @@ export function createRedisLobbyStore({
   keyPrefix = 'pof:lobby',
   sessionTokenTtlMs = 1000 * 60 * 60 * 12,
   lobbyIdleTtlMs = DEFAULT_LOBBY_IDLE_TTL_MS,
+  mashupLayerManifests = MASHUP_LAYER_MANIFESTS,
 } = {}) {
   if (!redis) throw new Error('Redis client is required');
   const lobbyTtlSeconds = Math.max(60, Math.floor(lobbyIdleTtlMs / 1000));
@@ -1288,6 +1284,7 @@ export function createRedisLobbyStore({
         await redis.quit();
       } catch {}
     },
+    getLayerPool: createLayerPoolGetter(mashupLayerManifests),
   });
 }
 

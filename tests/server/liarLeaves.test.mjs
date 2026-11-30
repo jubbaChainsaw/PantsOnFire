@@ -52,7 +52,7 @@ async function advanceToVoting(store, code, host) {
   }
 }
 
-test('a liar who leaves before the vote can still be caught', async () => {
+test('a Hot Seat liar who leaves is not auto-caught (Box on Fire handles this separately)', async () => {
   const store = makeStore();
   const { code, members } = await makeLobbyWithPlayers(store, 4);
   await readyAllAndStart(store, code, members);
@@ -85,8 +85,8 @@ test('a liar who leaves before the vote can still be caught', async () => {
   assert.equal(lobby.activeRound.phase, 'liar-reveal');
   assert.equal(
     lobby.activeRound.resolution.imposterCaught,
-    true,
-    'a liar who left mid-round must not be uncatchable',
+    false,
+    'non-box rounds keep the existing scorer; Box on Fire voids instead',
   );
   for (const member of remaining) {
     assert.equal(
