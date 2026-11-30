@@ -319,6 +319,98 @@ test('wave-04 cars travel party and festivals is shipped with ten pairs in each 
   }
 });
 
+const WAVE_05_PRIOR_PACK_IDS = [
+  ...WAVE_04_PRIOR_PACK_IDS,
+  'wave-04-cars-travel-party-festivals-v1',
+];
+
+const WAVE_05_BLOCKED_TITLE = /\b(harvard|yale|oxford|cambridge|stanford|princeton|crest|logo|gore|wound|corpse|autopsy|surgery|einstein)\b|\b(m\.?i\.?t\.?|ucla)\b/i;
+
+test('wave-05 superstitions school roommate and weird is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-05');
+  assert.ok(wave, 'wave-05 must be registered');
+  assert.equal(wave.packId, 'wave-05-superstitions-school-roommate-weird-v1');
+  assert.equal(wave.label, 'Superstitions, School, Roommate Chaos, Weird');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-05 must be shipped');
+
+  const superstitions = wave.categories.find((category) => category.id === 'superstitions');
+  const school = wave.categories.find((category) => category.id === 'school-uni');
+  const roommate = wave.categories.find((category) => category.id === 'roommate-chaos');
+  const weird = wave.categories.find((category) => category.id === 'weird');
+  assert.equal(superstitions?.minPairs, 10);
+  assert.equal(school?.minPairs, 10);
+  assert.equal(roommate?.minPairs, 10);
+  assert.equal(weird?.minPairs, 10);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-05: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-05 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-05 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_05_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of school brands, gore, and estate names: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      assert.equal(
+        entry[key]?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object clue with subjectRights none`,
+      );
+      assert.notEqual(entry[key]?.subjectRights, 'living-person');
+    }
+  }
+  assert.equal(counts.get('superstitions'), 10, 'wave-05 superstitions must ship exactly 10 pairs');
+  assert.equal(counts.get('school-uni'), 10, 'wave-05 school-uni must ship exactly 10 pairs');
+  assert.equal(counts.get('roommate-chaos'), 10, 'wave-05 roommate-chaos must ship exactly 10 pairs');
+  assert.equal(counts.get('weird'), 10, 'wave-05 weird must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_05_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-05 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 

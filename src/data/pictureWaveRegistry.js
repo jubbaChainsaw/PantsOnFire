@@ -52,7 +52,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-05-superstitions-school-roommate-weird-v1',
     label: 'Superstitions, School, Roommate Chaos, Weird',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'superstitions', minPairs: 10, clueTypes: 'ladders, black cats, broken mirrors, lucky charms as objects' },
       { id: 'school-uni', minPairs: 10, clueTypes: 'classrooms, lockers, graduation caps, libraries — no school-brand marks' },
