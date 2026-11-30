@@ -39,7 +39,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-04-cars-travel-party-festivals-v1',
     label: 'Cars, Travel Disasters, Party, Festivals',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'cars-motors', minPairs: 10, clueTypes: 'generic vehicles and roads; no manufacturer logo close-ups as the clue' },
       { id: 'travel-disasters', minPairs: 10, clueTypes: 'delayed boards typography, weather, luggage, delayed trains — no airline trademarks as the subject' },
