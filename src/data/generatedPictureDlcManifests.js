@@ -2560,7 +2560,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
           "licenseType": "cc-by",
           "attributionRequired": true,
-          "attributionText": "Laboratory equipment by Belikov Maxim, CC BY 4.0",
+          "attributionText": "Laboratory equipment by Belikov Maxim, CC BY 4.0. Cropped and resized.",
           "subjectRights": "none",
           "rightsNotes": "Cropped to the glassware. The original also shows a microscope, which is not part of this clue. CC BY 4.0."
         },
@@ -2574,7 +2574,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Wine glass by Scmtb49, CC BY-SA 3.0",
+          "attributionText": "Wine glass by Scmtb49, CC BY-SA 3.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 3.0. Share-alike applies to this photograph."
         }
@@ -2599,7 +2599,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Light Optical Microscope by Jeremyida002, CC BY-SA 4.0",
+          "attributionText": "Light Optical Microscope by Jeremyida002, CC BY-SA 4.0. Cropped and resized.",
           "subjectRights": "none",
           "rightsNotes": "Cropped to remove a blurred living person in the background. CC BY-SA 4.0. Share-alike applies."
         },
@@ -2613,7 +2613,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
           "licenseType": "cc-by",
           "attributionRequired": true,
-          "attributionText": "Telescope, 4 draw, in shagreen brass caps by Science Museum Group, CC BY 4.0",
+          "attributionText": "Telescope, 4 draw, in shagreen brass caps by Science Museum Group, CC BY 4.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "Commons Artist field was empty. The file credit names Science Museum Group and object co3901, and the permission text states CC BY 4.0."
         }
@@ -2652,7 +2652,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Ammonite fossil by Tiia Monto, CC BY-SA 3.0",
+          "attributionText": "Ammonite fossil by Tiia Monto, CC BY-SA 3.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 3.0. Share-alike applies to this photograph."
         }
@@ -2716,7 +2716,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Mercury barometer - Pariser Maasz - Germany - 19th century by Franz van Duns, CC BY-SA 4.0",
+          "attributionText": "Mercury barometer - Pariser Maasz - Germany - 19th century by Franz van Duns, CC BY-SA 4.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 4.0. Share-alike applies to this photograph."
         },
@@ -2730,7 +2730,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Mercury Thermometer by Anonimski, CC BY-SA 3.0",
+          "attributionText": "Mercury Thermometer by Anonimski, CC BY-SA 3.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 3.0. Share-alike applies to this photograph."
         }
@@ -2833,7 +2833,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Cloud to Ground Lightning in Canyonlands National Park by Jrmichae, CC BY-SA 4.0",
+          "attributionText": "Cloud to Ground Lightning in Canyonlands National Park by Jrmichae, CC BY-SA 4.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 4.0. Share-alike applies to this photograph."
         },
@@ -2847,7 +2847,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Multicolored aurora borealis pillar over Brastad by W.carter, CC BY-SA 4.0",
+          "attributionText": "Multicolored aurora borealis pillar over Brastad by W.carter, CC BY-SA 4.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 4.0. Share-alike applies to this photograph."
         }
@@ -2872,7 +2872,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Stromboli Eruption by Wolfgang Beyer, CC BY-SA 3.0",
+          "attributionText": "Stromboli Eruption by Wolfgang Beyer, CC BY-SA 3.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 3.0. Share-alike applies to this photograph."
         },
@@ -2886,7 +2886,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Yellowstone National Park (WY, USA), Old Faithful Geyser -- 2022 -- 2599 by Dietmar Rabich, CC BY-SA 4.0",
+          "attributionText": "Yellowstone National Park (WY, USA), Old Faithful Geyser -- 2022 -- 2599 by Dietmar Rabich, CC BY-SA 4.0. Resized.",
           "subjectRights": "none",
           "rightsNotes": "CC BY-SA 4.0. Share-alike applies to this photograph."
         }
@@ -2918,14 +2918,14 @@ export const PICTURE_DLC_MANIFESTS = [
         "sourceImposter": {
           "provider": "wikimedia",
           "providerId": "File:Gregor Mendel.jpg",
-          "contributor": "Unknown author Unknown author",
+          "contributor": "Unknown author",
           "contributorProfile": "",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel.jpg",
           "license": "Public domain",
           "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
           "licenseType": "public-domain",
           "attributionRequired": false,
-          "attributionText": "Gregor Mendel by Unknown author Unknown author, Public domain",
+          "attributionText": "Gregor Mendel by Unknown author, Public domain",
           "subjectRights": "public-domain-person",
           "rightsNotes": "Deceased historical figure. Wikimedia Commons marks this portrait public domain."
         }
@@ -2981,17 +2981,17 @@ export const PICTURE_DLC_MANIFESTS = [
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
           "provider": "wikimedia",
-          "providerId": "File:Marie Curie 1903.jpg",
-          "contributor": "Nobel foundation",
+          "providerId": "File:Marie Curie c1920.jpg",
+          "contributor": "Henri Manuel",
           "contributorProfile": "",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg",
           "license": "Public domain",
           "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
           "licenseType": "public-domain",
           "attributionRequired": false,
-          "attributionText": "Marie Curie 1903 by Nobel foundation, Public domain",
+          "attributionText": "Marie Curie c1920 by Henri Manuel, Public domain",
           "subjectRights": "public-domain-person",
-          "rightsNotes": "Deceased historical figure. Wikimedia Commons marks this portrait public domain."
+          "rightsNotes": "Photograph by Henri Manuel, circa 1920. The Commons license template PD-old-auto-1923 records deathyear=1947."
         },
         "sourceImposter": {
           "provider": "wikimedia",

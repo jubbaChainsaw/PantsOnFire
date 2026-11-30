@@ -323,16 +323,14 @@
     {
       "entryId": "historical-figures-03",
       "main": {
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg",
         "licenseShort": "Public domain",
-        "licenseUrl": "",
-        "artist": "Nobel foundation",
-        "originalWidth": 1358,
-        "originalHeight": 1683,
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Marie_Curie_1903.jpg/1280px-Marie_Curie_1903.jpg",
-        "width": 1200,
-        "height": 1487,
-        "bytes": 215109
+        "artist": "Henri Manuel",
+        "credit": "Christie's, via Wikimedia Commons. License template PD-old-auto-1923 deathyear=1947.",
+        "downloadUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg?width=1200",
+        "width": 1100,
+        "height": 1494,
+        "bytes": 96428
       },
       "imposter": {
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg",

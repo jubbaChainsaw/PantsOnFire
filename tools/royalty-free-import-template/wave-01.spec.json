@@ -54,7 +54,7 @@
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "contributor": "Belikov Maxim",
-        "attributionText": "Laboratory equipment by Belikov Maxim, CC BY 4.0",
+        "attributionText": "Laboratory equipment by Belikov Maxim, CC BY 4.0. Cropped and resized.",
         "subjectRights": "none"
       },
       "imposterSource": {
@@ -66,7 +66,7 @@
         "license": "CC BY-SA 3.0",
         "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "contributor": "Scmtb49",
-        "attributionText": "Wine glass by Scmtb49, CC BY-SA 3.0",
+        "attributionText": "Wine glass by Scmtb49, CC BY-SA 3.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -87,7 +87,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "contributor": "Jeremyida002",
-        "attributionText": "Light Optical Microscope by Jeremyida002, CC BY-SA 4.0",
+        "attributionText": "Light Optical Microscope by Jeremyida002, CC BY-SA 4.0. Cropped and resized.",
         "subjectRights": "none"
       },
       "imposterSource": {
@@ -99,7 +99,7 @@
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "contributor": "Science Museum Group",
-        "attributionText": "Telescope, 4 draw, in shagreen brass caps by Science Museum Group, CC BY 4.0",
+        "attributionText": "Telescope, 4 draw, in shagreen brass caps by Science Museum Group, CC BY 4.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -132,7 +132,7 @@
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "contributor": "Tiia Monto",
-        "attributionText": "Ammonite fossil by Tiia Monto, CC BY-SA 3.0",
+        "attributionText": "Ammonite fossil by Tiia Monto, CC BY-SA 3.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -186,7 +186,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "contributor": "Franz van Duns",
-        "attributionText": "Mercury barometer - Pariser Maasz - Germany - 19th century by Franz van Duns, CC BY-SA 4.0",
+        "attributionText": "Mercury barometer - Pariser Maasz - Germany - 19th century by Franz van Duns, CC BY-SA 4.0. Resized.",
         "subjectRights": "none"
       },
       "imposterSource": {
@@ -198,7 +198,7 @@
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "contributor": "Anonimski",
-        "attributionText": "Mercury Thermometer by Anonimski, CC BY-SA 3.0",
+        "attributionText": "Mercury Thermometer by Anonimski, CC BY-SA 3.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -285,7 +285,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "contributor": "Jrmichae",
-        "attributionText": "Cloud to Ground Lightning in Canyonlands National Park by Jrmichae, CC BY-SA 4.0",
+        "attributionText": "Cloud to Ground Lightning in Canyonlands National Park by Jrmichae, CC BY-SA 4.0. Resized.",
         "subjectRights": "none"
       },
       "imposterSource": {
@@ -297,7 +297,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "contributor": "W.carter",
-        "attributionText": "Multicolored aurora borealis pillar over Brastad by W.carter, CC BY-SA 4.0",
+        "attributionText": "Multicolored aurora borealis pillar over Brastad by W.carter, CC BY-SA 4.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -318,7 +318,7 @@
         "license": "CC BY-SA 3.0",
         "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "contributor": "Wolfgang Beyer",
-        "attributionText": "Stromboli Eruption by Wolfgang Beyer, CC BY-SA 3.0",
+        "attributionText": "Stromboli Eruption by Wolfgang Beyer, CC BY-SA 3.0. Resized.",
         "subjectRights": "none"
       },
       "imposterSource": {
@@ -330,7 +330,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "contributor": "Dietmar Rabich",
-        "attributionText": "Yellowstone National Park (WY, USA), Old Faithful Geyser -- 2022 -- 2599 by Dietmar Rabich, CC BY-SA 4.0",
+        "attributionText": "Yellowstone National Park (WY, USA), Old Faithful Geyser -- 2022 -- 2599 by Dietmar Rabich, CC BY-SA 4.0. Resized.",
         "subjectRights": "none"
       }
     },
@@ -362,8 +362,8 @@
         "licenseType": "public-domain",
         "license": "Public domain",
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "contributor": "Unknown author Unknown author",
-        "attributionText": "Gregor Mendel by Unknown author Unknown author, Public domain",
+        "contributor": "Unknown author",
+        "attributionText": "Gregor Mendel by Unknown author, Public domain",
         "subjectRights": "public-domain-person"
       }
     },
@@ -410,14 +410,14 @@
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "mainSource": {
         "provider": "wikimedia",
-        "providerId": "File:Marie Curie 1903.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
-        "fileUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Marie_Curie_1903.jpg/1280px-Marie_Curie_1903.jpg",
+        "providerId": "File:Marie Curie c1920.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg",
+        "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg?width=1200",
         "licenseType": "public-domain",
         "license": "Public domain",
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "contributor": "Nobel foundation",
-        "attributionText": "Marie Curie 1903 by Nobel foundation, Public domain",
+        "contributor": "Henri Manuel",
+        "attributionText": "Marie Curie c1920 by Henri Manuel, Public domain",
         "subjectRights": "public-domain-person"
       },
       "imposterSource": {
