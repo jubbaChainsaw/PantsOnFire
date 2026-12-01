@@ -743,6 +743,15 @@ const WAVE_09_PRIOR_PACK_IDS = [
   'wave-08-movies-tv-games-toys-v1',
 ];
 
+const WAVE_10_PRIOR_PACK_IDS = [
+  ...WAVE_09_PRIOR_PACK_IDS,
+  'wave-09-combat-comedy-gameshows-horror-v1',
+];
+
+const WAVE_10_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+
+const WAVE_10_BLOCKED_TITLE = /\b(hamilton|wicked|phantom|lion king|eurovision|\bebu\b|fender|gibson|marshall|meinl|hagstr[oö]m|rubik'?s?|nintendo|pok[eé]mon|star wars|marvel|harry potter|warhammer|dungeons\s*(?:&|and)\s*dragons|logo)\b/i;
+
 const WAVE_09_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
 
 const WAVE_09_BLOCKED_TITLE = /\b(wwe|aew|\bnwa\b|wcw|\bufc\b|bellator|motogp|nascar|formula\s*1|\bf1\b|jeopardy|wheel of fortune|deal or no deal|ghostface|freddy|jason voorhees|michael myers|pennywise|logo)\b/i;
@@ -840,6 +849,106 @@ test('wave-09 combat comedy gameshows and horror is shipped with ten pairs in ea
   );
   for (const title of seenTitles) {
     assert.equal(priorTitles.has(title), false, `wave-09 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
+test('wave-10 musicals eurovision bands and nerd culture is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-10');
+  assert.ok(wave, 'wave-10 must be registered');
+  assert.equal(wave.packId, 'wave-10-musicals-eurovision-bands-nerd-v1');
+  assert.equal(wave.label, 'Musicals, Eurovision, Bands, Nerd Culture');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-10 must be shipped');
+
+  const musicals = wave.categories.find((category) => category.id === 'musicals');
+  const eurovision = wave.categories.find((category) => category.id === 'eurovision');
+  const bands = wave.categories.find((category) => category.id === 'girl-bands-vs-boy-bands');
+  const nerd = wave.categories.find((category) => category.id === 'nerd-culture');
+  assert.equal(musicals?.minPairs, 10);
+  assert.equal(eurovision?.minPairs, 10);
+  assert.equal(bands?.minPairs, 10);
+  assert.equal(nerd?.minPairs, 10);
+  assert.match(musicals?.clueTypes || '', /no West End stills/i);
+  assert.match(eurovision?.clueTypes || '', /no official Eurovision logo/i);
+  assert.match(bands?.clueTypes || '', /no living band members/i);
+  assert.match(nerd?.clueTypes || '', /no franchise marks/i);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-10: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-10 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-10 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_10_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of show marks, event brands, hardware logos, and franchise names: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const source = entry[key];
+      assert.ok(
+        WAVE_10_FREE_LICENSES.has(source?.licenseType),
+        `${entry.entryId} ${key} licenseType ${source?.licenseType} is not a free license`,
+      );
+      assert.equal(
+        source?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object or venue clue with subjectRights none`,
+      );
+      assert.notEqual(source?.subjectRights, 'living-person');
+      assert.notEqual(source?.subjectRights, 'estate-controlled');
+      assert.notEqual(source?.subjectRights, 'editorial');
+      assert.equal(typeof source?.attributionRequired, 'boolean', `${entry.entryId} ${key} attributionRequired`);
+      assert.ok(source?.attributionText, `${entry.entryId} ${key} attributionText`);
+      assert.ok(source?.sourcePageUrl, `${entry.entryId} ${key} sourcePageUrl`);
+      assert.ok(source?.licenseUrl, `${entry.entryId} ${key} licenseUrl`);
+    }
+  }
+  assert.equal(counts.get('musicals'), 10, 'wave-10 musicals must ship exactly 10 pairs');
+  assert.equal(counts.get('eurovision'), 10, 'wave-10 eurovision must ship exactly 10 pairs');
+  assert.equal(counts.get('girl-bands-vs-boy-bands'), 10, 'wave-10 bands must ship exactly 10 pairs');
+  assert.equal(counts.get('nerd-culture'), 10, 'wave-10 nerd-culture must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_10_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-10 reuses an existing picture title: ${title}`);
   }
 
   const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
