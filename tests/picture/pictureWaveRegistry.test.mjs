@@ -738,6 +738,123 @@ test('wave-08 movies tv games and toys is shipped with ten pairs in each categor
   }
 });
 
+const WAVE_09_PRIOR_PACK_IDS = [
+  ...WAVE_08_PRIOR_PACK_IDS,
+  'wave-08-movies-tv-games-toys-v1',
+];
+
+const WAVE_09_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+
+const WAVE_09_BLOCKED_TITLE = /\b(wwe|aew|\bnwa\b|wcw|\bufc\b|bellator|motogp|nascar|formula\s*1|\bf1\b|jeopardy|wheel of fortune|deal or no deal|ghostface|freddy|jason voorhees|michael myers|pennywise|logo)\b/i;
+
+test('wave-09 combat comedy gameshows and horror is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-09');
+  assert.ok(wave, 'wave-09 must be registered');
+  assert.equal(wave.packId, 'wave-09-combat-comedy-gameshows-horror-v1');
+  assert.equal(wave.label, 'Wrestling, UFC, Motorsport, Comedy, Game Shows, Horror');
+  assert.equal(wave.minPairs, 60);
+  assert.equal(wave.shipped, true, 'wave-09 must be shipped');
+
+  const wrestling = wave.categories.find((category) => category.id === 'wrestling');
+  const ufc = wave.categories.find((category) => category.id === 'ufc');
+  const motorsport = wave.categories.find((category) => category.id === 'motorsport');
+  const comedy = wave.categories.find((category) => category.id === 'comedy');
+  const gameShows = wave.categories.find((category) => category.id === 'game-shows');
+  const horror = wave.categories.find((category) => category.id === 'horror');
+  assert.equal(wrestling?.minPairs, 10);
+  assert.equal(ufc?.minPairs, 10);
+  assert.equal(motorsport?.minPairs, 10);
+  assert.equal(comedy?.minPairs, 10);
+  assert.equal(gameShows?.minPairs, 10);
+  assert.equal(horror?.minPairs, 10);
+  assert.match(wrestling?.clueTypes || '', /no WWE marks/i);
+  assert.match(ufc?.clueTypes || '', /no UFC marks/i);
+  assert.match(motorsport?.clueTypes || '', /no team liveries/i);
+  assert.match(comedy?.clueTypes || '', /no living comedian/i);
+  assert.match(gameShows?.clueTypes || '', /no ITV or network marks/i);
+  assert.match(horror?.clueTypes || '', /no film stills/i);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-09: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 60, 'wave-09 must ship exactly 60 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-09 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_09_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of league marks, show logos, and branded slashers: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const source = entry[key];
+      assert.ok(
+        WAVE_09_FREE_LICENSES.has(source?.licenseType),
+        `${entry.entryId} ${key} licenseType ${source?.licenseType} is not a free license`,
+      );
+      assert.equal(
+        source?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object or venue clue with subjectRights none`,
+      );
+      assert.notEqual(source?.subjectRights, 'living-person');
+      assert.notEqual(source?.subjectRights, 'estate-controlled');
+      assert.notEqual(source?.subjectRights, 'editorial');
+      assert.equal(typeof source?.attributionRequired, 'boolean', `${entry.entryId} ${key} attributionRequired`);
+      assert.ok(source?.attributionText, `${entry.entryId} ${key} attributionText`);
+      assert.ok(source?.sourcePageUrl, `${entry.entryId} ${key} sourcePageUrl`);
+      assert.ok(source?.licenseUrl, `${entry.entryId} ${key} licenseUrl`);
+    }
+  }
+  assert.equal(counts.get('wrestling'), 10, 'wave-09 wrestling must ship exactly 10 pairs');
+  assert.equal(counts.get('ufc'), 10, 'wave-09 ufc must ship exactly 10 pairs');
+  assert.equal(counts.get('motorsport'), 10, 'wave-09 motorsport must ship exactly 10 pairs');
+  assert.equal(counts.get('comedy'), 10, 'wave-09 comedy must ship exactly 10 pairs');
+  assert.equal(counts.get('game-shows'), 10, 'wave-09 game-shows must ship exactly 10 pairs');
+  assert.equal(counts.get('horror'), 10, 'wave-09 horror must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_09_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-09 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
