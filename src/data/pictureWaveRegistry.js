@@ -119,7 +119,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-10-musicals-eurovision-bands-nerd-v1',
     label: 'Musicals, Eurovision, Bands, Nerd Culture',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'musicals', minPairs: 10, clueTypes: 'theatre interiors and typography of public-domain show titles — no West End stills' },
       { id: 'eurovision', minPairs: 10, clueTypes: 'flags, sparkle, empty arenas — no performer photos, no official Eurovision logo' },
