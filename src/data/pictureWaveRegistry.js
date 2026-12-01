@@ -104,7 +104,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-09-combat-comedy-gameshows-horror-v1',
     label: 'Wrestling, UFC, Motorsport, Comedy, Game Shows, Horror',
     minPairs: 60,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'wrestling', minPairs: 10, clueTypes: 'empty rings, ropes, boots — no WWE marks, no wrestler likeness' },
       { id: 'ufc', minPairs: 10, clueTypes: 'empty cages, gloves, gyms — no UFC marks, no fighter likeness' },
