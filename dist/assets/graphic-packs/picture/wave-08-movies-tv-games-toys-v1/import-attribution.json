@@ -1279,17 +1279,17 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:200mm Refractor 01.JPG",
-        "contributor": "Јана Богданоска",
+        "providerId": "File:A pinwheel.jpg",
+        "contributor": "DrTomHartley",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:200mm%20Refractor%2001.JPG",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "licenseType": "cc-by-sa",
-        "attributionRequired": true,
-        "attributionText": "200mm Refractor 01 by Јана Богданоска, CC BY-SA 4.0. Resized from 1920px to 1280px width for in-game clue display.",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:A%20pinwheel.jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "licenseType": "cc0",
+        "attributionRequired": false,
+        "attributionText": "A pinwheel by DrTomHartley, CC0. Resized from 1920px to 1280px width for in-game clue display. Replaced the refractor telescope.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1920px wide. Output 1280x JPEG, 139553 bytes."
+        "rightsNotes": "Original file 2746px wide. Output 1280x JPEG, 254832 bytes. Replaced the previous toy photo after review. Replaced the refractor telescope."
       }
     },
     {
@@ -1552,17 +1552,17 @@
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:Foucault's gyroscope, Astronomie populaire.jpg",
-        "contributor": "Camille Flammarion",
+        "providerId": "File:Germania, tamburo per bambini, 1900 ca.jpg",
+        "contributor": "Sailko",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Foucault's%20gyroscope%2C%20Astronomie%20populaire.jpg",
-        "license": "Public domain",
-        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "licenseType": "public-domain",
-        "attributionRequired": false,
-        "attributionText": "Foucault's gyroscope, Astronomie populaire by Camille Flammarion, Public domain. Resized from 1916px to 1280px width for in-game clue display.",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Germania%2C%20tamburo%20per%20bambini%2C%201900%20ca.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseType": "cc-by-sa",
+        "attributionRequired": true,
+        "attributionText": "Germania, tamburo per bambini, 1900 ca by Sailko, CC BY-SA 4.0. Resized from 1498px to 1280px width for in-game clue display. Cropped off the museum labels.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1916px wide. Output 1280x JPEG, 108307 bytes."
+        "rightsNotes": "Original file 3048px wide. Output 1280x JPEG, 115030 bytes. Replaced the previous toy photo after review. Cropped off the museum labels."
       }
     }
   ]

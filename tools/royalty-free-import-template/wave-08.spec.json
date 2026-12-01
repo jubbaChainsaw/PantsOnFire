@@ -1098,10 +1098,10 @@
       "groupName": "Toys",
       "hint": "Picture Prompt • Toys 3",
       "main": "Toy Kaleidoscope",
-      "imposter": "Refractor Telescope",
+      "imposter": "Toy Pinwheel",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "mainQuery": "Toy Kaleidoscope",
-      "imposterQuery": "Refractor Telescope",
+      "imposterQuery": "Toy Pinwheel",
       "adultOnly": false,
       "mainSource": {
         "provider": "wikimedia",
@@ -1116,13 +1116,13 @@
       },
       "imposterSource": {
         "provider": "wikimedia",
-        "providerId": "File:200mm Refractor 01.JPG",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:200mm%20Refractor%2001.JPG",
-        "fileUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/200mm_Refractor_01.JPG/1920px-200mm_Refractor_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "licenseType": "cc-by-sa",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "contributor": "Јана Богданоска",
+        "providerId": "File:A pinwheel.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:A%20pinwheel.jpg",
+        "fileUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/A_pinwheel.jpg/1920px-A_pinwheel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "licenseType": "cc0",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "contributor": "DrTomHartley",
         "subjectRights": "none"
       }
     },
@@ -1336,10 +1336,10 @@
       "groupName": "Toys",
       "hint": "Picture Prompt • Toys 10",
       "main": "Alphabet Blocks",
-      "imposter": "Toy Gyroscope",
+      "imposter": "Toy Drum",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "mainQuery": "Alphabet Blocks",
-      "imposterQuery": "Toy Gyroscope",
+      "imposterQuery": "Toy Drum",
       "adultOnly": false,
       "mainSource": {
         "provider": "wikimedia",
@@ -1354,13 +1354,13 @@
       },
       "imposterSource": {
         "provider": "wikimedia",
-        "providerId": "File:Foucault's gyroscope, Astronomie populaire.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Foucault's%20gyroscope%2C%20Astronomie%20populaire.jpg",
-        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Foucault%27s_gyroscope%2C_Astronomie_populaire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "licenseType": "public-domain",
-        "license": "Public domain",
-        "licenseUrl": "",
-        "contributor": "Camille Flammarion",
+        "providerId": "File:Germania, tamburo per bambini, 1900 ca.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Germania%2C%20tamburo%20per%20bambini%2C%201900%20ca.jpg",
+        "fileUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Germania%2C_tamburo_per_bambini%2C_1900_ca.jpg/1920px-Germania%2C_tamburo_per_bambini%2C_1900_ca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "licenseType": "cc-by-sa",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "contributor": "Sailko",
         "subjectRights": "none"
       }
     }
