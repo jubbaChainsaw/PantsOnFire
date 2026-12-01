@@ -113,6 +113,32 @@ test('rejects cc-by-sa, non-none subjectRights, and a denylisted noun', async ()
   assertIncludes(result, 'denylist match (taylor-swift)');
 });
 
+test('accepts SIL OFL 1.1 for Noto Emoji layers', async () => {
+  const manifest = clone(buildFixtureManifest({
+    subjects: 1,
+    containers: 0,
+    headwear: 0,
+    held: 0,
+    backgrounds: 0,
+  }));
+  manifest.entries[0].source = {
+    provider: 'noto-emoji',
+    providerId: 'emoji_u1f996',
+    contributor: 'Google LLC',
+    sourcePageUrl: 'https://github.com/googlefonts/noto-emoji',
+    license: 'SIL Open Font License 1.1',
+    licenseUrl: 'https://openfontlicense.org/open-font-license-official-text/',
+    licenseType: 'ofl-1.1',
+    attributionRequired: true,
+    attributionText: 'Noto Emoji 3D by Google LLC. Copyright 2013 Google LLC. Licensed under the SIL Open Font License, Version 1.1.',
+    subjectRights: 'none',
+    rightsNotes: '512px Noto Emoji 3D PNG.',
+  };
+
+  const result = await lintMashupManifest(manifest, { checkFiles: false });
+  assert.equal(result.ok, true, problemsText(result));
+});
+
 test('pof-original sources must keep the pof-original licenseType', async () => {
   const manifest = clone(buildFixtureManifest({
     subjects: 1,

@@ -42,6 +42,8 @@ const CUTOUT_MAX_BYTES = 400 * 1024;
 const BACKGROUND_MIN_WIDTH = 1024;
 const CUTOUT_MIN_LONG_SIDE = 512;
 const POF_CONTRIBUTOR = 'Pants on Fire';
+const OFL_CONTRIBUTOR = 'Google LLC';
+const OFL_PROVIDER = 'noto-emoji';
 
 function denylistProblems(text, label) {
   if (text === undefined || text === null) return [];
@@ -159,6 +161,30 @@ function collectPofOriginalProblems(source, label) {
   return problems;
 }
 
+function collectOflProblems(source, label) {
+  const problems = [];
+  if (source.licenseType !== 'ofl-1.1') {
+    problems.push(`${label}: noto-emoji sources must use licenseType "ofl-1.1"`);
+  }
+  if (source.provider !== OFL_PROVIDER) {
+    problems.push(`${label}: licenseType "ofl-1.1" requires provider "noto-emoji"`);
+  }
+  if (!isNonEmptyString(source.providerId)) problems.push(`${label}: missing providerId`);
+  if (source.contributor !== OFL_CONTRIBUTOR) {
+    problems.push(`${label}: ofl-1.1 contributor must be "Google LLC"`);
+  }
+  if (!isNonEmptyString(source.license)) problems.push(`${label}: missing license`);
+  if (!isNonEmptyString(source.licenseUrl)) problems.push(`${label}: missing licenseUrl`);
+  if (!isNonEmptyString(source.sourcePageUrl)) problems.push(`${label}: missing sourcePageUrl`);
+  if (source.attributionRequired !== true) {
+    problems.push(`${label}: ofl-1.1 sources must set attributionRequired to true`);
+  }
+  for (const field of ['contributor', 'attributionText', 'rightsNotes', 'license', 'providerId']) {
+    problems.push(...denylistProblems(source[field], `${label}.${field}`));
+  }
+  return problems;
+}
+
 function collectMashupSourceProblems(source, label) {
   if (!source || typeof source !== 'object' || Array.isArray(source)) {
     return [`${label}: source is missing or not an object`];
@@ -167,6 +193,8 @@ function collectMashupSourceProblems(source, label) {
   const problems = [];
   if (source.provider === 'pof-original' || source.licenseType === 'pof-original') {
     problems.push(...collectPofOriginalProblems(source, label));
+  } else if (source.licenseType === 'ofl-1.1' || source.provider === OFL_PROVIDER) {
+    problems.push(...collectOflProblems(source, label));
   } else {
     problems.push(...collectSourceProblems(source, label));
     if (source.licenseType === 'cc-by-sa') {

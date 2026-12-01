@@ -1,5 +1,5 @@
 import { pickPrompt } from '../../prompts/promptPicker.js';
-import { rngChance, rngInt } from './seededRng.js';
+import { rngInt } from './seededRng.js';
 import { buildBoxTruth, buildBoxCaption } from './mashupCaption.js';
 
 export const TINTS = Object.freeze([
@@ -12,7 +12,14 @@ export const TINTS = Object.freeze([
 ]);
 export const EXTRA_CHANCE = 0.7;
 export const TINT_CHANCE = 0.35;
-export const COMBO_SLOTS = Object.freeze(['background', 'container', 'subject', 'headwear', 'held']);
+export const COMBO_SLOTS = Object.freeze(['background', 'container', 'subject', 'companion', 'headwear', 'held']);
+export const BOX_RECIPES = Object.freeze([
+  { id: 'container-headwear', container: true, headwear: true, held: false, pair: false },
+  { id: 'container-held', container: true, headwear: false, held: true, pair: false },
+  { id: 'headwear-held', container: false, headwear: true, held: true, pair: false },
+  { id: 'pair-container', container: true, headwear: false, held: false, pair: true },
+  { id: 'pair-held', container: false, headwear: false, held: true, pair: true },
+]);
 
 export function layersClash(a, b) {
   if (!a || !b) return false;
@@ -48,31 +55,66 @@ export function absurdityScore(combo) {
   return score;
 }
 
-export function sharedLayerCount(a, b) {
-  return COMBO_SLOTS.filter((slot) => a?.[slot] && b?.[slot] && a[slot].entryId === b[slot].entryId).length;
+function subjectIds(combo) {
+  return [combo?.subject, combo?.companion].filter(Boolean).map((layer) => layer.entryId);
 }
 
-export function composeBox({ pool, rng, history = {}, currentGameIndex = 1, usedSubjectIds = new Set() }) {
+export function sharedLayerCount(a, b) {
+  const plain = ['background', 'container', 'headwear', 'held'];
+  let count = plain.filter((slot) => a?.[slot] && b?.[slot] && a[slot].entryId === b[slot].entryId).length;
+  const right = new Set(subjectIds(b));
+  for (const id of subjectIds(a)) if (right.has(id)) count += 1;
+  return count;
+}
+
+function freshSubjects(pool, usedSubjectIds) {
+  const fresh = (pool.subject || []).filter((subject) => !usedSubjectIds.has(subject.entryId));
+  return fresh.length ? fresh : pool.subject;
+}
+
+function recipesFor(pool, usedSubjectIds, allowPairs) {
+  const freshCount = (pool.subject || []).filter((subject) => !usedSubjectIds.has(subject.entryId)).length;
+  return BOX_RECIPES.filter((recipe) => {
+    if (recipe.container && !pool.container?.length) return false;
+    if (recipe.headwear && !pool.headwear?.length) return false;
+    if (recipe.held && !pool.held?.length) return false;
+    if (recipe.pair && (!allowPairs || freshCount < 2)) return false;
+    return true;
+  });
+}
+
+export function composeBox({
+  pool, rng, history = {}, currentGameIndex = 1, usedSubjectIds = new Set(), allowPairs = true,
+}) {
   const pick = (candidates, fallback) => pickPrompt({
     pool: candidates.length ? candidates : fallback, history, currentGameIndex, rng,
   });
-  const subject = pick(pool.subject.filter((s) => !usedSubjectIds.has(s.entryId)), pool.subject);
-  const fitting = pool.container.filter((c) => containerFits(c, subject));
-  const container = pick(fitting.filter((c) => !layersClash(c, subject)), fitting.length ? fitting : pool.container);
-  const background = pick(pool.background.filter((b) => !clashesWithAny(b, [subject, container])), pool.background);
-  let wantHeadwear = rngChance(rng, EXTRA_CHANCE) && pool.headwear.length > 0;
-  let wantHeld = rngChance(rng, EXTRA_CHANCE) && pool.held.length > 0;
-  if (!wantHeadwear && !wantHeld) {
-    if (pool.headwear.length && (rngChance(rng, 0.5) || !pool.held.length)) wantHeadwear = true;
-    else wantHeld = true;
-  }
-  const base = [subject, container, background];
-  const headwear = wantHeadwear ? pick(pool.headwear.filter((h) => !clashesWithAny(h, base)), pool.headwear) : null;
-  const held = wantHeld
-    ? pick(pool.held.filter((h) => !clashesWithAny(h, headwear ? [...base, headwear] : base)), pool.held)
+  const recipes = recipesFor(pool, usedSubjectIds, allowPairs);
+  const recipe = recipes[rngInt(rng, Math.max(recipes.length, 1))] || BOX_RECIPES[1];
+  const subject = pick(freshSubjects(pool, usedSubjectIds), pool.subject);
+  const companion = recipe.pair
+    ? pick(
+      pool.subject.filter((entry) => entry.entryId !== subject.entryId && !usedSubjectIds.has(entry.entryId)),
+      pool.subject.filter((entry) => entry.entryId !== subject.entryId),
+    )
     : null;
-  const tint = subject.tintable && rngChance(rng, TINT_CHANCE) ? TINTS[rngInt(rng, TINTS.length)] : null;
-  return { background, container, subject, headwear, held, tint };
+  const fitting = pool.container.filter((entry) => containerFits(entry, subject) && (!companion || containerFits(entry, companion)));
+  const container = recipe.container
+    ? pick(
+      fitting.filter((entry) => !layersClash(entry, subject) && !layersClash(entry, companion)),
+      fitting.length ? fitting : pool.container,
+    )
+    : null;
+  const cast = [subject, companion, container].filter(Boolean);
+  const background = pick(pool.background.filter((entry) => !clashesWithAny(entry, cast)), pool.background);
+  const base = [...cast, background];
+  const headwear = recipe.headwear
+    ? pick(pool.headwear.filter((entry) => !clashesWithAny(entry, base)), pool.headwear)
+    : null;
+  const held = recipe.held
+    ? pick(pool.held.filter((entry) => !clashesWithAny(entry, headwear ? [...base, headwear] : base)), pool.held)
+    : null;
+  return { background, container, subject, companion, headwear, held, tint: null };
 }
 
 function renderLayer(layer) {
@@ -152,18 +194,22 @@ export function generateBoxes({ layers, playerIds = [], liarIds = [], history = 
       boxesByPlayerId[playerId] = { empty: true };
       continue;
     }
+    const truthLeft = playerIds.slice(playerIds.indexOf(playerId)).filter((id) => !liarSet.has(id)).length;
+    const freshCount = layers.subject.filter((subject) => !usedSubjectIds.has(subject.entryId)).length;
+    const allowPairs = freshCount - 1 >= truthLeft;
     let chosen = null;
     for (let attempt = 0; attempt < MAX_COMBO_ATTEMPTS && !chosen; attempt += 1) {
-      const combo = composeBox({ pool: layers, rng, history: working, currentGameIndex, usedSubjectIds });
+      const combo = composeBox({ pool: layers, rng, history: working, currentGameIndex, usedSubjectIds, allowPairs });
       if (usedSubjectIds.has(combo.subject.entryId)) continue;
+      if (combo.companion && usedSubjectIds.has(combo.companion.entryId)) continue;
       if (comboHasClash(combo)) continue;
       if (combos.some((prior) => sharedLayerCount(prior, combo) > MAX_SHARED_LAYERS)) continue;
-      if (attempt < ABSURDITY_STRICT_ATTEMPTS && absurdityScore(combo) < ABSURDITY_FLOOR) continue;
       chosen = combo;
     }
     if (!chosen) chosen = scanFallbackCombo({ pool: layers, usedSubjectIds, priorCombos: combos });
     combos.push(chosen);
     usedSubjectIds.add(chosen.subject.entryId);
+    if (chosen.companion) usedSubjectIds.add(chosen.companion.entryId);
     for (const slot of COMBO_SLOTS) {
       if (!chosen[slot]) continue;
       seq += 1;

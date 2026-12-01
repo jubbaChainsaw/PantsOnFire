@@ -12,30 +12,42 @@ function capitalise(text) {
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
 
+const BARE_NOUNS = new Set(['sunglasses', 'goggles', 'headphones', 'eyeglasses']);
+
 function phraseFor(layer) {
   if (!layer) return null;
-  return withArticle(layer.article ?? articleFor(layer.noun), layer.noun);
+  const noun = String(layer.noun || '').trim();
+  if (BARE_NOUNS.has(noun.toLowerCase())) return noun;
+  return withArticle(layer.article ?? articleFor(noun), noun);
 }
 
-export function buildBoxTruth({ subject, container, headwear = null, held = null, background, tint = null }) {
-  const subjectNoun = tint ? `${tint.label} ${subject.noun}` : subject.noun;
-  const subjectArticle = tint ? articleFor(tint.label) : (subject.article ?? articleFor(subject.noun));
+export function buildBoxTruth({ subject, container = null, headwear = null, held = null, companion = null }) {
   return {
-    subject: withArticle(subjectArticle, subjectNoun),
-    relation: container.relation,
+    subject: phraseFor(subject),
+    companion: phraseFor(companion),
+    relation: container?.relation || null,
     container: phraseFor(container),
     headwear: phraseFor(headwear),
     held: phraseFor(held),
-    scene: background?.scenePhrase || null,
+    scene: null,
   };
 }
 
 export function buildBoxCaption(truth) {
+  if (truth.companion && truth.container) {
+    return `${capitalise(truth.subject)} and ${truth.companion} sharing ${truth.container}.`;
+  }
+  if (truth.companion && truth.held) {
+    return `${capitalise(truth.subject)} and ${truth.companion} with ${truth.held}.`;
+  }
+  if (!truth.container) {
+    const worn = [
+      truth.headwear ? `wearing ${truth.headwear}` : null,
+      truth.held ? `holding ${truth.held}` : null,
+    ].filter(Boolean);
+    return `${capitalise(truth.subject)}${worn.length ? ` ${worn.join(' and ')}` : ''}.`;
+  }
+  const accessory = truth.headwear ? `wearing ${truth.headwear}` : (truth.held ? `holding ${truth.held}` : null);
   const core = `${capitalise(truth.subject)} ${truth.relation} ${truth.container}`;
-  const extras = [
-    truth.headwear ? `wearing ${truth.headwear}` : null,
-    truth.held ? `holding ${truth.held}` : null,
-  ].filter(Boolean);
-  const parts = [core, extras.length ? extras.join(' and ') : null, truth.scene].filter(Boolean);
-  return `${parts.join(', ')}.`;
+  return accessory ? `${core}, ${accessory}.` : `${core}.`;
 }

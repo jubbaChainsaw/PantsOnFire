@@ -28,33 +28,99 @@ function attach(layer, point, parentWidth) {
   return { left: point.x - layer.grip.x * width, top: point.y - layer.grip.y * height, width, height };
 }
 
+function fittedHeight(layer, baseY, desired, minTop = 4) {
+  const base = layer.anchors?.base?.y || 0.96;
+  return Math.max(16, Math.min(desired, (baseY - minTop) / base));
+}
+
+function placeSubject(layer, baseX, baseY, height) {
+  const sw = height / aspect(layer);
+  const base = layer.anchors?.base || { x: 0.5, y: 0.96 };
+  return { left: baseX - base.x * sw, top: baseY - base.y * height, width: sw, height };
+}
+
+function placePair(leftLayer, rightLayer, centerX, baseY, maxHeight, maxWidth) {
+  let height = fittedHeight(leftLayer, baseY, maxHeight);
+  height = Math.min(height, fittedHeight(rightLayer, baseY, height));
+  let left = placeSubject(leftLayer, 0, baseY, height);
+  let right = placeSubject(rightLayer, 0, baseY, height);
+  const gap = 4;
+  const span = left.width + right.width + gap;
+  if (span > maxWidth) {
+    height *= maxWidth / span;
+    left = placeSubject(leftLayer, 0, baseY, height);
+    right = placeSubject(rightLayer, 0, baseY, height);
+  }
+  const total = left.width + right.width + gap;
+  const start = centerX - total / 2;
+  left.left = start;
+  right.left = start + left.width + gap;
+  return [left, right];
+}
+
+function addAccessories(items, render, hostLayer, hostBox) {
+  for (const [key, anchorName] of [['headwear', 'head'], ['held', 'hold']]) {
+    const layer = render[key];
+    if (!layer) continue;
+    const anchor = hostLayer.anchors?.[anchorName] || { x: 0.5, y: 0.4 };
+    const point = { x: hostBox.left + anchor.x * hostBox.width, y: hostBox.top + anchor.y * hostBox.height };
+    items.push(item(key, layer, attach(layer, point, hostBox.width), { rotateDeg: anchor.angle || 0, origin: layer.grip }));
+  }
+}
+
 export function computeBoxLayout(render) {
   if (!render) return [];
   const items = [];
   if (render.background) {
     items.push(item('background', render.background, { left: 0, top: 0, width: STAGE_W, height: STAGE_H }, { filter: 'none', fit: 'cover' }));
   }
-  const ct = render.container;
   const sb = render.subject;
-  if (!ct || !sb) return items;
-  const cw = (ct.widthFrac || 0.5) * STAGE_W;
-  const ch = cw * aspect(ct);
-  const ctBox = { left: (STAGE_W - cw) / 2, top: CONTAINER_BOTTOM - ch, width: cw, height: ch };
-  items.push(item('container', ct, ctBox));
-  const seat = { x: ctBox.left + ct.seat.x * cw, y: ctBox.top + ct.seat.y * ch };
-  const sh = (sb.heightFrac || 0.5) * STAGE_H;
-  const sw = sh / aspect(sb);
-  const sbBox = { left: seat.x - sb.anchors.base.x * sw, top: seat.y - sb.anchors.base.y * sh, width: sw, height: sh };
+  if (!sb) return items;
+  const companion = render.companion;
+  const ct = render.container;
   const subjectFilter = render.tintFilter ? `${render.tintFilter} ${STICKER_FILTER}` : STICKER_FILTER;
-  items.push(item('subject', sb, sbBox, { filter: subjectFilter }));
-  for (const [key, anchorName] of [['headwear', 'head'], ['held', 'hold']]) {
-    const layer = render[key];
-    if (!layer) continue;
-    const anchor = sb.anchors[anchorName];
-    const point = { x: sbBox.left + anchor.x * sw, y: sbBox.top + anchor.y * sh };
-    items.push(item(key, layer, attach(layer, point, sw), { rotateDeg: anchor.angle || 0, origin: layer.grip }));
+  let host = sb;
+  let hostBox = null;
+
+  if (ct) {
+    const cw = (ct.widthFrac || 0.5) * STAGE_W;
+    const ch = cw * aspect(ct);
+    const ctBox = { left: (STAGE_W - cw) / 2, top: CONTAINER_BOTTOM - ch, width: cw, height: ch };
+    items.push(item('container', ct, ctBox));
+    const seat = { x: ctBox.left + ct.seat.x * cw, y: ctBox.top + ct.seat.y * ch };
+    if (companion) {
+      const [left, right] = placePair(sb, companion, seat.x, seat.y, 36, cw * 0.92);
+      items.push(item('subject', sb, left, { filter: subjectFilter }));
+      items.push(item('companion', companion, right, { filter: subjectFilter }));
+      host = companion;
+      hostBox = right;
+    } else {
+      const sh = fittedHeight(sb, seat.y, (sb.heightFrac || 0.5) * STAGE_H);
+      hostBox = placeSubject(sb, seat.x, seat.y, sh);
+      items.push(item('subject', sb, hostBox, { filter: subjectFilter }));
+    }
+    if (ct.frontSrc) items.push(item('container-front', ct, ctBox, { src: ct.frontSrc, filter: 'none' }));
+  } else if (companion) {
+    const [left, right] = placePair(sb, companion, STAGE_W / 2, 66, 40, 90);
+    items.push(item('subject', sb, left, { filter: subjectFilter }));
+    items.push(item('companion', companion, right, { filter: subjectFilter }));
+    host = companion;
+    hostBox = right;
+  } else {
+    const baseY = 68;
+    const sh = fittedHeight(sb, baseY, 50);
+    hostBox = placeSubject(sb, STAGE_W / 2, baseY, sh);
+    items.push(item('subject', sb, hostBox, { filter: subjectFilter }));
   }
-  if (ct.frontSrc) items.push(item('container-front', ct, ctBox, { src: ct.frontSrc }));
+
+  if (!companion || render.held || render.headwear) addAccessories(items, render, host, hostBox);
+  if (ct?.frontSrc) {
+    const front = items.find((entry) => entry.key === 'container-front');
+    if (front) {
+      items.splice(items.indexOf(front), 1);
+      items.push(front);
+    }
+  }
   return items;
 }
 

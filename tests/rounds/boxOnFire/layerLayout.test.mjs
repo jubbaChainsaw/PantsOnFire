@@ -35,6 +35,7 @@ test('subject filter combines tint and sticker; background is not stickered', ()
   const items = Object.fromEntries(computeBoxLayout(render).map((i) => [i.key, i]));
   assert.equal(items.subject.filter, `hue-rotate(260deg) ${STICKER_FILTER}`);
   assert.equal(items.headwear.filter, STICKER_FILTER);
+  assert.equal(items['container-front'].filter, 'none');
   assert.equal(items.background.filter, 'none');
   assert.equal(items.background.fit, 'cover');
 });
@@ -45,6 +46,38 @@ test('layerToStyle produces percentage CSS', () => {
   assert.match(style.left, /%$/);
   assert.equal(style.transform, 'rotate(8deg)');
   assert.match(style.transformOrigin, /^[\d.]+% [\d.]+%$/);
+});
+
+test('a box with no container centres the subject', () => {
+  const solo = {
+    ...render,
+    container: null,
+    held: { entryId: 'hd', src: '/hd.png', width: 512, height: 600, grip: { x: 0.5, y: 0.5 }, scale: 0.4 },
+  };
+  const items = Object.fromEntries(computeBoxLayout(solo).map((item) => [item.key, item]));
+  assert.equal(items.container, undefined);
+  const centre = items.subject.leftPct + items.subject.widthPct / 2;
+  assert.ok(Math.abs(centre - 50) < 1, `centre ${centre}`);
+  assert.ok(items.subject.topPct > 0);
+  assert.ok(items.headwear);
+  assert.ok(items.held);
+});
+
+test('two subjects sit side by side without overlapping', () => {
+  const pair = {
+    ...render,
+    headwear: null,
+    companion: {
+      entryId: 'sb2', src: '/sb2.png', width: 600, height: 800, heightFrac: 0.5,
+      anchors: { head: { x: 0.5, y: 0.1 }, hold: { x: 0.7, y: 0.5 }, base: { x: 0.5, y: 1 } },
+    },
+  };
+  const items = computeBoxLayout(pair);
+  const left = items.find((item) => item.key === 'subject');
+  const right = items.find((item) => item.key === 'companion');
+  assert.ok(left && right);
+  assert.ok(left.leftPct + left.widthPct <= right.leftPct + 0.5, `${left.leftPct + left.widthPct} overlaps ${right.leftPct}`);
+  assert.ok(left.topPct >= -1 && right.topPct >= -1);
 });
 
 test('collectBoxImageSources dedupes and skips empty boxes', () => {

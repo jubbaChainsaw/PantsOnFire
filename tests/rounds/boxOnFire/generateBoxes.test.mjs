@@ -31,7 +31,8 @@ test('blocked layers are skipped while alternatives remain (never-repeat)', () =
   const history = {};
   for (const subject of pool.subject) if (!keep.has(subject.entryId)) history[subject.id] = { gameIndex: 4, seenAt: 1 };
   const boxes = generateBoxes({ layers: pool, playerIds: ['a', 'b', 'c'], liarIds: ['c'], history, currentGameIndex: 5, rng: createSeededRng(3) });
-  assert.deepEqual(new Set([boxes.a.layers.subject, boxes.b.layers.subject]), keep);
+  const used = [boxes.a, boxes.b].flatMap((box) => [box.layers.subject, box.layers.companion].filter(Boolean));
+  for (const id of keep) assert.ok(used.includes(id), `${id} was skipped for ${used.join(', ')}`);
 });
 
 test('when every subject is blocked the oldest is used', () => {
@@ -48,8 +49,9 @@ test('absurdity floor holds for dull layers', () => {
   for (let seed = 1; seed <= 200; seed += 1) {
     const boxes = generateBoxes({ layers: dullPool, playerIds: ids(4), liarIds: ['p4'], rng: createSeededRng(seed) });
     for (const box of Object.values(boxes).filter((b) => !b.empty)) {
-      const extras = (box.layers.headwear ? 1 : 0) + (box.layers.held ? 1 : 0) + (box.tint ? 1 : 0);
-      assert.ok(extras >= 2, `seed ${seed}: dull box with score ${extras}`);
+      const content = ['subject', 'companion', 'container', 'headwear', 'held'].filter((slot) => box.layers[slot]);
+      assert.equal(content.length, 3, `seed ${seed}: ${content.join('+')}`);
+      assert.equal(box.caption.includes(', in ') || box.caption.includes(', at ') || box.caption.includes(', on '), false);
     }
   }
 });
