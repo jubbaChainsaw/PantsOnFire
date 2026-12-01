@@ -1,1 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="600" viewBox="0 0 512 600"><polygon points="80,480 260,280 440,480" fill="#fb7185"/><rect x="246" y="280" width="16" height="260" fill="#241433"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="600" viewBox="0 0 512 600"><polygon points="256 40 420 260 256 520 90 260" fill="#ef4444" stroke="#1a1028" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="256" y1="80" x2="256" y2="480" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="140" y1="260" x2="370" y2="260" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M256 520 C300 560 280 600 240 580" fill="#f4d35e" stroke="#1a1028" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg>

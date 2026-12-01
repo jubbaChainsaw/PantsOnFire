@@ -18,19 +18,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "ISS-45 Lunar landscape.jpg",
-          "contributor": "NASA",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AISS-45_Lunar_landscape.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-moon",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1065
+        "height": 1200
       },
       {
         "entryId": "bg-beach",
@@ -41,20 +39,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Beach of Cape Fiolent, Crimea.jpg",
-          "contributor": "Vyacheslav Argenberg",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABeach_of_Cape_Fiolent%2C_Crimea.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-beach",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Vyacheslav Argenberg, CC BY 4.0. Resized from a Wikimedia thumbnail.",
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1063
+        "height": 1200
       },
       {
         "entryId": "bg-carpark",
@@ -65,16 +60,14 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Dock1A carpark entry.jpg",
-          "contributor": "Tangodigital01",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADock1A_carpark_entry.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-carpark",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
         "height": 1200
@@ -88,20 +81,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "NYC Public Library Research Room Jan 2006-1- 3.jpg",
-          "contributor": "Diliff",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ANYC_Public_Library_Research_Room_Jan_2006-1-_3.jpg",
-          "license": "CC BY 2.5",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-library",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Diliff, CC BY 2.5. Resized from a Wikimedia thumbnail.",
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 900
+        "height": 1200
       },
       {
         "entryId": "bg-bowling",
@@ -112,20 +102,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Frick bowling alley, 1923.jpg",
-          "contributor": "Ira W. Martin",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFrick_bowling_alley%2C_1923.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-bowling",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Ira W. Martin, CC BY 4.0. Resized from a Wikimedia thumbnail.",
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1280
+        "height": 1200
       },
       {
         "entryId": "bg-forest",
@@ -136,19 +123,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Snowy forest in Austria.jpg",
-          "contributor": "www.Pixel.la Free Stock Photos",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASnowy_forest_in_Austria.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-forest",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1067
+        "height": 1200
       },
       {
         "entryId": "bg-kitchen",
@@ -159,16 +144,14 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Street to Kitchen interior.jpg",
-          "contributor": "Valereee",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStreet_to_Kitchen_interior.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-kitchen",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
         "height": 1200
@@ -182,19 +165,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Chiapas Rainforest crop.jpg",
-          "contributor": "Bild von bere von awstburg auf Pixabay https://pixabay.com/de/photos/die-dschungel-von-chiapas-1865639/",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AChiapas_Rainforest_crop.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-jungle",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1615
+        "height": 1200
       },
       {
         "entryId": "bg-snow",
@@ -205,19 +186,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Bosso--snowy landscape 2.jpg",
-          "contributor": "Francesco Bosso (1864-1933)",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABosso--snowy_landscape_2.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-snow",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 972
+        "height": 1200
       },
       {
         "entryId": "bg-courtyard",
@@ -228,19 +207,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Courtyard of a mosque in Tlemcen.jpg",
-          "contributor": "Hercules Brabazon Brabazon",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACourtyard_of_a_mosque_in_Tlemcen.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-courtyard",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1088
+        "height": 1200
       },
       {
         "entryId": "bg-sea",
@@ -251,20 +228,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Coral reef near Marsa Alam II.jpg",
-          "contributor": "Thomas Hubauer (DrTH80)",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACoral_reef_near_Marsa_Alam_II.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-sea",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Thomas Hubauer (DrTH80), CC BY 2.0. Resized from a Wikimedia thumbnail.",
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 2133
+        "height": 1200
       },
       {
         "entryId": "bg-picnic",
@@ -275,19 +249,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Desna river Vinn meadow 2019 G01.jpg",
-          "contributor": "George Chernilevsky",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADesna_river_Vinn_meadow_2019_G01.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-bg-picnic",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Resized from a Wikimedia thumbnail."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
         "width": 1600,
-        "height": 1027
+        "height": 1200
       },
       {
         "entryId": "ct-custard",
@@ -303,27 +275,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.601
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-custard-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "CUSTARD PAP.jpg",
-          "contributor": "Salma kyari",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACUSTARD_PAP.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-custard",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 364,
-        "height": 512
+        "width": 768,
+        "height": 490
       },
       {
         "entryId": "ct-bathtub",
@@ -339,9 +309,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.611
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-bathtub-front.png",
         "normality": 2,
         "tags": [
@@ -349,19 +319,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Baignoire en Argent (Silver bathtub).png",
-          "contributor": "Théodore Ralli",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABaignoire_en_Argent_%28Silver_bathtub%29.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-bathtub",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 305,
-        "height": 512
+        "width": 768,
+        "height": 502
       },
       {
         "entryId": "ct-trolley",
@@ -377,28 +345,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.582
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-trolley-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Abandoned shopping cart in Rotterdam.jpg",
-          "contributor": "trougnouf",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAbandoned_shopping_cart_in_Rotterdam.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-trolley",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "trougnouf, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 494
+        "width": 768,
+        "height": 468
       },
       {
         "entryId": "ct-teacup",
@@ -412,9 +377,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.84,
         "frontFile": "layers/ct-teacup-front.png",
         "normality": 2,
         "tags": [
@@ -422,19 +387,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Lemonade and teacup.jpg",
-          "contributor": "Fumikas Sagisavas",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALemonade_and_teacup.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-teacup",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 255,
-        "height": 512
+        "width": 768,
+        "height": 530
       },
       {
         "entryId": "ct-boot",
@@ -448,10 +411,10 @@ export const MASHUP_LAYER_MANIFESTS = [
           "medium"
         ],
         "seat": {
-          "x": 0.5,
-          "y": 0.5
+          "x": 0.36,
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.569,
         "frontFile": "layers/ct-boot-front.png",
         "normality": 0,
         "tags": [
@@ -459,19 +422,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Taihape Gumboot, 2023.jpg",
-          "contributor": "MurielMary",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATaihape_Gumboot%2C_2023.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-boot",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 285
+        "width": 754,
+        "height": 768
       },
       {
         "entryId": "ct-barrow",
@@ -485,28 +446,26 @@ export const MASHUP_LAYER_MANIFESTS = [
           "large"
         ],
         "seat": {
-          "x": 0.5,
-          "y": 0.5
+          "x": 0.46,
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-barrow-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "A Wheelbarrow and a waste disposter in Nigeria.jpg",
-          "contributor": "Jonywikis",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_Wheelbarrow_and_a_waste_disposter_in_Nigeria.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-barrow",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 423
+        "width": 768,
+        "height": 385
       },
       {
         "entryId": "ct-pool",
@@ -522,9 +481,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-pool-front.png",
         "normality": 1,
         "tags": [
@@ -532,20 +491,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Zoey is fascinated - little inflatable pool, NYC.jpg",
-          "contributor": "Studio Sarah Lou",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AZoey_is_fascinated_-_little_inflatable_pool%2C_NYC.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-pool",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Studio Sarah Lou, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 449,
-        "height": 512
+        "width": 768,
+        "height": 412
       },
       {
         "entryId": "ct-shoe",
@@ -559,28 +515,26 @@ export const MASHUP_LAYER_MANIFESTS = [
           "medium"
         ],
         "seat": {
-          "x": 0.5,
-          "y": 0.5
+          "x": 0.34,
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-shoe-front.png",
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Shoe MET DP165968.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AShoe_MET_DP165968.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-shoe",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 263
+        "width": 768,
+        "height": 429
       },
       {
         "entryId": "ct-box",
@@ -596,27 +550,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.623
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.705,
         "frontFile": "layers/ct-box-front.png",
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "The Adventure of the Cardboard Box 01.jpg",
-          "contributor": "Sidney Paget (1860-1908) / Сидни Паджет",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Adventure_of_the_Cardboard_Box_01.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-box",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 298
+        "width": 768,
+        "height": 632
       },
       {
         "entryId": "ct-basket",
@@ -632,28 +584,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.623
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.574,
         "frontFile": "layers/ct-basket-front.png",
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Pashley wicker basket.jpg",
-          "contributor": "https://www.flickr.com/photos/baudman/",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APashley_wicker_basket.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-basket",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "https://www.flickr.com/photos/baudman/, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 333
+        "width": 760,
+        "height": 768
       },
       {
         "entryId": "ct-pot",
@@ -668,27 +617,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.623
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.557,
         "frontFile": "layers/ct-pot-front.png",
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Flowerpot 1.jpg",
-          "contributor": "Lombroso",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFlowerpot_1.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-pot",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 488
+        "width": 737,
+        "height": 768
       },
       {
         "entryId": "ct-bucket",
@@ -704,27 +651,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.532,
         "frontFile": "layers/ct-bucket-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Bucket shop.png",
-          "contributor": "Unknown author Unknown author",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABucket_shop.png",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-bucket",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 591,
-        "height": 333
+        "width": 705,
+        "height": 768
       },
       {
         "entryId": "ct-nest",
@@ -738,27 +683,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-nest-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Bird Nest Box 1.jpg",
-          "contributor": "JarroNevsbaru",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABird_Nest_Box_1.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-nest",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 352,
-        "height": 512
+        "width": 768,
+        "height": 230
       },
       {
         "entryId": "ct-case",
@@ -774,27 +717,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.85,
         "frontFile": "layers/ct-case-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Suitcase lock.jpg",
-          "contributor": "Mx. Granger",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASuitcase_lock.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-case",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 379
+        "width": 768,
+        "height": 524
       },
       {
         "entryId": "ct-canoe",
@@ -808,10 +749,10 @@ export const MASHUP_LAYER_MANIFESTS = [
           "large"
         ],
         "seat": {
-          "x": 0.5,
-          "y": 0.5
+          "x": 0.48,
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-canoe-front.png",
         "normality": 1,
         "tags": [
@@ -819,19 +760,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "A Nicobarese canoe at Nancowry.jpg",
-          "contributor": "Coxon, Stanley William",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_Nicobarese_canoe_at_Nancowry.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-canoe",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 299
+        "width": 768,
+        "height": 207
       },
       {
         "entryId": "ct-hammock",
@@ -847,27 +786,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.56
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-hammock-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Madeira Hammock.jpg",
-          "contributor": "Anonymous Unknown author",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMadeira_Hammock.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-hammock",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 256
+        "width": 768,
+        "height": 352
       },
       {
         "entryId": "ct-tank",
@@ -882,9 +819,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.823,
         "frontFile": "layers/ct-tank-front.png",
         "normality": 0,
         "tags": [
@@ -892,19 +829,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Georgia-Aquarium-Atlanta.jpg",
-          "contributor": "Rundvald",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGeorgia-Aquarium-Atlanta.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-tank",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 342
+        "width": 768,
+        "height": 541
       },
       {
         "entryId": "ct-picnic",
@@ -919,9 +854,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.622
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.701,
         "frontFile": "layers/ct-picnic-front.png",
         "normality": 2,
         "tags": [
@@ -929,20 +864,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Picnic Basket (5409996580).jpg",
-          "contributor": "sv1ambo",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APicnic_Basket_%285409996580%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-picnic",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "sv1ambo, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 459
+        "width": 768,
+        "height": 635
       },
       {
         "entryId": "ct-pan",
@@ -957,9 +889,9 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.583
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.86,
         "frontFile": "layers/ct-pan-front.png",
         "normality": 1,
         "tags": [
@@ -967,19 +899,17 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Saucepan MET 57650.jpg",
-          "contributor": "Creator:John McMullin",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASaucepan_MET_57650.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-pan",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 622,
-        "height": 347
+        "width": 768,
+        "height": 469
       },
       {
         "entryId": "ct-tub",
@@ -995,27 +925,25 @@ export const MASHUP_LAYER_MANIFESTS = [
         ],
         "seat": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.623
         },
-        "widthFrac": 0.78,
+        "widthFrac": 0.758,
         "frontFile": "layers/ct-tub-front.png",
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Brown plastic washtub.jpg",
-          "contributor": "Zhnka",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABrown_plastic_washtub.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-ct-tub",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 272
+        "width": 768,
+        "height": 588
       },
       {
         "entryId": "sb-dinosaur",
@@ -1032,36 +960,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.7,
+        "heightFrac": 0.64,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.646,
+            "y": 0.199,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.064,
+            "y": 0.68
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Achelousaurus dinosaur.png",
-          "contributor": "Mariana Ruiz ( LadyofHats )",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAchelousaurus_dinosaur.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-dinosaur",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 464,
-        "height": 512
+        "width": 657,
+        "height": 768
       },
       {
         "entryId": "sb-penguin",
@@ -1078,37 +1004,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.161,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.067,
+            "y": 0.592
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "A chinstrap penguin (Pygoscelis antarcticus) on Deception Island in Antarctica.jpg",
-          "contributor": "Christopher Michel",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AA_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-penguin",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Christopher Michel, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 445,
+        "height": 768
       },
       {
         "entryId": "sb-octopus",
@@ -1125,36 +1048,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.49,
+            "y": 0.169,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.052,
+            "y": 0.445
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Octopus 8 September 2023.png",
-          "contributor": "NOAA Office of Ocean Exploration and Research",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AOctopus_8_September_2023.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-octopus",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 352
+        "width": 535,
+        "height": 768
       },
       {
         "entryId": "sb-robot",
@@ -1167,37 +1088,34 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.501,
+            "y": 0.174,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.07,
+            "y": 0.423
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Stressed toy robot (25338629731).jpg",
-          "contributor": "Thomas Quine",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStressed_toy_robot_%2825338629731%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-robot",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 408,
-        "height": 512
+        "width": 385,
+        "height": 768
       },
       {
         "entryId": "sb-gnome",
@@ -1210,36 +1128,34 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.193,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.081,
+            "y": 0.383
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Garden gnome 01050.jpg",
-          "contributor": "User User:Nutmeg designs",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGarden_gnome_01050.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-gnome",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 346,
+        "height": 768
       },
       {
         "entryId": "sb-sloth",
@@ -1256,36 +1172,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.516,
+            "y": 0.099,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.203,
+            "y": 0.32
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Three-toed Sloth NYZS.jpg",
-          "contributor": "New York Zoological Society",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AThree-toed_Sloth_NYZS.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-sloth",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 595,
+        "height": 768
       },
       {
         "entryId": "sb-goose",
@@ -1302,36 +1216,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.767,
+            "y": 0.109,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.064,
+            "y": 0.68
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Brent-Goose, Iceland.jpg",
-          "contributor": "Hobbyfotowiki",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABrent-Goose%2C_Iceland.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-goose",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 376
+        "width": 612,
+        "height": 768
       },
       {
         "entryId": "sb-flamingo",
@@ -1348,36 +1260,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.764,
+            "y": 0.116,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.055,
+            "y": 0.599
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "American flamingo in Galápagos (Phoenicopterus ruber).jpg",
-          "contributor": "E bailey",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAmerican_flamingo_in_Gal%C3%A1pagos_%28Phoenicopterus_ruber%29.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-flamingo",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 489,
+        "height": 768
       },
       {
         "entryId": "sb-tortoise",
@@ -1394,36 +1304,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.172,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.051,
+            "y": 0.58
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "African Spur Thigh Tortoise.JPG",
-          "contributor": "ShajiA at Malayalam Wikipedia",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAfrican_Spur_Thigh_Tortoise.JPG",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-tortoise",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 186
+        "width": 768,
+        "height": 679
       },
       {
         "entryId": "sb-snowman",
@@ -1436,37 +1344,34 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.504,
+            "y": 0.165,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.068,
+            "y": 0.456
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Snowman-Ri.jpg",
-          "contributor": "Richard from Hamilton, Canada",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASnowman-Ri.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-snowman",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Richard from Hamilton, Canada, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 449
+        "width": 428,
+        "height": 768
       },
       {
         "entryId": "sb-cactus",
@@ -1479,36 +1384,34 @@ export const MASHUP_LAYER_MANIFESTS = [
         "tags": [],
         "incompatibleTags": [],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.636,
+            "y": 0.181,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.054,
+            "y": 0.324
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Saguaro Cactus In Arizona, Sonoran Desert-2013.jpg",
-          "contributor": "Angwinar",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASaguaro_Cactus_In_Arizona%2C_Sonoran_Desert-2013.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-cactus",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 579,
+        "height": 768
       },
       {
         "entryId": "sb-owl",
@@ -1525,36 +1428,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.193,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.072,
+            "y": 0.642
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Eurasian eagle-owl, Almaty 01.jpg",
-          "contributor": "Bgag",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEurasian_eagle-owl%2C_Almaty_01.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-owl",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 388,
+        "height": 768
       },
       {
         "entryId": "sb-llama",
@@ -1571,36 +1472,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.744,
+            "y": 0.16,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.288,
+            "y": 0.68
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Llama willu.jpg",
-          "contributor": "Asiri1512",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALlama_willu.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-llama",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 425,
-        "height": 527
+        "width": 386,
+        "height": 768
       },
       {
         "entryId": "sb-crab",
@@ -1617,36 +1516,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.171,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.063,
+            "y": 0.321
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Striped Shore Crab.jpg",
-          "contributor": "Kizrashrimp",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStriped_Shore_Crab.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-crab",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 493
+        "width": 768,
+        "height": 573
       },
       {
         "entryId": "sb-frog",
@@ -1663,36 +1560,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.179,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.056,
+            "y": 0.62
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Mashpi stream tree frog.jpg",
-          "contributor": "E bailey",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMashpi_stream_tree_frog.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-frog",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 488
+        "width": 768,
+        "height": 700
       },
       {
         "entryId": "sb-cat",
@@ -1709,36 +1604,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.408,
+            "y": 0.193,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.058,
+            "y": 0.372
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Domestic cat 2019 G1.jpg",
-          "contributor": "George Chernilevsky",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ADomestic_cat_2019_G1.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-cat",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 354
+        "width": 530,
+        "height": 768
       },
       {
         "entryId": "sb-fish",
@@ -1755,36 +1648,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.607,
+            "y": 0.205,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.046,
+            "y": 0.322
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Common goldfish.JPG",
-          "contributor": "Bjwebb at English Wikipedia",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_goldfish.JPG",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-fish",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 281
+        "width": 768,
+        "height": 423
       },
       {
         "entryId": "sb-mouse",
@@ -1801,37 +1692,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.42,
+            "y": 0.178,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.07,
+            "y": 0.679
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Harvest mouse and blossom.jpg",
-          "contributor": "Charlie Marshall",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHarvest_mouse_and_blossom.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-mouse",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Charlie Marshall, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 305,
-        "height": 512
+        "width": 768,
+        "height": 675
       },
       {
         "entryId": "sb-elephant",
@@ -1848,36 +1736,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.7,
+        "heightFrac": 0.64,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.302,
+            "y": 0.184,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.062,
+            "y": 0.32
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "African Elephant (15112308234).jpg",
-          "contributor": "USFWS Headquarters",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAfrican_Elephant_%2815112308234%29.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-elephant",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 681,
+        "height": 768
       },
       {
         "entryId": "sb-bear",
@@ -1894,37 +1780,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.7,
+        "heightFrac": 0.64,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.165,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.065,
+            "y": 0.646
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Polar Bear with its tongue sticking out.jpg",
-          "contributor": "Christopher Michel",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APolar_Bear_with_its_tongue_sticking_out.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-bear",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Christopher Michel, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 371
+        "width": 474,
+        "height": 768
       },
       {
         "entryId": "sb-fox",
@@ -1941,37 +1824,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.351,
+            "y": 0.191,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.071,
+            "y": 0.68
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Red Fox 2025 09 28 03.jpg",
-          "contributor": "Alexis Lours",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ARed_Fox_2025_09_28_03.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-fox",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Alexis Lours, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 493,
+        "height": 768
       },
       {
         "entryId": "sb-rabbit",
@@ -1988,36 +1868,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.485,
+            "y": 0.169,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.102,
+            "y": 0.677
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Sunny rabbit flop.jpg",
-          "contributor": "Declan M Martin",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASunny_rabbit_flop.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-rabbit",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 543,
-        "height": 459
+        "width": 334,
+        "height": 768
       },
       {
         "entryId": "sb-duck",
@@ -2034,37 +1912,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.663,
+            "y": 0.191,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.047,
+            "y": 0.566
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Female Mallard Duck Rest 3.jpg",
-          "contributor": "Acarpentier",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFemale_Mallard_Duck_Rest_3.jpg",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-duck",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Acarpentier, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 439
+        "width": 768,
+        "height": 500
       },
       {
         "entryId": "sb-snail",
@@ -2081,36 +1956,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.666,
+            "y": 0.189,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.087,
+            "y": 0.604
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "01a-garden-snail.JPG",
-          "contributor": "Fdb",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3A01a-garden-snail.JPG",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-snail",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 423
+        "width": 768,
+        "height": 512
       },
       {
         "entryId": "sb-bee",
@@ -2127,36 +2000,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
             "x": 0.5,
-            "y": 0.2,
+            "y": 0.147,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.059,
+            "y": 0.416
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "European honey bee extracts nectar.jpg",
-          "contributor": "John Severns ( Severnjc )",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEuropean_honey_bee_extracts_nectar.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-bee",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 374
+        "width": 768,
+        "height": 752
       },
       {
         "entryId": "sb-whale",
@@ -2173,37 +2044,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.7,
+        "heightFrac": 0.64,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.557,
+            "y": 0.218,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.021,
+            "y": 0.322
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Male white whale Platon-1.jpeg",
-          "contributor": "Premier.gov.ru",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMale_white_whale_Platon-1.jpeg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-whale",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Premier.gov.ru, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 413
       },
       {
         "entryId": "sb-parrot",
@@ -2220,37 +2088,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.474,
+            "y": 0.114,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.051,
+            "y": 0.651
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Chilean Parrot (Parrot-from-valley-below-Tololo16x9-CC).jpg",
-          "contributor": "NOIRLab/AURA/NSF",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AChilean_Parrot_%28Parrot-from-valley-below-Tololo16x9-CC%29.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-parrot",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "NOIRLab/AURA/NSF, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 558,
-        "height": 393
+        "width": 584,
+        "height": 768
       },
       {
         "entryId": "sb-hedgehog",
@@ -2267,37 +2132,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.48,
+        "heightFrac": 0.46,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.454,
+            "y": 0.189,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.052,
+            "y": 0.468
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "European hedgehog(js)04.jpg",
-          "contributor": "Jerzystrzelecki",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEuropean_hedgehog%28js%2904.jpg",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-hedgehog",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Jerzystrzelecki, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 382
+        "width": 768,
+        "height": 637
       },
       {
         "entryId": "sb-seal",
@@ -2314,37 +2176,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.606,
+            "y": 0.202,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.047,
+            "y": 0.508
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Harbor Seal (Phoca Vitulina) in Puget Sound Washington.jpg",
-          "contributor": "Mrkoww",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHarbor_Seal_%28Phoca_Vitulina%29_in_Puget_Sound_Washington.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-seal",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Mrkoww, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 421
+        "width": 768,
+        "height": 488
       },
       {
         "entryId": "sb-panda",
@@ -2361,37 +2220,34 @@ export const MASHUP_LAYER_MANIFESTS = [
           "hot"
         ],
         "tintable": true,
-        "heightFrac": 0.58,
+        "heightFrac": 0.56,
         "anchors": {
           "head": {
-            "x": 0.5,
-            "y": 0.2,
+            "x": 0.501,
+            "y": 0.166,
             "angle": 0
           },
           "hold": {
-            "x": 0.36,
-            "y": 0.52
+            "x": 0.07,
+            "y": 0.676
           },
           "base": {
             "x": 0.5,
-            "y": 0.94
+            "y": 0.97
           }
         },
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Ailuropoda melanoleuca in San Diego Zoo - 11.jpg",
-          "contributor": "Jason \"Textfiles\" Scott",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAiluropoda_melanoleuca_in_San_Diego_Zoo_-_11.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-sb-panda",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Jason \"Textfiles\" Scott, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 454,
+        "height": 768
       },
       {
         "entryId": "hw-top-hat",
@@ -2401,26 +2257,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.816,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Top hat MET DT7973.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATop_hat_MET_DT7973.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-top-hat",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 413
+        "width": 768,
+        "height": 549
       },
       {
         "entryId": "hw-crown",
@@ -2430,26 +2284,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Hyatt Regency Crown Center Kansas City MO.jpg",
-          "contributor": "user:Charvex",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHyatt_Regency_Crown_Center_Kansas_City_MO.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-crown",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 349,
-        "height": 512
+        "width": 768,
+        "height": 468
       },
       {
         "entryId": "hw-cone",
@@ -2459,27 +2311,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.638,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Traffic cone.jpg",
-          "contributor": "paperdog2005",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATraffic_cone.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-cone",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "paperdog2005, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 702
       },
       {
         "entryId": "hw-party",
@@ -2489,27 +2338,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.605,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Farm-Fresh party hat.png",
-          "contributor": "FatCow",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFarm-Fresh_party_hat.png",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-party",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "FatCow, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 740
       },
       {
         "entryId": "hw-cosy",
@@ -2519,27 +2365,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Tea cosy (AM 16841-3).jpg",
-          "contributor": "Unknown author Unknown author",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATea_cosy_%28AM_16841-3%29.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-cosy",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Unknown author Unknown author, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 384
+        "width": 768,
+        "height": 394
       },
       {
         "entryId": "hw-sun",
@@ -2549,27 +2392,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Studio Sun-Hat (16273729209).jpg",
-          "contributor": "Charlie Marshall from Bristol UK, United Kingdom",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStudio_Sun-Hat_%2816273729209%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-sun",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Charlie Marshall from Bristol UK, United Kingdom, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 375,
-        "height": 512
+        "width": 768,
+        "height": 294
       },
       {
         "entryId": "hw-bobble",
@@ -2579,27 +2419,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.625,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Madeira - Machico - typical bobble hat (32761530723).jpg",
-          "contributor": "muffinn from Worcester, UK",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMadeira_-_Machico_-_typical_bobble_hat_%2832761530723%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-bobble",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "muffinn from Worcester, UK, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 478,
-        "height": 650
+        "width": 768,
+        "height": 717
       },
       {
         "entryId": "hw-chef",
@@ -2609,26 +2446,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.813,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Toque MET 1984.285.2 F.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AToque_MET_1984.285.2_F.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-chef",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 235,
-        "height": 512
+        "width": 768,
+        "height": 551
       },
       {
         "entryId": "hw-swim",
@@ -2638,27 +2473,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Swim-cap colour-isolated.jpg",
-          "contributor": "Oussama_Mellouli_1.jpg : User:Kassus derivative work: Themightyquill ( talk )",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASwim-cap_colour-isolated.jpg",
-          "license": "CC BY 2.5",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-swim",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Oussama_Mellouli_1.jpg : User:Kassus derivative work: Themightyquill ( talk ), CC BY 2.5. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 374
+        "width": 768,
+        "height": 363
       },
       {
         "entryId": "hw-flowers",
@@ -2668,26 +2500,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Olive-wreath-10.jpg",
-          "contributor": "Odysses",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AOlive-wreath-10.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-flowers",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 375
+        "width": 768,
+        "height": 204
       },
       {
         "entryId": "hw-beret",
@@ -2697,26 +2527,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Egf beret.png",
-          "contributor": "EUROGENDFOR",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AEgf_beret.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-beret",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 213
+        "width": 768,
+        "height": 339
       },
       {
         "entryId": "hw-lamp",
@@ -2726,26 +2554,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.733,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Lampshade 01.jpg",
-          "contributor": "Արարատ Թրվանց",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALampshade_01.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-lamp",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 277,
-        "height": 512
+        "width": 768,
+        "height": 611
       },
       {
         "entryId": "hw-colander",
@@ -2755,26 +2581,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Colander (PSF).jpg",
-          "contributor": "Pearson Scott Foresman",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AColander_%28PSF%29.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-colander",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 258
+        "width": 768,
+        "height": 272
       },
       {
         "entryId": "hw-boat",
@@ -2784,26 +2608,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.878,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Paper boat.jpg",
-          "contributor": "Mohanraj55",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APaper_boat.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-boat",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 510
       },
       {
         "entryId": "hw-propeller",
@@ -2813,27 +2635,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.567,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Military hat with pom-pom (34820074122).jpg",
-          "contributor": "Thomas Quine",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMilitary_hat_with_pom-pom_%2834820074122%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-propeller",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 746,
+        "height": 768
       },
       {
         "entryId": "hw-nightcap",
@@ -2843,26 +2662,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Nightcap MET 08.187.6.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ANightcap_MET_08.187.6.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-nightcap",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 461
+        "width": 768,
+        "height": 476
       },
       {
         "entryId": "hw-hardhat",
@@ -2872,27 +2689,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Hard Hat Tour (4681945599).jpg",
-          "contributor": "Siena College",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AHard_Hat_Tour_%284681945599%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-hardhat",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Siena College, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 579,
-        "height": 346
+        "width": 768,
+        "height": 288
       },
       {
         "entryId": "hw-bowler",
@@ -2902,27 +2716,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Bowler hat barnstar.jpg",
-          "contributor": "Original_Barnstar_Hires.png : User:Antonu Oxfordian_with_Bowler_Hat_02.jpg : User:Oxfordian Kissuth derivative work: Stevie Benton",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABowler_hat_barnstar.jpg",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-bowler",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Original_Barnstar_Hires.png : User:Antonu Oxfordian_with_Bowler_Hat_02.jpg : User:Oxfordian Kissuth derivative work: Stevie Benton, CC BY 3.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 499,
-        "height": 512
+        "width": 768,
+        "height": 400
       },
       {
         "entryId": "hw-mortar",
@@ -2932,26 +2743,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Mortarboard and trashcan.png",
-          "contributor": "Steamroller Assault ( talk )",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMortarboard_and_trashcan.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-mortar",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 291
       },
       {
         "entryId": "hw-shower",
@@ -2961,26 +2770,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.84
+          "y": 0.72
         },
-        "scale": 0.5,
+        "scale": 0.9,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Shower Cap 12.jpg",
-          "contributor": "Carina Daun",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AShower_Cap_12.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hw-shower",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 490,
-        "height": 512
+        "width": 768,
+        "height": 309
       },
       {
         "entryId": "hd-trumpet",
@@ -2990,26 +2797,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Trumpet MET MUS567A1.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATrumpet_MET_MUS567A1.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-trumpet",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 378
       },
       {
         "entryId": "hd-duck",
@@ -3019,26 +2824,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "First City Rotary's Rubber Duck Race 2020 02.jpg",
-          "contributor": "United States Congress, Office of Don Young",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFirst_City_Rotary%27s_Rubber_Duck_Race_2020_02.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-duck",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 311
+        "width": 768,
+        "height": 426
       },
       {
         "entryId": "hd-balloon",
@@ -3048,26 +2851,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.549,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Balloon Tytler.jpg",
-          "contributor": "James Tytler",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABalloon_Tytler.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-balloon",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 342,
-        "height": 512
+        "width": 389,
+        "height": 768
       },
       {
         "entryId": "hd-baguette",
@@ -3077,28 +2878,26 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 1,
         "tags": [
           "food"
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Baguette-246424.jpg",
-          "contributor": "cocoparisienne",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ABaguette-246424.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-baguette",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 371
+        "width": 768,
+        "height": 395
       },
       {
         "entryId": "hd-can",
@@ -3108,27 +2907,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Watering Can Flowers.jpg",
-          "contributor": "TheBrick",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AWatering_Can_Flowers.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-can",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "TheBrick, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 398
+        "width": 734,
+        "height": 768
       },
       {
         "entryId": "hd-kite",
@@ -3138,26 +2934,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.683,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Kite shop in Lucknow.jpg",
-          "contributor": "Jainrajat11 ( talk )",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AKite_shop_in_Lucknow.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-kite",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 471,
-        "height": 720
+        "width": 484,
+        "height": 768
       },
       {
         "entryId": "hd-brolly",
@@ -3167,26 +2961,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "an",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Rain on a blue umbrella.jpg",
-          "contributor": "CorraleH",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ARain_on_a_blue_umbrella.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-brolly",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 720,
-        "height": 333
+        "width": 760,
+        "height": 768
       },
       {
         "entryId": "hd-duster",
@@ -3196,27 +2988,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.4,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Sleeping feather duster.jpg",
-          "contributor": "Chris Willis",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASleeping_feather_duster.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-duster",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Chris Willis, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 442
+        "width": 264,
+        "height": 768
       },
       {
         "entryId": "hd-spoon",
@@ -3226,26 +3015,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.418,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Spoon MET 17904.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ASpoon_MET_17904.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-spoon",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 183,
-        "height": 651
+        "width": 296,
+        "height": 768
       },
       {
         "entryId": "hd-lolly",
@@ -3255,28 +3042,26 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.559,
         "normality": 0,
         "tags": [
           "food"
         ],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Strawberry and Vanilla Flavored Lollipop on a Napkin.jpg",
-          "contributor": "Brassluff",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AStrawberry_and_Vanilla_Flavored_Lollipop_on_a_Napkin.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-lolly",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 500
+        "width": 396,
+        "height": 768
       },
       {
         "entryId": "hd-brush",
@@ -3286,26 +3071,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.43,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Toothbrush 20050716 004.jpg",
-          "contributor": "Jonas Bergsten",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AToothbrush_20050716_004.jpg",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-brush",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 565,
-        "height": 216
+        "width": 305,
+        "height": 768
       },
       {
         "entryId": "hd-racket",
@@ -3315,26 +3098,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.59,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Table Tennis Racket.jpg",
-          "contributor": "Erlkönig1732",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ATable_Tennis_Racket.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-racket",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 399,
-        "height": 512
+        "width": 418,
+        "height": 768
       },
       {
         "entryId": "hd-book",
@@ -3344,26 +3125,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.725,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Cigarette smuggling with a book.JPG",
-          "contributor": "High Contrast",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ACigarette_smuggling_with_a_book.JPG",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-book",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 368
+        "width": 514,
+        "height": 768
       },
       {
         "entryId": "hd-flower",
@@ -3373,27 +3152,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.591,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Flowers in snow 2022 G4.jpg",
-          "contributor": "George Chernilevsky",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AFlowers_in_snow_2022_G4.jpg",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-flower",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "George Chernilevsky, CC BY 4.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 720,
-        "height": 480
+        "width": 419,
+        "height": 768
       },
       {
         "entryId": "hd-lantern",
@@ -3403,26 +3179,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.519,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Lantern at Sinheungsa.jpg",
-          "contributor": "Bernard Gagnon",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3ALantern_at_Sinheungsa.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-lantern",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 292,
-        "height": 512
+        "width": 368,
+        "height": 768
       },
       {
         "entryId": "hd-mug",
@@ -3432,26 +3206,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Mug MET 14825.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMug_MET_14825.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-mug",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 512
+        "width": 749,
+        "height": 768
       },
       {
         "entryId": "hd-maraca",
@@ -3461,26 +3233,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.471,
         "normality": 0,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Maraca chamánica piaroa (uso ceremonial).jpg",
-          "contributor": "Maria Gabriela Yejo",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AMaraca_cham%C3%A1nica_piaroa_%28uso_ceremonial%29.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-maraca",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 236
+        "width": 334,
+        "height": 768
       },
       {
         "entryId": "hd-scope",
@@ -3490,27 +3260,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Antique brass telescope (30037438655).jpg",
-          "contributor": "Thomas Quine",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AAntique_brass_telescope_%2830037438655%29.jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-scope",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
-          "attributionRequired": true,
-          "attributionText": "Thomas Quine, CC BY 2.0. Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original.",
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "attributionRequired": false,
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 590,
-        "height": 297
+        "width": 768,
+        "height": 288
       },
       {
         "entryId": "hd-pillow",
@@ -3520,26 +3287,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.9,
         "normality": 2,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Pillow MET DP275204.jpg",
-          "contributor": "Wikimedia Commons contributor",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3APillow_MET_DP275204.jpg",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "licenseType": "cc0",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-pillow",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 512,
-        "height": 325
+        "width": 768,
+        "height": 574
       },
       {
         "entryId": "hd-broom",
@@ -3549,26 +3314,24 @@ export const MASHUP_LAYER_MANIFESTS = [
         "article": "a",
         "grip": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.45
         },
-        "scale": 0.42,
+        "scale": 0.477,
         "normality": 1,
         "tags": [],
         "incompatibleTags": [],
         "source": {
-          "provider": "wikimedia",
-          "providerId": "Golden Broom (1917).png",
-          "contributor": "L. S. Sutcliffe",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3AGolden_Broom_%281917%29.png",
-          "license": "Public domain",
-          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "licenseType": "public-domain",
+          "provider": "pof-original",
+          "providerId": "pof-art-hd-broom",
+          "contributor": "Pants on Fire",
+          "license": "POF original artwork",
+          "licenseType": "pof-original",
           "subjectRights": "none",
           "attributionRequired": false,
-          "rightsNotes": "Background removed locally with rembg and resized from a Wikimedia thumbnail. Modified from the original."
+          "rightsNotes": "Original bold cartoon drawn for Pants on Fire. No photo and no background to remove."
         },
-        "width": 574,
-        "height": 469
+        "width": 338,
+        "height": 768
       }
     ]
   }

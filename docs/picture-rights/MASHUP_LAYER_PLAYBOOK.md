@@ -8,7 +8,7 @@ The launch pack `mashup-core-v1` is 96 image layers plus 6 code tints.
 
 | Slot | Count | Sourcing |
 |---|---|---|
-| Subject | 30 | Free cut-outs (CC0, public domain, CC BY, Pixabay, Pexels, NASA, Smithsonian CC0) or POF-original SVG. The launch pack is POF-original so every layer shares one flat style. |
+| Subject | 30 | Free cut-outs (CC0, public domain, CC BY, Pixabay, Pexels, NASA, Smithsonian CC0) or POF-original SVG. The launch pack is POF-original bold-outlined cartoons, one distinct character per subject. |
 | Container | 20 | About half were planned as POF-original SVG with a separate front rim. The launch pack is all POF-original, each with a matching front rim. |
 | Headwear | 20 | POF-original or free cut-outs. Launch pack: POF-original. |
 | Held | 20 | POF-original or free cut-outs. Launch pack: POF-original. |

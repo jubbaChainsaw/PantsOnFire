@@ -23,6 +23,15 @@ test('licences: free or POF-original only, no CC BY-SA, no people', () => {
   }
 });
 
+test('every launch layer is POF-original illustrated art', () => {
+  assert.ok(pack.entries.length >= 102);
+  for (const entry of pack.entries) {
+    assert.equal(entry.source.licenseType, 'pof-original', entry.entryId);
+    assert.equal(entry.source.provider, 'pof-original', entry.entryId);
+    assert.equal(entry.source.attributionRequired, false, entry.entryId);
+  }
+});
+
 test('the round switches on and survives 12-player lobbies', () => {
   const pool = buildLayerPool(MASHUP_LAYER_MANIFESTS);
   assert.equal(isBoxOnFireAvailable(pool), true);
