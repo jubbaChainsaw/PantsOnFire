@@ -168,38 +168,38 @@
       "groupId": "sports",
       "groupName": "Sports",
       "hint": "Picture Prompt • Sports 5",
-      "main": "Baseball Bat",
+      "main": "Wiffle Bat",
       "imposter": "Cricket Bat",
       "mainMediaFile": "sports-05-main.jpg",
       "imposterMediaFile": "sports-05-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "sourceMain": {
         "provider": "wikimedia",
-        "providerId": "File:Fourbats.jpg",
-        "contributor": "The original uploader was Anetode at English Wikipedia .",
+        "providerId": "File:Wiffle bat and ball.jpg",
+        "contributor": "No machine-readable author provided. Rmrfstar assumed (based on copyright claims).",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Fourbats.jpg",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Wiffle_bat_and_ball.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
         "licenseType": "cc-by",
         "attributionRequired": true,
-        "attributionText": "Fourbats by The original uploader was Anetode at English Wikipedia ., CC BY 2.0. Resized from 1328px to 1280px width for in-game clue display.",
+        "attributionText": "Wiffle bat and ball.jpg by No machine-readable author provided. Rmrfstar assumed (based on copyright claims)., CC BY 2.5. Resized from 1024px to 1024px width for in-game clue display.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1328px wide. Output 1280x JPEG, 284094 bytes."
+        "rightsNotes": "Original 1024x1536. Output 1024px JPEG, 384139 bytes."
       },
       "sourceImposter": {
         "provider": "wikimedia",
-        "providerId": "File:Cricket kit at Walker Cricket Ground, Southgate, London, England 01.jpg",
-        "contributor": "Acabashi",
+        "providerId": "File:Cricket Bats.jpg",
+        "contributor": "DigitalMahesh95",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cricket_kit_at_Walker_Cricket_Ground,_Southgate,_London,_England_01.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cricket_Bats.jpg",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "licenseType": "cc-by-sa",
         "attributionRequired": true,
-        "attributionText": "Cricket kit at Walker Cricket Ground, Southgate, London, England 01 by Acabashi, CC BY-SA 4.0. Resized from 1920px to 1280px width for in-game clue display.",
+        "attributionText": "Cricket Bats.jpg by DigitalMahesh95, CC BY-SA 4.0. Resized from 960px to 960px width for in-game clue display.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1920px wide. Output 1280x JPEG, 408103 bytes."
+        "rightsNotes": "Original 960x960. Output 960px JPEG, 239064 bytes."
       }
     },
     {
@@ -1002,9 +1002,9 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "licenseType": "cc0",
         "attributionRequired": false,
-        "attributionText": "Esselte oscilloscope.jpg by Unnerving duck, CC0. Resized from 1920px to 1280px width for in-game clue display. Cropped to the CRT screen so the maker name and control panel are not in frame.",
+        "attributionText": "Esselte oscilloscope.jpg by Unnerving duck, CC0. Resized and cropped to 883px width for in-game clue display.",
         "subjectRights": "none",
-        "rightsNotes": "Original 4185x2340. Output 1280px JPEG, 119086 bytes. Cropped to the CRT screen so the maker name and control panel are not in frame."
+        "rightsNotes": "Shipped crop 883x1031, 69358 bytes. Cropped to the CRT screen so the maker name and control panel are not in frame. Output 883x1031 JPEG, 69358 bytes."
       },
       "sourceImposter": {
         "provider": "wikimedia",
@@ -1016,9 +1016,9 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "licenseType": "cc0",
         "attributionRequired": false,
-        "attributionText": "Triangular wave and square wave on oscilloscope screen.jpg by User:Xato, CC0. Resized from 1498px to 1280px width for in-game clue display. Cropped to remove a bezel trademark.",
+        "attributionText": "Triangular wave and square wave on oscilloscope screen.jpg by User:Xato, CC0. Resized and cropped to 1280px width for in-game clue display.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1498x1382. Output 1280px JPEG, 121027 bytes. Cropped to remove a bezel trademark."
+        "rightsNotes": "Shipped crop 1280x1051, 121027 bytes. Cropped to remove a bezel trademark. Output 1280x1051 JPEG, 121027 bytes."
       }
     },
     {
@@ -1221,24 +1221,24 @@
       "groupId": "theatre",
       "groupName": "Theatre",
       "hint": "Picture Prompt • Theatre 2",
-      "main": "Theatre Auditorium",
+      "main": "Empty Stage Hall",
       "imposter": "Ancient Odeon",
       "mainMediaFile": "theatre-02-main.jpg",
       "imposterMediaFile": "theatre-02-imposter.jpg",
       "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
       "sourceMain": {
         "provider": "wikimedia",
-        "providerId": "File:The theatre stage and auditorium of the Peacock Performing Arts Center in Hayesville, North Carolina 03.jpg",
-        "contributor": "Harrison Keely",
+        "providerId": "File:University Chapel, Ohio State University - DPLA - d8afd67e8cb2e41d71c45ce114653e3a.jpg",
+        "contributor": "Wikimedia Commons",
         "contributorProfile": "",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_theatre_stage_and_auditorium_of_the_Peacock_Performing_Arts_Center_in_Hayesville,_North_Carolina_03.jpg",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "licenseType": "cc-by",
-        "attributionRequired": true,
-        "attributionText": "The theatre stage and auditorium of the Peacock Performing Arts Center in Hayesville, North Carolina 03 by Harrison Keely, CC BY 4.0. Resized from 1920px to 1280px width for in-game clue display.",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:University_Chapel,_Ohio_State_University_-_DPLA_-_d8afd67e8cb2e41d71c45ce114653e3a.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "licenseType": "public-domain",
+        "attributionRequired": false,
+        "attributionText": "University Chapel, Ohio State University - DPLA - d8afd67e8cb2e41d71c45ce114653e3a.jpg by Wikimedia Commons, Public domain. Resized from 1920px to 1280px width for in-game clue display.",
         "subjectRights": "none",
-        "rightsNotes": "Original 1920px wide. Output 1280x JPEG, 229751 bytes."
+        "rightsNotes": "Original 4048x2581. Output 1280px JPEG, 309146 bytes."
       },
       "sourceImposter": {
         "provider": "wikimedia",
