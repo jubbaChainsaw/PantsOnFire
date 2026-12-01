@@ -16147,14 +16147,14 @@ export const PICTURE_DLC_MANIFESTS = [
         "sourceMain": {
           "provider": "wikimedia",
           "providerId": "File:The Importance of Being Earnest Playbill 1895.jpg",
-          "contributor": "Unknown author Unknown author",
+          "contributor": "Unknown author",
           "contributorProfile": "",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The%20Importance%20of%20Being%20Earnest%20Playbill%201895.jpg",
           "license": "CC0",
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "licenseType": "cc0",
           "attributionRequired": false,
-          "attributionText": "The Importance of Being Earnest Playbill 1895 by Unknown author Unknown author, CC0 Resized to 1280px width for in-game clue display",
+          "attributionText": "The Importance of Being Earnest Playbill 1895 by Unknown author, CC0 Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
           "rightsNotes": ""
         },
@@ -16232,7 +16232,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "HK WC 灣仔 Wan Chai 香港演藝學院 HKAPA 開放日 Open Day 芭蕾舞 ballet 舞鞋 dance shoes Sunday March 2023 Px3 04 by BotRhogsum Fai, CC BY-SA 4.0 Resized to 1280px width for in-game clue display",
+          "attributionText": "HK WC 灣仔 Wan Chai 香港演藝學院 HKAPA 開放日 Open Day 芭蕾舞 ballet 舞鞋 dance shoes Sunday March 2023 Px3 04 by BotRhogsum Fai, CC BY-SA 4.0 Cropped to the shoe racks, leaving out the camera clock. Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
           "rightsNotes": ""
         },
@@ -16646,24 +16646,24 @@ export const PICTURE_DLC_MANIFESTS = [
         "groupId": "girl-bands-vs-boy-bands",
         "groupName": "Bands",
         "hint": "Picture Prompt • Bands 1",
-        "main": "Cream Bass",
+        "main": "Bass Bridge",
         "imposter": "Sunburst Body",
         "mainMediaFile": "bands-01-main.jpg",
         "imposterMediaFile": "bands-01-imposter.jpg",
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
           "provider": "wikimedia",
-          "providerId": "File:Body of Sandberg Electra Bass Guitar.jpg",
-          "contributor": "Elmschrat",
+          "providerId": "File:Bass Guitar body.jpg",
+          "contributor": "Takkk",
           "contributorProfile": "",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Body%20of%20Sandberg%20Electra%20Bass%20Guitar.jpg",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bass_Guitar_body.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Body of Sandberg Electra Bass Guitar by Elmschrat, CC BY-SA 4.0 Resized to 1280px width for in-game clue display",
+          "attributionText": "Bass Guitar body by Takkk, CC BY-SA 3.0 Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
-          "rightsNotes": ""
+          "rightsNotes": "Replaced the named bass so the credit and the photo stay on an unmarked bridge."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -16714,7 +16714,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "licenseType": "cc0",
           "attributionRequired": false,
-          "attributionText": "Hagström Partner 1979 by Pellesvensson, CC0 Cropped to the guitar body, leaving out the headstock logo. Resized to 1050px width for in-game clue display",
+          "attributionText": "Red electric guitar body by Pellesvensson, CC0 Cropped to the body, leaving out the headstock. Resized to 1050px width for in-game clue display",
           "subjectRights": "none",
           "rightsNotes": ""
         }
@@ -16909,7 +16909,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
           "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Drumhead Coated on Tom Drum 01 by Edrocked, CC BY-SA 4.0 Cropped to the wooden drum shell, leaving out the drumhead logo. Resized to 1613px width for in-game clue display",
+          "attributionText": "Drumhead Coated on Tom Drum 01 by Edrocked, CC BY-SA 4.0 Cropped to the wooden drum shell, leaving out the printed drumhead mark. Resized to 1613px width for in-game clue display",
           "subjectRights": "none",
           "rightsNotes": ""
         }
@@ -17106,7 +17106,7 @@ export const PICTURE_DLC_MANIFESTS = [
           "attributionRequired": true,
           "attributionText": "12-inch silicon wafer by Peellden, CC BY-SA 3.0 Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
-          "rightsNotes": "Replaced the packaged Motorola chip so the clue is an unbranded wafer of dies."
+          "rightsNotes": "Replaced a packaged chip that carried a manufacturer mark so the clue is an unbranded wafer of dies."
         }
       },
       {
@@ -17238,17 +17238,17 @@ export const PICTURE_DLC_MANIFESTS = [
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
           "provider": "wikimedia",
-          "providerId": "File:Albion Bayeux Medieval Sword 8 (6092236851).jpg",
-          "contributor": "Søren Niedziella from Denmark",
+          "providerId": "File:Cawood sword - hilt - YORYM 2007 3086.JPG",
+          "contributor": "York Museums Trust Staff",
           "contributorProfile": "",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Albion%20Bayeux%20Medieval%20Sword%208%20(6092236851).jpg",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-          "licenseType": "cc-by",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cawood_sword_-_hilt_-_YORYM_2007_3086.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseType": "cc-by-sa",
           "attributionRequired": true,
-          "attributionText": "Albion Bayeux Medieval Sword 8 (6092236851) by Søren Niedziella from Denmark, CC BY 2.0 Resized to 1280px width for in-game clue display",
+          "attributionText": "Cawood sword - hilt by York Museums Trust Staff, CC BY-SA 4.0 Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
-          "rightsNotes": ""
+          "rightsNotes": "Museum hilt. Replaced the named production sword."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -17277,17 +17277,17 @@ export const PICTURE_DLC_MANIFESTS = [
         "previewLabel": "Describe this photo clearly without saying the exact prompt text.",
         "sourceMain": {
           "provider": "wikimedia",
-          "providerId": "File:Cherry MX Blue Switches.jpg",
-          "contributor": "Cherrymxblue",
+          "providerId": "File:Fame Cyrillic - blue Aruz key switch.JPG",
+          "contributor": "snuci",
           "contributorProfile": "",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cherry%20MX%20Blue%20Switches.jpg",
-          "license": "CC BY-SA 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-          "licenseType": "cc-by-sa",
-          "attributionRequired": true,
-          "attributionText": "Cherry MX Blue Switches by Cherrymxblue, CC BY-SA 3.0 Resized to 1280px width for in-game clue display",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Fame_Cyrillic_-_blue_Aruz_key_switch.JPG",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licenseType": "public-domain",
+          "attributionRequired": false,
+          "attributionText": "Blue key switch by snuci, Public domain Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
-          "rightsNotes": ""
+          "rightsNotes": "Public-domain close-up of one blue stem. The Commons filename names the switch family; the photo does not."
         },
         "sourceImposter": {
           "provider": "wikimedia",
@@ -17356,14 +17356,14 @@ export const PICTURE_DLC_MANIFESTS = [
         "sourceMain": {
           "provider": "wikimedia",
           "providerId": "File:CSIRO ScienceImage 2042 A row of computer servers in a server rack.jpg",
-          "contributor": ", CSIRO",
+          "contributor": "CSIRO",
           "contributorProfile": "",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:CSIRO%20ScienceImage%202042%20A%20row%20of%20computer%20servers%20in%20a%20server%20rack.jpg",
           "license": "CC BY 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
           "licenseType": "cc-by",
           "attributionRequired": true,
-          "attributionText": "CSIRO ScienceImage 2042 A row of computer servers in a server rack by , CSIRO, CC BY 3.0 Resized to 1280px width for in-game clue display",
+          "attributionText": "CSIRO ScienceImage 2042 A row of computer servers in a server rack by CSIRO, CC BY 3.0 Resized to 1280px width for in-game clue display",
           "subjectRights": "none",
           "rightsNotes": ""
         },

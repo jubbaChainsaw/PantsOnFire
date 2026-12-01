@@ -750,7 +750,7 @@ const WAVE_10_PRIOR_PACK_IDS = [
 
 const WAVE_10_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
 
-const WAVE_10_BLOCKED_TITLE = /\b(hamilton|wicked|phantom|lion king|eurovision|\bebu\b|fender|gibson|marshall|meinl|hagstr[oö]m|rubik'?s?|nintendo|pok[eé]mon|star wars|marvel|harry potter|warhammer|dungeons\s*(?:&|and)\s*dragons|logo)\b/i;
+const WAVE_10_BLOCKED_TITLE = /\b(hamilton|wicked|phantom|lion king|eurovision|\bebu\b|fender|gibson|marshall|meinl|hagstr[oö]m|sandberg|cherry\s*mx|albion|motorola|rubik'?s?|nintendo|pok[eé]mon|star wars|marvel|harry potter|warhammer|dungeons\s*(?:&|and)\s*dragons|logo)\b/i;
 
 const WAVE_09_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
 
@@ -917,6 +917,14 @@ test('wave-10 musicals eurovision bands and nerd culture is shipped with ten pai
         title,
         WAVE_10_BLOCKED_TITLE,
         `${entry.entryId} title must stay free of show marks, event brands, hardware logos, and franchise names: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const credit = `${entry[key]?.attributionText || ''} ${entry[key]?.rightsNotes || ''}`;
+      assert.doesNotMatch(
+        credit,
+        WAVE_10_BLOCKED_TITLE,
+        `${entry.entryId} ${key} credit must stay free of show marks and hardware brands: ${credit}`,
       );
     }
     for (const key of ['sourceMain', 'sourceImposter']) {
