@@ -663,18 +663,31 @@ async function findRemoteImageAcrossProviders({
 }
 
 async function downloadBinary(url) {
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': IMPORT_USER_AGENT,
-      Accept: 'image/avif,image/webp,image/apng,image/*,*/*',
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to download ${url}: HTTP ${response.status}`);
+  const maxAttempts = 6;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': IMPORT_USER_AGENT,
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*',
+      },
+    });
+    if (response.ok) {
+      const buffer = Buffer.from(await response.arrayBuffer());
+      const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      return { buffer, contentType };
+    }
+    const retryable = response.status === 429 || response.status >= 500;
+    if (!retryable || attempt === maxAttempts) {
+      throw new Error(`Failed to download ${url}: HTTP ${response.status}`);
+    }
+    const retryAfterMs = parseRetryAfterMs(response);
+    const waitMs = Math.max(retryAfterMs, 1500 * 2 ** (attempt - 1));
+    console.warn(
+      `[importPicturePackFromRoyaltyFree] Download throttled (${response.status}). Retrying in ${Math.round(waitMs / 1000)}s (attempt ${attempt}/${maxAttempts}).`
+    );
+    await delay(waitMs);
   }
-  const buffer = Buffer.from(await response.arrayBuffer());
-  const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-  return { buffer, contentType };
+  throw new Error(`Failed to download ${url}`);
 }
 
 function manualRemote(entry, role) {
@@ -872,11 +885,13 @@ async function main() {
 
     if (!options.dryRun) {
       const mainAsset = await downloadBinary(mainRemote.downloadUrl);
+      await delay(400);
       const mainExt = detectExtension(mainRemote.downloadUrl, mainAsset.contentType);
       mainMediaFile = `${toSafeFilename(entry.entryId)}-main${mainExt}`;
       fs.writeFileSync(path.join(imagesDir, mainMediaFile), mainAsset.buffer);
 
       const imposterAsset = await downloadBinary(imposterRemote.downloadUrl);
+      await delay(400);
       const imposterExt = detectExtension(imposterRemote.downloadUrl, imposterAsset.contentType);
       imposterMediaFile = `${toSafeFilename(entry.entryId)}-imposter${imposterExt}`;
       fs.writeFileSync(path.join(imagesDir, imposterMediaFile), imposterAsset.buffer);

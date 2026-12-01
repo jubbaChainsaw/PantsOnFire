@@ -78,7 +78,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-07-sports-music-tech-theatre-v1',
     label: 'Sports, Music, Tech, Theatre',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'sports', minPairs: 10, clueTypes: 'venues, balls, empty pitches, generic kit — no living player likeness, no league logos as the subject' },
       { id: 'music', minPairs: 10, clueTypes: 'instruments, empty venues, vinyl typography you created — no real album covers, no living performers' },

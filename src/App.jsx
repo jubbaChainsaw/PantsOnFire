@@ -7576,14 +7576,14 @@ function SettingsScreen({
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 transition hover:border-emerald-300/40 hover:bg-black/30"
+                    className="min-w-0 rounded-xl border border-white/10 bg-black/20 px-4 py-3 transition hover:border-emerald-300/40 hover:bg-black/30"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <div className="font-semibold text-emerald-100">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-emerald-100 break-words">
                           {item.name}
                         </div>
-                        <div className="text-xs text-white/60 mt-1">
+                        <div className="text-xs text-white/60 mt-1 break-words">
                           {item.blurb}
                         </div>
                       </div>
