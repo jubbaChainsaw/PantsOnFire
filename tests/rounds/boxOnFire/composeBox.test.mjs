@@ -22,21 +22,43 @@ test('clash and fit helpers', () => {
   assert.equal(containerFits({ holds: ['small', 'large'] }, { sizeClass: 'large' }), true);
 });
 
-test('composeBox is deterministic and always has at least one extra', () => {
+function contentSlots(combo) {
+  return ['subject', 'companion', 'container', 'headwear', 'held'].filter((slot) => combo[slot]);
+}
+
+test('composeBox is deterministic and always uses one 3-element recipe', () => {
+  const seen = new Set();
   for (let seed = 1; seed <= 500; seed += 1) {
     const a = composeBox({ pool, rng: createSeededRng(seed) });
     const b = composeBox({ pool, rng: createSeededRng(seed) });
     assert.deepEqual(a, b);
-    assert.ok(a.headwear || a.held, `seed ${seed} has no extra`);
+    assert.equal(contentSlots(a).length, 3, `seed ${seed} has ${contentSlots(a).join('+')}`);
     assert.equal(comboHasClash(a), false, `seed ${seed} clashes`);
+    assert.equal(a.tint, null);
+    const bothAccessories = Boolean(a.headwear && a.held);
+    const paired = Boolean(a.companion);
+    if (bothAccessories) assert.equal(a.container, null);
+    if (paired) assert.equal(bothAccessories, false);
+    if (paired) assert.notEqual(a.subject.entryId, a.companion.entryId);
+    seen.add([
+      a.container ? 'container' : '',
+      a.companion ? 'companion' : '',
+      a.headwear ? 'headwear' : '',
+      a.held ? 'held' : '',
+    ].filter(Boolean).join('+'));
   }
+  assert.ok(seen.has('container+headwear'), [...seen].join(' | '));
+  assert.ok(seen.has('container+held'), [...seen].join(' | '));
+  assert.ok(seen.has('headwear+held'), [...seen].join(' | '));
+  assert.ok(seen.has('container+companion'), [...seen].join(' | '));
+  assert.ok(seen.has('companion+held'), [...seen].join(' | '));
 });
 
 test('animals never land in the hot container across 10,000 draws', () => {
   const rng = createSeededRng(99);
   for (let i = 0; i < 10000; i += 1) {
     const combo = composeBox({ pool, rng });
-    if (combo.subject.tags.includes('animal')) assert.notEqual(combo.container.entryId, 'ct-fx-01');
+    if (combo.subject.tags.includes('animal') && combo.container) assert.notEqual(combo.container.entryId, 'ct-fx-01');
   }
 });
 
@@ -46,17 +68,18 @@ test('usedSubjectIds are avoided while fresh subjects remain', () => {
   assert.equal(combo.subject.entryId, 'sb-fx-14');
 });
 
-test('tint and extras rates are roughly as specified', () => {
+test('tints are not applied to Noto boxes, and no box stacks a container with both accessories', () => {
   const rng = createSeededRng(2026);
-  let tinted = 0; let both = 0;
+  let tinted = 0;
+  let stacked = 0;
   const n = 4000;
   for (let i = 0; i < n; i += 1) {
     const combo = composeBox({ pool, rng });
     if (combo.tint) tinted += 1;
-    if (combo.headwear && combo.held) both += 1;
+    if (combo.container && combo.headwear && combo.held) stacked += 1;
   }
-  assert.ok(Math.abs(tinted / n - 0.35) < 0.04, `tint rate ${tinted / n}`);
-  assert.ok(Math.abs(both / n - 0.49) < 0.05, `both-extras rate ${both / n}`);
+  assert.equal(tinted, 0);
+  assert.equal(stacked, 0);
 });
 
 test('toBox builds caption, ids and render data', () => {
@@ -67,7 +90,9 @@ test('toBox builds caption, ids and render data', () => {
   assert.match(box.caption, /^[A-Z].*\.$/);
   assert.equal(box.altText, box.caption);
   assert.ok(box.layerHistoryIds.every((id) => /^box-layer:[0-9a-f]{8}$/.test(id)));
-  assert.equal(box.layerHistoryIds.length, [combo.headwear, combo.held].filter(Boolean).length + 3);
+  const present = ['background', 'container', 'subject', 'companion', 'headwear', 'held'].filter((slot) => combo[slot]);
+  assert.equal(box.layerHistoryIds.length, present.length);
+  assert.equal(box.layers.companion ?? null, combo.companion?.entryId ?? null);
   assert.equal(box.render.subject.src, combo.subject.src);
   assert.deepEqual(box.render.subject.anchors, combo.subject.anchors);
   assert.equal(box.render.tintFilter, combo.tint ? combo.tint.filter : null);

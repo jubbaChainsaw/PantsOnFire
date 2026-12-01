@@ -95,7 +95,14 @@ const entries = [];
 for (const scene of scenes) {
   const [id, phrase] = scene;
   const file = `layers/${id}.jpg`;
-  const jpeg = await sharp(Buffer.from(art[id])).resize(1600, 1200).jpeg({ quality: 84 }).toBuffer();
+  const glow = scene[4];
+  const index = scenes.indexOf(scene);
+  const jpeg = await sharp(Buffer.from(wrap(`<rect width="1600" height="1200" fill="#14001f"/>
+    <g filter="url(#soft)">
+      <circle cx="${280 + (index % 4) * 320}" cy="${220 + (index % 3) * 80}" r="300" fill="${glow}" opacity="0.38"/>
+      <circle cx="${1200 - (index % 3) * 180}" cy="860" r="240" fill="#22d3ee" opacity="0.16"/>
+    </g>
+    <rect y="900" width="1600" height="300" fill="#1a0530"/>`))).resize(1600, 1200).jpeg({ quality: 84 }).toBuffer();
   writeFileSync(path.join(OUT, `${id}.jpg`), jpeg);
   const meta = await sharp(jpeg).metadata();
   entries.push({
