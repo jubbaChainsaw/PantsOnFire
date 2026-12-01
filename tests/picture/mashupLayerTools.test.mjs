@@ -25,6 +25,27 @@ test('rasteriser makes transparent PNGs; front layers match the back size', asyn
   assert.deepEqual([front.width, front.height], [back.width, back.height]);
 });
 
+test('importer accepts an SIL OFL 1.1 download and still refuses CC BY-SA', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'pof-import-ofl-'));
+  const spec = path.join(dir, 'spec.json');
+  writeFileSync(spec, JSON.stringify({
+    packId: 'x',
+    entries: [{
+      entryId: 'sb-trex',
+      downloadUrl: 'https://raw.githubusercontent.com/googlefonts/noto-emoji/main/3D/png/512/emoji_u1f996.png',
+      source: { licenseType: 'ofl-1.1' },
+    }],
+  }));
+  const ok = run('scripts/importMashupLayers.cjs', ['--spec', spec, '--out', path.join(dir, 'layers'), '--dry-run']);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /dry run OK \(1 downloads\)/);
+
+  writeFileSync(spec, JSON.stringify({ packId: 'x', entries: [{ entryId: 'hd-thing', downloadUrl: 'https://upload.wikimedia.org/x.png', source: { licenseType: 'cc-by-sa' } }] }));
+  const refused = run('scripts/importMashupLayers.cjs', ['--spec', spec, '--out', path.join(dir, 'layers'), '--dry-run']);
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /licenseType "cc-by-sa" is not allowed/);
+});
+
 test('importer refuses CC BY-SA entries and makes no files on failure', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'pof-import-'));
   const spec = path.join(dir, 'spec.json');

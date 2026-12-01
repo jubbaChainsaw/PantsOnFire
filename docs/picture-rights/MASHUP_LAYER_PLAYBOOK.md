@@ -8,14 +8,14 @@ The launch pack `mashup-core-v1` is 96 image layers plus 6 code tints.
 
 | Slot | Count | Sourcing |
 |---|---|---|
-| Subject | 30 | Free cut-outs (CC0, public domain, CC BY, Pixabay, Pexels, NASA, Smithsonian CC0) or POF-original SVG. The launch pack is POF-original bold-outlined cartoons, one distinct character per subject. |
-| Container | 20 | About half were planned as POF-original SVG with a separate front rim. The launch pack is all POF-original, each with a matching front rim. |
-| Headwear | 20 | POF-original or free cut-outs. Launch pack: POF-original. |
-| Held | 20 | POF-original or free cut-outs. Launch pack: POF-original. |
-| Background | 12 | NASA, Commons CC0/PD, Pexels, or Pixabay, with no people or signage. Launch pack: POF-original scenes, so they match the stickers. |
+| Subject | 30 | Google Noto Emoji 3D, 512px PNG, SIL Open Font License 1.1. |
+| Container | 20 | Noto Emoji 3D vessels, each with a front lip masked from the same PNG. |
+| Headwear | 20 | Noto Emoji 3D hats and head-worn objects. |
+| Held | 20 | Noto Emoji 3D props. |
+| Background | 12 | POF-original atmospheric backdrops in the dark-purple and neon palette. No photo plates. |
 | Tint | 6 | Code only (`TINTS`). No files. |
 
-Allowed `licenseType` values: `cc0`, `public-domain`, `cc-by`, `pexels`, `pixabay`, `unsplash`, `nasa`, `smithsonian-cc0`, `pof-original`.
+Allowed `licenseType` values: `cc0`, `public-domain`, `cc-by`, `pexels`, `pixabay`, `unsplash`, `nasa`, `smithsonian-cc0`, `pof-original`, `ofl-1.1`.
 
 CC BY-SA is banned for layers. A mashup is a composite, and share-alike on that composite is not worth the risk. The importer refuses `cc-by-sa` and the layer lint rejects it.
 
@@ -49,7 +49,7 @@ npm run dlc:lint-mashup-layers
 npm run dlc:sync-mashup-layers
 ```
 
-`rembg` is only for free-source cut-outs. This launch pack has none, so the import spec's `entries` array is empty and the dry run downloads nothing.
+`rembg` is only for free-source photo cut-outs. This launch pack does not use it. Foreground layers are the official Noto Emoji 3D PNGs under SIL OFL 1.1. Backgrounds are POF-original. The import spec stays empty so the importer dry run downloads nothing.
 
 ## 7. One pack per PR
 

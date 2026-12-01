@@ -67,6 +67,40 @@ test('ESM and CJS builders return one credit for a mashup entry.source', () => {
   assert.equal(esmCredits[0].blurb, 'Box on Fire core layers • CC BY 4.0');
 });
 
+test('SIL OFL 1.1 Noto layers collapse to one Settings credit with the copyright notice', () => {
+  const noto = mashupSource({
+    provider: 'noto-emoji',
+    providerId: 'emoji_u1f996',
+    contributor: 'Google LLC',
+    sourcePageUrl: 'https://github.com/googlefonts/noto-emoji',
+    license: 'SIL Open Font License 1.1',
+    licenseUrl: 'https://openfontlicense.org/open-font-license-official-text/',
+    licenseType: 'ofl-1.1',
+    attributionRequired: true,
+    attributionText: 'emoji_u1f996.png',
+    subjectRights: 'none',
+  });
+  const manifests = [mashupManifest({
+    entries: [
+      { entryId: 'sb-trex', slot: 'subject', noun: 'T-rex', source: noto },
+      { entryId: 'sb-unicorn', slot: 'subject', noun: 'unicorn', source: { ...noto, providerId: 'emoji_u1f984' } },
+    ],
+  })];
+
+  const esmCredits = buildRequiredPictureCredits(manifests);
+  const cjsCredits = buildRequiredPictureCreditsCjs(manifests);
+  assert.deepEqual(esmCredits, cjsCredits);
+  assert.equal(esmCredits.length, 1);
+  assert.match(esmCredits[0].name, /Copyright 2013 Google LLC/);
+  assert.match(esmCredits[0].name, /SIL Open Font License, Version 1\.1/);
+  assert.match(esmCredits[0].blurb, /SIL Open Font License 1\.1/);
+  assert.equal(esmCredits[0].url, 'https://github.com/googlefonts/noto-emoji');
+
+  const items = buildSettingsCreditItems(manifests, []);
+  assert.equal(items.length, 1);
+  assert.match(items[0].name, /Noto Emoji 3D by Google LLC/);
+});
+
 test('a disabled mashup pack returns []', () => {
   const manifests = [mashupManifest({ enabled: false })];
   assert.deepEqual(buildRequiredPictureCredits(manifests), []);

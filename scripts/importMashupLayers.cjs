@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ALLOWED = ['cc0', 'public-domain', 'cc-by', 'pexels', 'pixabay', 'unsplash', 'nasa', 'smithsonian-cc0'];
+const ALLOWED = ['cc0', 'public-domain', 'cc-by', 'pexels', 'pixabay', 'unsplash', 'nasa', 'smithsonian-cc0', 'ofl-1.1'];
 const USER_AGENT = 'PantsOnFireLayerImporter/1.0 (contact: repo owner)';
 
 const arg = (name, fallback) => {

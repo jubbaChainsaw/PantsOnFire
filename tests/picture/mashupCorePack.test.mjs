@@ -15,20 +15,29 @@ test('mashup-core-v1 ships 96 image layers in the planned slot counts', () => {
   assert.ok(pack.entries.every((e) => Number.isInteger(e.width) && Number.isInteger(e.height)));
 });
 
-test('licences: free or POF-original only, no CC BY-SA, no people', () => {
-  const allowed = new Set(['cc0', 'public-domain', 'cc-by', 'pexels', 'pixabay', 'unsplash', 'nasa', 'smithsonian-cc0', 'pof-original']);
+test('licences: Noto OFL or POF-original only, no CC BY-SA, no people', () => {
+  const allowed = new Set(['ofl-1.1', 'pof-original']);
   for (const entry of pack.entries) {
     assert.ok(allowed.has(entry.source.licenseType), `${entry.entryId}: ${entry.source.licenseType}`);
+    assert.notEqual(entry.source.licenseType, 'cc-by-sa', entry.entryId);
     assert.equal(entry.source.subjectRights, 'none');
   }
 });
 
-test('every launch layer is POF-original illustrated art', () => {
+test('foreground layers are Noto Emoji 3D and backgrounds stay POF-original', () => {
   assert.ok(pack.entries.length >= 102);
   for (const entry of pack.entries) {
-    assert.equal(entry.source.licenseType, 'pof-original', entry.entryId);
-    assert.equal(entry.source.provider, 'pof-original', entry.entryId);
-    assert.equal(entry.source.attributionRequired, false, entry.entryId);
+    if (entry.slot === 'background') {
+      assert.equal(entry.source.licenseType, 'pof-original', entry.entryId);
+      assert.equal(entry.source.provider, 'pof-original', entry.entryId);
+      assert.equal(entry.source.attributionRequired, false, entry.entryId);
+    } else {
+      assert.equal(entry.source.licenseType, 'ofl-1.1', entry.entryId);
+      assert.equal(entry.source.provider, 'noto-emoji', entry.entryId);
+      assert.equal(entry.source.contributor, 'Google LLC', entry.entryId);
+      assert.equal(entry.source.attributionRequired, true, entry.entryId);
+      assert.match(entry.file, /emoji_u[0-9a-f_]+\.png$/, entry.entryId);
+    }
   }
 });
 

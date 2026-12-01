@@ -1,3 +1,20 @@
+const NOTO_OFL_NOTICE = 'Noto Emoji 3D by Google LLC. Copyright 2013 Google LLC. Licensed under the SIL Open Font License, Version 1.1.';
+
+function creditFields(source) {
+  if (source.licenseType === 'ofl-1.1') {
+    return {
+      name: NOTO_OFL_NOTICE,
+      license: 'SIL Open Font License 1.1',
+      url: source.sourcePageUrl || 'https://github.com/googlefonts/noto-emoji',
+    };
+  }
+  return {
+    name: String(source.attributionText).trim(),
+    license: source.license,
+    url: source.sourcePageUrl || source.licenseUrl || '',
+  };
+}
+
 export function buildRequiredPictureCredits(manifests) {
   const credits = [];
   const seen = new Set();
@@ -9,18 +26,17 @@ export function buildRequiredPictureCredits(manifests) {
       for (const key of ['sourceMain', 'sourceImposter', 'source']) {
         const source = entry?.[key];
         if (!source || source.attributionRequired !== true) continue;
-        if (!source.attributionText || !String(source.attributionText).trim()) continue;
+        if (source.licenseType !== 'ofl-1.1' && (!source.attributionText || !String(source.attributionText).trim())) continue;
 
-        const name = String(source.attributionText).trim();
-        const url = source.sourcePageUrl || source.licenseUrl || '';
-        const dedupeKey = `${name}|${url}`;
+        const fields = creditFields(source);
+        const dedupeKey = `${fields.name}|${fields.url}`;
         if (seen.has(dedupeKey)) continue;
         seen.add(dedupeKey);
 
         credits.push({
-          name,
-          blurb: `${manifest.label} • ${source.license}`,
-          url,
+          name: fields.name,
+          blurb: `${manifest.label} • ${fields.license}`,
+          url: fields.url,
         });
       }
     }
