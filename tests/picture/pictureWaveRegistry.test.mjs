@@ -629,6 +629,115 @@ test('wave-07 sports music tech and theatre is shipped with ten pairs in each ca
   }
 });
 
+const WAVE_08_PRIOR_PACK_IDS = [
+  ...WAVE_07_PRIOR_PACK_IDS,
+  'wave-07-sports-music-tech-theatre-v1',
+];
+
+const WAVE_08_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+
+const WAVE_08_BLOCKED_TITLE = /\b(lego|barbie|hot\s?wheels|disney|pok[eé]mon|funko|nintendo|playstation|xbox|sega|atari|netflix|hulu|hbo|bbc|nbc|oscar|gopro|mario|pikachu|poster|logo)\b/i;
+
+test('wave-08 movies tv games and toys is shipped with ten pairs in each category', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-08');
+  assert.ok(wave, 'wave-08 must be registered');
+  assert.equal(wave.packId, 'wave-08-movies-tv-games-toys-v1');
+  assert.equal(wave.label, 'Movies, TV, Games, Toys');
+  assert.equal(wave.minPairs, 40);
+  assert.equal(wave.shipped, true, 'wave-08 must be shipped');
+
+  const movies = wave.categories.find((category) => category.id === 'movies');
+  const tv = wave.categories.find((category) => category.id === 'tv');
+  const games = wave.categories.find((category) => category.id === 'games');
+  const toys = wave.categories.find((category) => category.id === 'toys');
+  assert.equal(movies?.minPairs, 10);
+  assert.equal(tv?.minPairs, 10);
+  assert.equal(games?.minPairs, 10);
+  assert.equal(toys?.minPairs, 10);
+  assert.match(movies?.clueTypes || '', /no poster art/i);
+  assert.match(tv?.clueTypes || '', /no show stills/i);
+  assert.match(games?.clueTypes || '', /no box art/i);
+  assert.match(toys?.clueTypes || '', /no LEGO/i);
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-08: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 40, 'wave-08 must ship exactly 40 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-08 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_08_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of posters, show stills, box art, and brand marks: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const source = entry[key];
+      assert.ok(
+        WAVE_08_FREE_LICENSES.has(source?.licenseType),
+        `${entry.entryId} ${key} licenseType ${source?.licenseType} is not a free license`,
+      );
+      assert.equal(
+        source?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object clue with subjectRights none`,
+      );
+      assert.notEqual(source?.subjectRights, 'living-person');
+      assert.notEqual(source?.subjectRights, 'estate-controlled');
+      assert.notEqual(source?.subjectRights, 'editorial');
+      assert.equal(typeof source?.attributionRequired, 'boolean', `${entry.entryId} ${key} attributionRequired`);
+      assert.ok(source?.attributionText, `${entry.entryId} ${key} attributionText`);
+      assert.ok(source?.sourcePageUrl, `${entry.entryId} ${key} sourcePageUrl`);
+      assert.ok(source?.licenseUrl, `${entry.entryId} ${key} licenseUrl`);
+    }
+  }
+  assert.equal(counts.get('movies'), 10, 'wave-08 movies must ship exactly 10 pairs');
+  assert.equal(counts.get('tv'), 10, 'wave-08 tv must ship exactly 10 pairs');
+  assert.equal(counts.get('games'), 10, 'wave-08 games must ship exactly 10 pairs');
+  assert.equal(counts.get('toys'), 10, 'wave-08 toys must ship exactly 10 pairs');
+
+  const priorTitles = new Set(
+    WAVE_08_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-08 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 

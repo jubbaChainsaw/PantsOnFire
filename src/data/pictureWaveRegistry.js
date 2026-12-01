@@ -91,7 +91,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-08-movies-tv-games-toys-v1',
     label: 'Movies, TV, Games, Toys',
     minPairs: 40,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'movies', minPairs: 10, clueTypes: 'empty cinemas, popcorn, clapperboards, cameras — no poster art, no living actor stills' },
       { id: 'tv', minPairs: 10, clueTypes: 'generic living rooms and CRT or modern TVs off or showing abstract colour — no show stills' },
