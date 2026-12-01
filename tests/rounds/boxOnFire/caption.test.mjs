@@ -30,6 +30,36 @@ test('both extras join with and; manifest article an is kept', () => {
   assert.equal(buildBoxCaption(truth), 'An octopus sitting in a teacup, wearing a crown and holding a trumpet, in a car park.');
 });
 
+test('plural headwear and props are worn and held without an article', () => {
+  const truth = buildBoxTruth({
+    subject: { noun: 'raccoon', article: 'a' },
+    container: teacup,
+    headwear: { noun: 'sunglasses', article: 'a' },
+    held: { noun: 'headphones', article: 'a' },
+    background: { scenePhrase: 'on a neon stage' },
+    tint: null,
+  });
+  assert.equal(truth.headwear, 'sunglasses');
+  assert.equal(truth.held, 'headphones');
+  assert.equal(
+    buildBoxCaption(truth),
+    'A raccoon sitting in a teacup, wearing sunglasses and holding headphones, on a neon stage.',
+  );
+  for (const noun of ['goggles', 'eyeglasses']) {
+    const plural = buildBoxTruth({
+      subject: { noun: 'robot', article: 'a' },
+      container: teacup,
+      headwear: { noun, article: 'a' },
+      held: null,
+      background: { scenePhrase: 'at desert dusk' },
+      tint: null,
+    });
+    assert.equal(plural.headwear, noun, noun);
+    assert.equal(buildBoxCaption(plural).includes(`a ${noun}`), false, noun);
+    assert.equal(buildBoxCaption(plural).includes(`wearing ${noun}`), true, noun);
+  }
+});
+
 test('held only and no extras', () => {
   const heldOnly = buildBoxTruth({
     subject: { noun: 'goose', article: 'a' }, container: bathtub, headwear: null,

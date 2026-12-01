@@ -12,9 +12,13 @@ function capitalise(text) {
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
 
+const BARE_NOUNS = new Set(['sunglasses', 'goggles', 'headphones', 'eyeglasses']);
+
 function phraseFor(layer) {
   if (!layer) return null;
-  return withArticle(layer.article ?? articleFor(layer.noun), layer.noun);
+  const noun = String(layer.noun || '').trim();
+  if (BARE_NOUNS.has(noun.toLowerCase())) return noun;
+  return withArticle(layer.article ?? articleFor(noun), noun);
 }
 
 export function buildBoxTruth({ subject, container, headwear = null, held = null, background, tint = null }) {

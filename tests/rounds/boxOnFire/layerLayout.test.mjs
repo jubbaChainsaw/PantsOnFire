@@ -35,6 +35,7 @@ test('subject filter combines tint and sticker; background is not stickered', ()
   const items = Object.fromEntries(computeBoxLayout(render).map((i) => [i.key, i]));
   assert.equal(items.subject.filter, `hue-rotate(260deg) ${STICKER_FILTER}`);
   assert.equal(items.headwear.filter, STICKER_FILTER);
+  assert.equal(items['container-front'].filter, 'none');
   assert.equal(items.background.filter, 'none');
   assert.equal(items.background.fit, 'cover');
 });

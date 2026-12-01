@@ -179,8 +179,15 @@ async function fittedPng(buffer) {
 async function frontLip(png) {
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const cut = Math.round(info.height * 0.72);
-  for (let y = 0; y < cut; y += 1) {
-    for (let x = 0; x < info.width; x += 1) data[(y * info.width + x) * 4 + 3] = 0;
+  const feather = 20;
+  const fadeStart = Math.max(0, cut - feather);
+  for (let y = 0; y < info.height; y += 1) {
+    const coverage = y < fadeStart ? 0 : (y >= cut ? 1 : (y - fadeStart) / feather);
+    if (coverage === 1) continue;
+    for (let x = 0; x < info.width; x += 1) {
+      const index = (y * info.width + x) * 4 + 3;
+      data[index] = Math.round(data[index] * coverage);
+    }
   }
   return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png({ compressionLevel: 9 }).toBuffer();
 }

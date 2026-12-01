@@ -54,7 +54,7 @@ export function computeBoxLayout(render) {
     const point = { x: sbBox.left + anchor.x * sw, y: sbBox.top + anchor.y * sh };
     items.push(item(key, layer, attach(layer, point, sw), { rotateDeg: anchor.angle || 0, origin: layer.grip }));
   }
-  if (ct.frontSrc) items.push(item('container-front', ct, ctBox, { src: ct.frontSrc }));
+  if (ct.frontSrc) items.push(item('container-front', ct, ctBox, { src: ct.frontSrc, filter: 'none' }));
   return items;
 }
 
