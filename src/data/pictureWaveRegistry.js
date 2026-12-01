@@ -132,7 +132,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-11-anime-cartoons-comics-nostalgia-boardgames-v1',
     label: 'Anime, Cartoons, Comics, Nostalgia, Board Games',
     minPairs: 50,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'anime', minPairs: 10, clueTypes: 'sakura, ramen, trains, city crossings — no copyrighted character art' },
       { id: 'cartoons', minPairs: 10, clueTypes: 'animation desks, paint, generic cels you create — no studio characters' },
