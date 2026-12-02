@@ -27,7 +27,11 @@ async function makeLobby({ playerCount = 4, settings = { roundTypeIds: ['boxonfi
   const started = await store.startLobby(code, members[0].clientId, members[0].sessionToken);
   assert.equal(started.error, undefined, started.error);
   members[0].sessionToken = started.sessionToken;
-  return { store, code, members, started };
+  // startLobby leaves a lobby-pending round; host configure builds it from lobby settings.
+  const configured = await store.configureOnlineRound(code, members[0].clientId, members[0].sessionToken, {});
+  assert.equal(configured.error, undefined, configured.error);
+  members[0].sessionToken = configured.sessionToken;
+  return { store, code, members, started: { ...started, lobby: configured.lobby } };
 }
 
 async function advance(store, code, member) {
@@ -112,6 +116,8 @@ test('boxes are revealed after voting; the seed never is', async () => {
 test('mixed setting alternates Hot Seat and Box on Fire', async () => {
   const { store, code, members, started } = await makeLobby({ settings: { roundTypeIds: ['prompt', 'boxonfire'] } });
   assert.equal(started.lobby.activeRound.roundTypeId, 'prompt');
+  // Hot Seat has an extra one-word phase before discussion.
+  await advance(store, code, members[0]);
   await advance(store, code, members[0]);
   await advance(store, code, members[0]);
   await advance(store, code, members[0]);
@@ -119,7 +125,10 @@ test('mixed setting alternates Hot Seat and Box on Fire', async () => {
   await advance(store, code, members[0]);
   const next = await store.createNextRound(code, members[0].clientId, members[0].sessionToken);
   assert.equal(next.error, undefined, next.error);
-  assert.equal(next.lobby.activeRound.roundTypeId, 'boxonfire');
+  members[0].sessionToken = next.sessionToken;
+  const configuredNext = await store.configureOnlineRound(code, members[0].clientId, members[0].sessionToken, {});
+  assert.equal(configuredNext.error, undefined, configuredNext.error);
+  assert.equal(configuredNext.lobby.activeRound.roundTypeId, 'boxonfire');
   await store.shutdown();
 });
 

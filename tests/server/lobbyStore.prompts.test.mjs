@@ -86,7 +86,10 @@ async function makeReadyLobby(store, { hostHistory, joinerHistory, adultMode } =
   const started = await store.startLobby(created.lobby.code, members[0].clientId, members[0].sessionToken);
   assert.equal(started.error, undefined, started.error);
   members[0].sessionToken = started.sessionToken;
-  return { code: created.lobby.code, members, started };
+  const configured = await store.configureOnlineRound(created.lobby.code, members[0].clientId, members[0].sessionToken, {});
+  assert.equal(configured.error, undefined, configured.error);
+  members[0].sessionToken = configured.sessionToken;
+  return { code: created.lobby.code, members, started: { ...started, lobby: configured.lobby } };
 }
 
 test('online rounds use stable IDs from the real pack pool, not prompt::category::index', async () => {
@@ -138,7 +141,9 @@ test('late joiner history in the waiting room is merged before start', async () 
   await readyAll(store, created.lobby.code, members);
   const started = await store.startLobby(created.lobby.code, 'client-host', members[0].sessionToken);
   assert.equal(started.error, undefined, started.error);
-  assert.notEqual(started.lobby.activeRound.promptKey, blockedId);
+  const configured = await store.configureOnlineRound(created.lobby.code, 'client-host', started.sessionToken, {});
+  assert.equal(configured.error, undefined, configured.error);
+  assert.notEqual(configured.lobby.activeRound.promptKey, blockedId);
 });
 
 test('adult prompts are excluded when adultMode is off', async () => {

@@ -20,7 +20,9 @@ async function startBoxLobby(playerCount) {
   }
   const started = await store.startLobby(code, members[0].clientId, members[0].sessionToken);
   assert.equal(started.error, undefined, started.error);
-  return { store, code, round: started.lobby.activeRound };
+  const configured = await store.configureOnlineRound(code, members[0].clientId, started.sessionToken, {});
+  assert.equal(configured.error, undefined, configured.error);
+  return { store, code, round: configured.lobby.activeRound };
 }
 
 test('the only liar leaving voids the round with no points', async () => {

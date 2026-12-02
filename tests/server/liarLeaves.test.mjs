@@ -42,10 +42,16 @@ async function readyAllAndStart(store, code, members) {
   const started = await store.startLobby(code, host.clientId, host.sessionToken);
   assert.equal(started.error, undefined, `start failed: ${started.error}`);
   host.sessionToken = started.sessionToken;
+  const configured = await store.configureOnlineRound(code, host.clientId, host.sessionToken, { roundTypeId: 'prompt' });
+  assert.equal(configured.error, undefined, `configure failed: ${configured.error}`);
+  host.sessionToken = configured.sessionToken;
 }
 
 async function advanceToVoting(store, code, host) {
-  for (let step = 0; step < 3; step += 1) {
+  // Hot Seat phases: host-intro, reveal, one-word, discussion, voting (advance until voting).
+  for (let step = 0; step < 6; step += 1) {
+    const current = await store.getLobby(code);
+    if (current.activeRound.phase === 'voting') break;
     const result = await store.advanceRoundPhase(code, host.player.id, host.sessionToken);
     assert.equal(result.error, undefined, `advance failed: ${result.error}`);
     host.sessionToken = result.sessionToken;
