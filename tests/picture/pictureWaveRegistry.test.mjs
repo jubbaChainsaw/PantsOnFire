@@ -1093,6 +1093,136 @@ test('wave-11 anime cartoons comics nostalgia and board games is shipped with te
   }
 });
 
+const WAVE_12_PRIOR_PACK_IDS = [
+  ...WAVE_11_PRIOR_PACK_IDS,
+  'wave-11-anime-cartoons-comics-nostalgia-boardgames-v1',
+];
+
+const WAVE_12_FREE_LICENSES = new Set(['cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+
+const WAVE_12_BLOCKED_TITLE = /\b(nike|adidas|apple|samsung|google|android|tiktok|instagram|whatsapp|spotify|netflix|coca-?cola|pepsi|starbucks|mcdonald|amazon|iphone|logo|distracted boyfriend|grumpy cat|success kid|harlem shake)\b/i;
+
+test('wave-12 myths conspiracy dating slang brands apps and memes is shipped', () => {
+  const wave = PICTURE_CONTENT_WAVES.find((item) => item.id === 'wave-12');
+  assert.ok(wave, 'wave-12 must be registered');
+  assert.equal(wave.packId, 'wave-12-myths-conspiracy-dating-slang-brands-apps-memes-v1');
+  assert.equal(wave.label, 'Myths, Conspiracy Lite, Dating, Slang, Brands, Apps, Memes');
+  assert.equal(wave.minPairs, 55);
+  assert.equal(wave.shipped, true, 'wave-12 must be shipped');
+
+  const expected = [
+    ['mythical-creatures', 10, /public-domain art/i],
+    ['conspiracy-lite', 10, /no real-person/i],
+    ['dating-bios', 10, /no dating-app logos/i],
+    ['internet-slang', 10, /no meme templates/i],
+    ['brands', 5, /never a real logo/i],
+    ['mobile-apps', 5, /no Apple/i],
+    ['memes-viral', 5, /no stolen viral/i],
+  ];
+  assert.equal(wave.categories.length, expected.length);
+  for (const [id, minPairs, cluePattern] of expected) {
+    const category = wave.categories.find((item) => item.id === id);
+    assert.equal(category?.minPairs, minPairs, `${id} minPairs`);
+    assert.match(category?.clueTypes || '', cluePattern, `${id} clueTypes`);
+  }
+
+  const manifestPath = path.join(
+    repoRoot,
+    'public/assets/graphic-packs/picture',
+    wave.packId,
+    'manifest.json',
+  );
+  assert.equal(existsSync(manifestPath), true, `missing manifest for wave-12: ${manifestPath}`);
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.id, wave.packId);
+  const lintResult = lintManifest(manifest, { repoRoot, checkFiles: true });
+  assert.equal(
+    lintResult.ok,
+    true,
+    `lint failed for ${wave.packId}: ${(lintResult.problems || []).join('; ')}`,
+  );
+
+  const entries = manifest.entries || [];
+  assert.equal(entries.length, 55, 'wave-12 must ship exactly 55 pairs');
+
+  const counts = new Map();
+  const seenTitles = new Set();
+  for (const entry of entries) {
+    counts.set(entry.groupId, (counts.get(entry.groupId) || 0) + 1);
+    for (const title of [entry.main, entry.imposter]) {
+      const key = String(title || '').trim().toLowerCase();
+      assert.equal(seenTitles.has(key), false, `duplicate wave-12 title: ${title}`);
+      seenTitles.add(key);
+      assert.doesNotMatch(
+        title,
+        WAVE_12_BLOCKED_TITLE,
+        `${entry.entryId} title must stay free of brand marks and stolen meme names: ${title}`,
+      );
+    }
+    for (const key of ['sourceMain', 'sourceImposter']) {
+      const credit = `${entry[key]?.attributionText || ''} ${entry[key]?.rightsNotes || ''}`;
+      assert.doesNotMatch(
+        credit,
+        WAVE_12_BLOCKED_TITLE,
+        `${entry.entryId} ${key} credit must stay free of brand marks and stolen meme names: ${credit}`,
+      );
+      const source = entry[key];
+      assert.ok(
+        WAVE_12_FREE_LICENSES.has(source?.licenseType),
+        `${entry.entryId} ${key} licenseType ${source?.licenseType} is not a free license`,
+      );
+      assert.equal(
+        source?.subjectRights,
+        'none',
+        `${entry.entryId} ${key} must be an object or artwork clue with subjectRights none`,
+      );
+      assert.notEqual(source?.subjectRights, 'living-person');
+      assert.notEqual(source?.subjectRights, 'estate-controlled');
+      assert.notEqual(source?.subjectRights, 'editorial');
+      assert.equal(typeof source?.attributionRequired, 'boolean', `${entry.entryId} ${key} attributionRequired`);
+      assert.ok(source?.attributionText, `${entry.entryId} ${key} attributionText`);
+      assert.ok(source?.sourcePageUrl, `${entry.entryId} ${key} sourcePageUrl`);
+      assert.ok(source?.licenseUrl, `${entry.entryId} ${key} licenseUrl`);
+    }
+  }
+  for (const [id, minPairs] of expected) {
+    assert.equal(counts.get(id), minPairs, `wave-12 ${id} must ship exactly ${minPairs} pairs`);
+  }
+
+  const priorTitles = new Set(
+    WAVE_12_PRIOR_PACK_IDS.flatMap((packId) => readPackTitles(packId)).map((title) => String(title).trim().toLowerCase()),
+  );
+  for (const title of seenTitles) {
+    assert.equal(priorTitles.has(title), false, `wave-12 reuses an existing picture title: ${title}`);
+  }
+
+  const imagesDir = path.join(repoRoot, 'public/assets/graphic-packs/picture', wave.packId, 'images');
+  for (const entry of entries) {
+    for (const fileName of [entry.mainMediaFile, entry.imposterMediaFile]) {
+      assert.match(fileName, /\.jpe?g$/i, `${entry.entryId} must ship a JPEG: ${fileName}`);
+      const buffer = readFileSync(path.join(imagesDir, fileName));
+      assert.ok(buffer.length >= 8 * 1024 && buffer.length <= 800 * 1024, `${fileName} size ${buffer.length} is outside 8 KB–800 KB`);
+      const size = jpegSize(buffer);
+      assert.ok(size, `${fileName} is not a readable JPEG`);
+      assert.ok(size.width >= 800, `${fileName} width ${size.width} is below 800px`);
+    }
+  }
+});
+
+test('all twelve picture waves are shipped and cover every hot seat category', () => {
+  assert.equal(PICTURE_CONTENT_WAVES.length, 12);
+  const unshipped = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped !== true).map((wave) => wave.id);
+  assert.deepEqual(unshipped, [], `every wave must be shipped, still false: ${unshipped.join(', ')}`);
+
+  const shippedCategoryIds = new Set(
+    PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped).flatMap((wave) => wave.categories.map((category) => category.id)),
+  );
+  assert.equal(shippedCategoryIds.size, 50);
+  assert.deepEqual(shippedCategoryIds, new Set(ALL_WAVE_CATEGORY_IDS));
+  assert.deepEqual(shippedCategoryIds, new Set(DEFAULT_CATEGORIES.map((category) => category.id)));
+});
+
 test('shipped waves have lint-clean manifests with enough entries per category', () => {
   const shippedWaves = PICTURE_CONTENT_WAVES.filter((wave) => wave.shipped === true);
 
