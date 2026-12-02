@@ -146,7 +146,7 @@ export const PICTURE_CONTENT_WAVES = Object.freeze([
     packId: 'wave-12-myths-conspiracy-dating-slang-brands-apps-memes-v1',
     label: 'Myths, Conspiracy Lite, Dating, Slang, Brands, Apps, Memes',
     minPairs: 55,
-    shipped: false,
+    shipped: true,
     categories: [
       { id: 'mythical-creatures', minPairs: 10, clueTypes: 'dragons in public-domain art, fossils, landscapes — no living-artist copyrighted monsters unless CC licensed' },
       { id: 'conspiracy-lite', minPairs: 10, clueTypes: 'tin-foil hats, red string boards, night skies — keep it playful, no real-person conspiracy photos' },
