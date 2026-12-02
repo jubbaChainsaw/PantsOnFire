@@ -17,6 +17,7 @@ const {
   collectSourceProblems,
   collectEntryProblems,
   lintManifest,
+  POF_ORIGINAL_PACK_IDS,
 } = require('../../scripts/lib/pictureManifestLicense.cjs');
 
 function validSource(overrides = {}) {
@@ -287,4 +288,38 @@ test('lintManifest with checkFiles flags tiny main jpg and gif imposter', () => 
     result.problems.some((problem) => /science-01-imposter\.gif/i.test(problem) && /extension|format|allowed/i.test(problem)),
     `expected gif extension problem, got: ${JSON.stringify(result.problems)}`
   );
+});
+
+test('picture-pairs-v1 is the only POF-original pack exempt from third-party source fields', () => {
+  assert.deepEqual([...POF_ORIGINAL_PACK_IDS], ['picture-pairs-v1']);
+});
+
+test('picture-pairs-v1 entries without sourceMain/sourceImposter pass (POF-original art)', () => {
+  const entry = validEntry();
+  delete entry.sourceMain;
+  delete entry.sourceImposter;
+  const result = lintManifest(validManifest({ id: 'picture-pairs-v1', entries: [entry] }), { checkFiles: false });
+  assert.deepEqual(result.problems, []);
+  assert.equal(result.ok, true);
+});
+
+test('picture-pairs-v1 exemption still enforces other checks (denylist, missing media names)', () => {
+  const entry = validEntry({ main: 'Rihanna portrait' });
+  delete entry.sourceMain;
+  delete entry.sourceImposter;
+  delete entry.mainMediaFile;
+  const result = lintManifest(validManifest({ id: 'picture-pairs-v1', entries: [entry] }), { checkFiles: false });
+  assert.equal(result.ok, false);
+  assert.ok(problemsIncludeSubstring(result.problems, 'denylist match (rihanna)'));
+  assert.ok(problemsIncludeSubstring(result.problems, 'missing mainMediaFile'));
+});
+
+test('a normal Flash Frame photo manifest still fails without sourceMain/sourceImposter', () => {
+  const entry = validEntry();
+  delete entry.sourceMain;
+  delete entry.sourceImposter;
+  const result = lintManifest(validManifest({ id: 'wave-99-example-v1', entries: [entry] }), { checkFiles: false });
+  assert.equal(result.ok, false);
+  assert.ok(problemsIncludeSubstring(result.problems, 'missing sourceMain'));
+  assert.ok(problemsIncludeSubstring(result.problems, 'missing sourceImposter'));
 });

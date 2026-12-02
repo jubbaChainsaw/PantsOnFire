@@ -17,6 +17,11 @@ const BLOCKED_SUBJECT_RIGHTS = Object.freeze(['living-person', 'estate-controlle
 const ALLOWED_SUBJECT_RIGHTS = Object.freeze(['none', 'public-domain-person', 'architecture-public']);
 const ALLOWED_PROVIDERS = Object.freeze(['pixabay', 'pexels', 'unsplash', 'wikimedia', 'nasa', 'smithsonian', 'nps', 'loc']);
 const ALLOWED_IMAGE_EXTENSIONS = Object.freeze(['.jpg', '.jpeg', '.png', '.webp']);
+// Packs made entirely of POF-original art (no third-party photos). Only these
+// pack ids skip the sourceMain/sourceImposter licence check; every other check
+// (denylist, media files, sizes) still applies. Do not add a pack here without
+// confirming its art is original.
+const POF_ORIGINAL_PACK_IDS = Object.freeze(['picture-pairs-v1']);
 const MIN_IMAGE_BYTES = 8 * 1024;
 const MAX_IMAGE_BYTES = 800 * 1024;
 
@@ -181,16 +186,18 @@ function collectEntryProblems(entry, index, options = {}) {
     imposterMediaFile: entry.imposterMediaFile,
   };
 
-  if (!entry.sourceMain) {
-    problems.push(`${prefix}: missing sourceMain`);
-  } else {
-    problems.push(...collectSourceProblems(entry.sourceMain, `${prefix}.sourceMain`, extra));
-  }
+  if (!options.pofOriginal) {
+    if (!entry.sourceMain) {
+      problems.push(`${prefix}: missing sourceMain`);
+    } else {
+      problems.push(...collectSourceProblems(entry.sourceMain, `${prefix}.sourceMain`, extra));
+    }
 
-  if (!entry.sourceImposter) {
-    problems.push(`${prefix}: missing sourceImposter`);
-  } else {
-    problems.push(...collectSourceProblems(entry.sourceImposter, `${prefix}.sourceImposter`, extra));
+    if (!entry.sourceImposter) {
+      problems.push(`${prefix}: missing sourceImposter`);
+    } else {
+      problems.push(...collectSourceProblems(entry.sourceImposter, `${prefix}.sourceImposter`, extra));
+    }
   }
 
   for (const field of ['main', 'imposter', 'hint']) {
@@ -249,6 +256,7 @@ function lintManifest(manifest, options = {}) {
       problems.push(
         ...collectEntryProblems(entry, index, {
           ...options,
+          pofOriginal: POF_ORIGINAL_PACK_IDS.includes(manifest.id),
           manifestBasePath: manifest.basePath,
           basePath: options.basePath || manifest.basePath,
         })
@@ -316,6 +324,7 @@ module.exports = {
   MIN_IMAGE_BYTES,
   MAX_IMAGE_BYTES,
   RIGHTS_DENYLIST,
+  POF_ORIGINAL_PACK_IDS,
   collectSourceProblems,
   collectEntryProblems,
   lintManifest,
