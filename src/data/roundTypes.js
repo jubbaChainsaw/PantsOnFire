@@ -2,6 +2,7 @@ import {
   DOUBLE_TAKE_DISPLAY_NAME,
   DOUBLE_TAKE_ROUND_TAGLINE,
 } from './doubleTakeRound.js';
+import { BOX_ON_FIRE_AVAILABLE } from '../rounds/boxOnFire/layerPool.js';
 
 export const ROUND_TYPES = {
   prompt: {
@@ -73,6 +74,14 @@ export const ROUND_TYPES = {
     tagline: 'Three items each — two truths, one lie. Spot the fib after the shuffle.',
     logoSrc: '/assets/ui/game-modes/twotruths.png',
     passThePhoneReady: true,
+    onlineOnly: false,
+  },
+  boxonfire: {
+    id: 'boxonfire',
+    name: 'Liar Liar, Box on Fire',
+    tagline: 'Open your box. Tell the truth, or set it alight.',
+    logoSrc: '/assets/images/round-types/boxonfire-logo.svg',
+    passThePhoneReady: BOX_ON_FIRE_AVAILABLE,
     onlineOnly: false,
   },
   sound: {

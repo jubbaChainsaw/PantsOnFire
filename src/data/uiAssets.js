@@ -60,6 +60,7 @@ export const UI_GAME_MODE_ICON_BY_ID = Object.freeze({
   chain: `${UI_GAME_MODE_ICON_BASE}/chain.png`,
   twotruths: `${UI_GAME_MODE_ICON_BASE}/twotruths.png`,
   offtopic: `${UI_GAME_MODE_ICON_BASE}/offtopic.png`,
+  boxonfire: '/assets/images/round-types/boxonfire-logo.svg',
   sound: `${UI_GAME_MODE_ICON_BASE}/sound.png`,
   video: `${UI_GAME_MODE_ICON_BASE}/video.png`,
 });

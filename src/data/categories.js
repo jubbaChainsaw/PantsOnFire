@@ -63,39 +63,10 @@ import {
   NAME_AND_BLAME_ROUNDS as UPLOADED_NAME_AND_BLAME_ROUNDS,
   SOUND_CLUES_ROUNDS as UPLOADED_SOUND_CLUES_ROUNDS,
 } from './specialRoundPromptPools.js';
-import { CATEGORY_PROMPT_PACKS } from './packs/categoryPromptPacks.js';
-import { buildExpandedEntityPrompts, CATEGORY_GUESSABLE_ENTITY_POOLS } from './guessableEntityPools.js';
 import { buildTwoTruthsOneFireRoundsForCategory } from './twoTruthsOneFirePrompts.js';
+import { buildDefaultHotSeatCategories } from './buildDefaultHotSeatCategories.js';
 
-export const DEFAULT_CATEGORIES = CATEGORY_PROMPT_PACKS.map((categoryPack) => ({
-  ...categoryPack,
-  prompts: (categoryPack.prompts || []).map((prompt) => ({ ...prompt })),
-}));
-const BULK_PROMPTS_PER_CATEGORY = 50;
-
-function isShortEntityPromptText(value) {
-  if (typeof value !== 'string') return false;
-  const normalized = value.trim();
-  if (!normalized) return false;
-  if (/[.!?]/.test(normalized)) return false;
-  const words = normalized.split(/\s+/).filter(Boolean);
-  return words.length >= 1 && words.length <= 6;
-}
-
-for (const category of DEFAULT_CATEGORIES) {
-  const hasDedicatedPool = Boolean(CATEGORY_GUESSABLE_ENTITY_POOLS[category.id]);
-  const baseEntityPrompts = hasDedicatedPool
-    ? (category.prompts || []).filter((prompt) => (
-      !prompt?.adultOnly
-      && isShortEntityPromptText(prompt?.main)
-      && isShortEntityPromptText(prompt?.imposter)
-    ))
-    : [];
-  category.prompts = [
-    ...baseEntityPrompts,
-    ...buildExpandedEntityPrompts(category.id, category.name, BULK_PROMPTS_PER_CATEGORY),
-  ];
-}
+export const DEFAULT_CATEGORIES = buildDefaultHotSeatCategories();
 
 const CATEGORY_ROUNDS_PER_CATEGORY = 100;
 const CATEGORY_ADULT_ROUNDS_PER_CATEGORY = 35;

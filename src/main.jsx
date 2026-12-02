@@ -65,6 +65,12 @@ async function bootstrap() {
     bindNativeSafeAreaInsetListener();
     const { installDiagnosticsLogCapture } = await import('./lib/diagnosticsLog.js');
     installDiagnosticsLogCapture();
+    if (import.meta.env.DEV && new URLSearchParams(window.location.search).get("pofDevPreview") === "boxonfire") {
+      const { default: BoxOnFireDevPreview } = await import("./features/rounds/boxOnFire/BoxOnFireDevPreview.jsx");
+      const view = new URLSearchParams(window.location.search).get("view") || "reveal-truth";
+      ReactDOM.createRoot(rootElement).render(<BoxOnFireDevPreview view={view} />);
+      return;
+    }
     const { AuthProvider } = await import('./auth/AuthProvider.jsx');
     const { HostCommentaryProvider } = await import('./context/HostCommentaryContext.js');
     const { default: App } = await import('./App.jsx');

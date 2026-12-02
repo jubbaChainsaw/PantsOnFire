@@ -1,0 +1,254 @@
+[
+  {
+    "entryId": "bg-neon",
+    "slot": "background",
+    "file": "layers/bg-neon.jpg",
+    "scenePhrase": "on a neon stage",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-neon"
+    }
+  },
+  {
+    "entryId": "bg-rooftop",
+    "slot": "background",
+    "file": "layers/bg-rooftop.jpg",
+    "scenePhrase": "on a starry rooftop",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-rooftop"
+    }
+  },
+  {
+    "entryId": "bg-beach",
+    "slot": "background",
+    "file": "layers/bg-beach.jpg",
+    "scenePhrase": "on a sunset beach",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-beach"
+    }
+  },
+  {
+    "entryId": "bg-pines",
+    "slot": "background",
+    "file": "layers/bg-pines.jpg",
+    "scenePhrase": "in snowy pines",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-pines"
+    }
+  },
+  {
+    "entryId": "bg-kitchen",
+    "slot": "background",
+    "file": "layers/bg-kitchen.jpg",
+    "scenePhrase": "in a cozy kitchen",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-kitchen"
+    }
+  },
+  {
+    "entryId": "bg-castle",
+    "slot": "background",
+    "file": "layers/bg-castle.jpg",
+    "scenePhrase": "at a misty castle",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-castle"
+    }
+  },
+  {
+    "entryId": "bg-lagoon",
+    "slot": "background",
+    "file": "layers/bg-lagoon.jpg",
+    "scenePhrase": "in a tropical lagoon",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-lagoon"
+    }
+  },
+  {
+    "entryId": "bg-disco",
+    "slot": "background",
+    "file": "layers/bg-disco.jpg",
+    "scenePhrase": "on a disco floor",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-disco"
+    }
+  },
+  {
+    "entryId": "bg-picnic",
+    "slot": "background",
+    "file": "layers/bg-picnic.jpg",
+    "scenePhrase": "on a picnic meadow",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-picnic"
+    }
+  },
+  {
+    "entryId": "bg-autumn",
+    "slot": "background",
+    "file": "layers/bg-autumn.jpg",
+    "scenePhrase": "in an autumn park",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-autumn"
+    }
+  },
+  {
+    "entryId": "bg-candy",
+    "slot": "background",
+    "file": "layers/bg-candy.jpg",
+    "scenePhrase": "on a candy cloud",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-candy"
+    }
+  },
+  {
+    "entryId": "bg-desert",
+    "slot": "background",
+    "file": "layers/bg-desert.jpg",
+    "scenePhrase": "at desert dusk",
+    "normality": 1,
+    "tags": [],
+    "incompatibleTags": [],
+    "width": 1600,
+    "height": 1200,
+    "source": {
+      "provider": "pof-original",
+      "contributor": "Pants on Fire",
+      "license": "POF original artwork",
+      "licenseType": "pof-original",
+      "subjectRights": "none",
+      "attributionRequired": false,
+      "rightsNotes": "Original atmospheric backdrop painted for Pants on Fire. No photo and no third-party art.",
+      "providerId": "pof-art-bg-desert"
+    }
+  }
+]

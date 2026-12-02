@@ -15,12 +15,23 @@ import {
   mergeTwoTruthsAuthorVote,
   sanitizeTwoTruthsPublicRound,
 } from '../twoTruthsOnline.js';
+import { buildDefaultHotSeatCategories } from '../../src/data/buildDefaultHotSeatCategories.js';
+import { makePromptId } from '../../src/prompts/promptId.js';
+import { pickPrompt } from '../../src/prompts/promptPicker.js';
+import { buildBoxOnFireRound } from '../../src/rounds/boxOnFire/buildBoxOnFireRound.js';
+import { buildLayerPool, isBoxOnFireAvailable } from '../../src/rounds/boxOnFire/layerPool.js';
+import { MASHUP_LAYER_MANIFESTS } from '../../src/data/generatedMashupLayerManifests.js';
+import {
+  createLobbyHistory,
+  ingestPlayerHistory,
+  toPickerHistory,
+} from '../../src/prompts/lobbyHistoryMerge.js';
 
 const LOBBY_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LOBBY_CODE_LENGTH = 6;
+const MAX_RECENT_PROMPT_KEYS = 6;
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 12;
-const MAX_RECENT_PROMPT_KEYS = 6;
 const DEFAULT_LOBBY_IDLE_TTL_MS = Math.max(
   1000 * 60 * 30,
   Number(process.env.LOBBY_IDLE_TTL_MS || 1000 * 60 * 60 * 24) || 1000 * 60 * 60 * 24
@@ -35,30 +46,35 @@ const DEFAULT_LOBBY_SETTINGS = {
   themeCardStyle: 'classic',
   allowFriendsJoinLobby: false,
   inviteUsernames: [],
+  roundTypeIds: ['prompt'],
+  adultMode: false,
 };
 
-const SERVER_BANNED_WORD_BANK = {
-  'prompt::sports::0': ['bat', 'pitcher', 'stadium', 'scoreboard', 'coach'],
-  'prompt::sports::1': ['referee', 'supporters', 'captain', 'season', 'training'],
-  'prompt::sports::2': ['tournament', 'singles', 'doubles', 'umpire', 'grip'],
-  'prompt::sports::3': ['champion', 'fitness', 'crowd', 'aggressive', 'professional'],
-  'prompt::food::0': ['crispy', 'restaurant', 'delivery', 'toppings', 'stuffed'],
-  'prompt::food::1': ['mustard', 'barbecue', 'greasy', 'handheld', 'snack'],
-  'prompt::food::2': ['breakfast', 'steaming', 'sugar', 'morning', 'cafe'],
-  'prompt::food::3': ['bakery', 'frosting', 'gooey', 'treat', 'party'],
-  'prompt::movies::0': ['franchise', 'merchandise', 'funny', 'family', 'adventure'],
-  'prompt::movies::1': ['blockbuster', 'director', 'soundtrack', 'suspense', 'iconic'],
-  'prompt::movies::2': ['relationship', 'dramatic', 'emotional', 'chemistry', 'memorable'],
-  'prompt::movies::3': ['cinematography', 'director', 'ambitious', 'complex', 'masterpiece'],
-  'prompt::music::0': ['frontman', 'album', 'touring', 'anthem', 'fans'],
-  'prompt::music::1': ['teenage', 'chorus', 'gigs', 'melody', 'mosh'],
-  'prompt::music::2': ['intense', 'stage', 'headline', 'riffs', 'chaotic'],
-  'prompt::music::3': ['virtuoso', 'concert', 'legendary', 'solo', 'discography'],
-  'prompt::places::0': ['capital', 'landmark', 'tourist', 'rainy', 'commute'],
-  'prompt::places::1': ['passport', 'museum', 'nightlife', 'language', 'metro'],
-  'prompt::places::2': ['queues', 'departure', 'luggage', 'platform', 'delay'],
-  'prompt::places::3': ['sand', 'slides', 'crowded', 'suncream', 'towels'],
-};
+export const ONLINE_ROUND_TYPE_IDS = Object.freeze(['prompt', 'boxonfire']);
+
+export function sanitizeRoundTypeIds(raw) {
+  const list = Array.isArray(raw)
+    ? raw.map((value) => String(value || '').trim()).filter((value) => ONLINE_ROUND_TYPE_IDS.includes(value))
+    : [];
+  const unique = [...new Set(list)];
+  return unique.length ? unique : ['prompt'];
+}
+
+export function chooseServerRoundTypeId(settings = {}, roundNumber = 1, pool = null) {
+  const ids = sanitizeRoundTypeIds(settings?.roundTypeIds)
+    .filter((id) => id !== 'boxonfire' || isBoxOnFireAvailable(pool));
+  if (!ids.length) return 'prompt';
+  return ids[(Math.max(1, Math.floor(Number(roundNumber) || 1)) - 1) % ids.length];
+}
+
+function createLayerPoolGetter(manifests) {
+  const cache = new Map();
+  return (adultMode = false) => {
+    const key = adultMode ? 'adult' : 'family';
+    if (!cache.has(key)) cache.set(key, buildLayerPool(manifests, { adultMode }));
+    return cache.get(key);
+  };
+}
 
 const SERVER_BANNED_WORD_FILLERS = [
   'bluff',
@@ -73,63 +89,37 @@ const SERVER_BANNED_WORD_FILLERS = [
   'clueless',
 ];
 
-const SERVER_PROMPT_CATEGORIES = [
-  {
-    id: 'sports',
-    name: 'Sports',
-    emoji: '🏅',
-    prompts: [
-      { hint: 'Sports Showdown', main: 'Basketball', imposter: 'Baseball' },
-      { hint: 'Sports Showdown', main: 'Football', imposter: 'Rugby' },
-      { hint: 'Sports Showdown', main: 'Tennis', imposter: 'Badminton' },
-      { hint: 'Sports Showdown', main: 'Boxing', imposter: 'MMA' },
-    ],
-  },
-  {
-    id: 'food',
-    name: 'Food',
-    emoji: '🍕',
-    prompts: [
-      { hint: 'Food Face-Off', main: 'Pizza', imposter: 'Calzone' },
-      { hint: 'Food Face-Off', main: 'Burger', imposter: 'Hot Dog' },
-      { hint: 'Food Face-Off', main: 'Sushi', imposter: 'Poke Bowl' },
-      { hint: 'Food Face-Off', main: 'Waffles', imposter: 'Pancakes' },
-    ],
-  },
-  {
-    id: 'movies',
-    name: 'Movies',
-    emoji: '🎬',
-    prompts: [
-      { hint: 'Movie Clash', main: 'Inception', imposter: 'Memento' },
-      { hint: 'Movie Clash', main: 'Titanic', imposter: 'The Notebook' },
-      { hint: 'Movie Clash', main: 'The Matrix', imposter: 'Blade Runner' },
-      { hint: 'Movie Clash', main: 'Shrek', imposter: 'Toy Story' },
-    ],
-  },
-  {
-    id: 'music',
-    name: 'Music',
-    emoji: '🎵',
-    prompts: [
-      { hint: 'Music Battle', main: 'Nirvana', imposter: 'Foo Fighters' },
-      { hint: 'Music Battle', main: 'Metallica', imposter: 'Megadeth' },
-      { hint: 'Music Battle', main: 'Drake', imposter: 'Kendrick Lamar' },
-      { hint: 'Music Battle', main: 'Adele', imposter: 'Sam Smith' },
-    ],
-  },
-  {
-    id: 'places',
-    name: 'Places',
-    emoji: '🌍',
-    prompts: [
-      { hint: 'Place Swap', main: 'London', imposter: 'Manchester' },
-      { hint: 'Place Swap', main: 'Paris', imposter: 'Berlin' },
-      { hint: 'Place Swap', main: 'Airport', imposter: 'Train Station' },
-      { hint: 'Place Swap', main: 'Beach', imposter: 'Waterpark' },
-    ],
-  },
-];
+const HOT_SEAT_CATEGORIES = buildDefaultHotSeatCategories();
+
+function buildHotSeatPool(adultMode = false) {
+  const pool = [];
+  for (const category of HOT_SEAT_CATEGORIES) {
+    for (const prompt of category.prompts || []) {
+      if (!adultMode && prompt.adultOnly) continue;
+      pool.push({
+        id: makePromptId(category.id, prompt),
+        prompt,
+        category,
+      });
+    }
+  }
+  return pool;
+}
+
+function serializePromptHistory(history) {
+  return {
+    seenPromptIds: [...(history?.seen || [])],
+    blockedPromptIds: [...(history?.blocked || [])],
+  };
+}
+
+function lobbyForPersistence(lobby) {
+  if (!lobby || typeof lobby !== 'object') return lobby;
+  return {
+    ...lobby,
+    promptHistory: serializePromptHistory(lobby.promptHistory),
+  };
+}
 
 function nowIso() {
   return new Date().toISOString();
@@ -181,7 +171,7 @@ function clampLobbyMaxPlayers(rawValue) {
 }
 
 function sanitizeLobbySettings(raw = {}) {
-  if (!raw || typeof raw !== 'object') return { ...DEFAULT_LOBBY_SETTINGS };
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_LOBBY_SETTINGS, roundTypeIds: ['prompt'] };
   const winCondition = String(raw.winCondition || DEFAULT_LOBBY_SETTINGS.winCondition).trim();
   const pointsToWin = Number(raw.pointsToWin);
   const roundsPerPlayer = Number(raw.roundsPerPlayer);
@@ -206,6 +196,8 @@ function sanitizeLobbySettings(raw = {}) {
       === 'alt'
         ? 'alt'
         : 'classic',
+    roundTypeIds: sanitizeRoundTypeIds(raw.roundTypeIds),
+    adultMode: Boolean(raw.adultMode),
     allowFriendsJoinLobby: Boolean(raw.allowFriendsJoinLobby),
     inviteUsernames,
   };
@@ -308,7 +300,7 @@ function getNextRoundPhase(currentPhase, roundTypeId = 'prompt') {
     return null;
   }
   if (currentPhase === 'host-intro') return 'reveal';
-  if (currentPhase === 'reveal') return 'one-word';
+  if (currentPhase === 'reveal') return rt === 'boxonfire' ? 'discussion' : 'one-word';
   if (currentPhase === 'one-word') return 'discussion';
   if (currentPhase === 'discussion') return 'voting';
   if (currentPhase === 'liar-reveal') return 'results';
@@ -371,26 +363,23 @@ function hydrateRound(rawRound, playerCount = 0) {
   return hydrated;
 }
 
-function buildAuthoritativeRound(players = [], roundNumber = 1, recentPromptKeys = []) {
+function buildHotSeatRound(lobby, roundNumber = 1) {
+  const players = lobby.players || [];
   if (!players.length) return null;
-  const category = pickRandom(SERVER_PROMPT_CATEGORIES);
-  if (!category?.prompts?.length) return null;
-  const promptOptions = category.prompts.map((prompt, index) => ({
-    key: `prompt::${category.id}::${index}`,
-    prompt,
-  }));
-  const filteredPromptOptions = promptOptions.filter((option) => !recentPromptKeys.includes(option.key));
-  const selected = pickRandom(filteredPromptOptions.length ? filteredPromptOptions : promptOptions);
+  const pool = buildHotSeatPool(Boolean(lobby.settings?.adultMode));
+  if (!pool.length) return null;
+  const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
+  const selected = pickPrompt({ pool, history, currentGameIndex });
   if (!selected?.prompt) return null;
   const liarIds = shuffle(players)
     .slice(0, Math.max(1, Math.min(1, players.length - 1)))
     .map((player) => player.id);
   const bannedWords = sanitizeServerBannedWords(
-    category.name,
+    selected.category.name,
     selected.prompt.hint,
     selected.prompt.main,
     selected.prompt.imposter,
-    SERVER_BANNED_WORD_BANK[selected.key] || []
+    []
   );
   return {
     id: randomId('round'),
@@ -399,17 +388,17 @@ function buildAuthoritativeRound(players = [], roundNumber = 1, recentPromptKeys
     roundTypeId: 'prompt',
     roundTypeName: 'Hot Seat',
     roundTypeTagline: 'Classic clue-slinging. Keep it vague, keep it clean.',
-    categoryId: category.id,
-    categoryLabel: category.name,
-    categoryEmoji: category.emoji,
-    promptKey: selected.key,
+    categoryId: selected.category.id,
+    categoryLabel: selected.category.name,
+    categoryEmoji: selected.category.emoji,
+    promptKey: selected.id,
     hint: selected.prompt.hint,
     commonPrompt: selected.prompt.main,
     imposterPrompt: selected.prompt.imposter,
     aiPrompt: null,
     mediaPreviewLabel: null,
     mediaPackId: null,
-    isAdultPrompt: false,
+    isAdultPrompt: Boolean(selected.prompt.adultOnly),
     bannedWords,
     mode: 'classic',
     imposterIds: liarIds,
@@ -431,6 +420,55 @@ function buildAuthoritativeRound(players = [], roundNumber = 1, recentPromptKeys
   };
 }
 
+function buildServerBoxRound(lobby, roundNumber, pool) {
+  const players = lobby.players || [];
+  const { history, currentGameIndex } = toPickerHistory(lobby.promptHistory, lobby.sessionPromptIds || []);
+  const core = buildBoxOnFireRound({
+    players,
+    roundNumber,
+    seed: randomInt(0, 0xffffffff),
+    pool,
+    history,
+    currentGameIndex,
+    hostLiarCount: 1,
+  });
+  if (!core) return null;
+  return {
+    id: randomId('round'),
+    createdAt: nowIso(),
+    ...core,
+    chooserId: pickRandom(players)?.id || players[0].id,
+    leaderId: pickRandom(players)?.id || players[0].id,
+    grillData: { questionsPerPlayer: 0, micEnabled: false, ttsEnabled: false, transcript: [], askedCounts: {} },
+    phase: 'host-intro',
+    phaseUpdatedAt: nowIso(),
+    votesByPlayerId: {},
+    voteCompletionCount: 0,
+    voteTargetCount: players.length,
+    resolution: null,
+  };
+}
+
+function buildAuthoritativeRound(lobby, roundNumber = 1, getLayerPool = null, forcedRoundTypeId = '') {
+  const pool = getLayerPool ? getLayerPool(Boolean(lobby.settings?.adultMode)) : null;
+  const chosen = forcedRoundTypeId === 'boxonfire' && isBoxOnFireAvailable(pool)
+    ? 'boxonfire'
+    : forcedRoundTypeId
+      ? 'prompt'
+      : chooseServerRoundTypeId(lobby.settings, roundNumber, pool);
+  if (chosen === 'boxonfire') {
+    const boxRound = buildServerBoxRound(lobby, roundNumber, pool);
+    if (boxRound) return boxRound;
+  }
+  return buildHotSeatRound(lobby, roundNumber);
+}
+
+function recordRoundInSession(lobby, round) {
+  const ids = [round.promptKey, ...(Array.isArray(round.layerHistoryIds) ? round.layerHistoryIds : [])].filter(Boolean);
+  lobby.sessionPromptIds = [...(lobby.sessionPromptIds || []), ...ids];
+  ingestPlayerHistory(lobby.promptHistory, { seenPromptIds: ids, blockedPromptIds: ids });
+}
+
 function toPublicRound(round) {
   if (!round || typeof round !== 'object') return null;
   const {
@@ -442,8 +480,15 @@ function toPublicRound(round) {
     commonPrompt,
     pairsRevealImages,
     twoTruthsData,
+    grillData,
+    liarCount,
+    boxesByPlayerId,
+    layerHistoryIds,
+    boxSeed,
     ...publicRound
   } = round;
+  void liarCount;
+  void boxSeed;
   const phase = normalizeRoundPhase(round.phase, round.roundTypeId);
   const base = { ...publicRound, phase };
   if (String(round.roundTypeId || '') === 'twotruths') {
@@ -456,8 +501,8 @@ function toPublicRound(round) {
     });
   }
   // Liar identity and the real/imposter prompt pair stay server-side until the
-  // round reaches a reveal phase; before that they would leak who the liar is
-  // to anyone watching lobby snapshots.
+  // round reaches a reveal phase. Box on Fire boxes would leak the secret liar
+  // count, and boxSeed would let a client rebuild every box, so the seed is never sent.
   if (ROUND_REVEAL_PHASES.has(phase)) {
     return {
       ...base,
@@ -465,9 +510,30 @@ function toPublicRound(round) {
       imposterPrompt: imposterPrompt ?? null,
       commonPrompt: commonPrompt ?? null,
       pairsRevealImages: pairsRevealImages ?? null,
+      grillData: grillData ?? null,
+      boxesByPlayerId: boxesByPlayerId ?? null,
+      layerHistoryIds: Array.isArray(layerHistoryIds) ? [...layerHistoryIds] : [],
     };
   }
   return base;
+}
+
+export function applyBoxLeaver(round, leavingPlayerId) {
+  if (!round || round.roundTypeId !== 'boxonfire') return { voided: false };
+  if (ROUND_REVEAL_PHASES.has(normalizeRoundPhase(round.phase, round.roundTypeId))) return { voided: false };
+  if (round.boxesByPlayerId) delete round.boxesByPlayerId[leavingPlayerId];
+  if (round.promptsByPlayerId) delete round.promptsByPlayerId[leavingPlayerId];
+  round.declareOrder = (round.declareOrder || []).filter((id) => id !== leavingPlayerId);
+  const liarIds = round.imposterIds || [];
+  if (!liarIds.includes(leavingPlayerId)) return { voided: false };
+  round.imposterIds = liarIds.filter((id) => id !== leavingPlayerId);
+  if (round.imposterIds.length) return { voided: false };
+  round.voided = true;
+  round.voidReason = 'liar-left';
+  round.resolution = { tally: {}, imposterCaught: false, roundGains: {}, roundBreakdown: {}, voided: true, resolvedAt: nowIso() };
+  round.phase = 'liar-reveal';
+  round.phaseUpdatedAt = nowIso();
+  return { voided: true };
 }
 
 function toPrivateRoundForPlayer(round, playerId) {
@@ -500,7 +566,7 @@ function toPrivateRoundForPlayer(round, playerId) {
     };
   }
   const prompt = round.promptsByPlayerId?.[playerId];
-  if (!prompt) return null;
+  if (typeof prompt !== 'string' || !prompt) return null;
   return {
     roundId: round.id,
     roundNumber: round.roundNumber,
@@ -513,7 +579,11 @@ function toPrivateRoundForPlayer(round, playerId) {
     roundTypeName: round.roundTypeName,
     categoryLabel: round.categoryLabel,
     categoryEmoji: round.categoryEmoji,
+    promptKey: round.promptKey,
     phase,
+    box: round.boxesByPlayerId?.[playerId] || null,
+    declareOrder: Array.isArray(round.declareOrder) ? round.declareOrder : [],
+    liarCountHint: round.liarCountHint || null,
     voteCompletionCount: Number(round.voteCompletionCount || 0),
     voteTargetCount: Number(round.voteTargetCount || 0),
     currentVoteTargetId: String(round.votesByPlayerId?.[playerId] || ''),
@@ -556,8 +626,19 @@ function hydrateLobby(rawLobby) {
     roundCounter: Number.isFinite(roundCounterRaw)
       ? Math.max(0, Math.floor(roundCounterRaw))
       : (Number(rawLobby.activeRound?.roundNumber) || 0),
-    recentPromptKeys: Array.isArray(rawLobby.recentPromptKeys)
-      ? rawLobby.recentPromptKeys.filter(Boolean).slice(-MAX_RECENT_PROMPT_KEYS)
+    promptHistory: (() => {
+      const history = createLobbyHistory();
+      const raw = rawLobby.promptHistory;
+      if (raw && typeof raw === 'object') {
+        ingestPlayerHistory(history, {
+          seenPromptIds: Array.isArray(raw.seenPromptIds) ? raw.seenPromptIds : [...(raw.seen || [])],
+          blockedPromptIds: Array.isArray(raw.blockedPromptIds) ? raw.blockedPromptIds : [...(raw.blocked || [])],
+        });
+      }
+      return history;
+    })(),
+    sessionPromptIds: Array.isArray(rawLobby.sessionPromptIds)
+      ? rawLobby.sessionPromptIds.filter((value) => typeof value === 'string')
       : [],
   };
 }
@@ -601,6 +682,7 @@ function buildStoreCore({
   writeLobbyRaw,
   removeLobbyRaw,
   shutdown = async () => {},
+  getLayerPool = () => null,
 }) {
   const helpers = createStoreHelpers({ sessionTokenTtlMs });
   let isPlayerConnectedHook = () => true;
@@ -630,7 +712,7 @@ function buildStoreCore({
     const lobby = hydrateLobby(nextLobby);
     if (!lobby) return null;
     lobby.updatedAt = nowIso();
-    await writeLobbyRaw(lobby.code, lobby);
+    await writeLobbyRaw(lobby.code, lobbyForPersistence(lobby));
     return lobby;
   }
 
@@ -640,10 +722,20 @@ function buildStoreCore({
     return removeLobbyRaw(normalized);
   }
 
-  async function createLobby({ hostPlayer, hostName, maxPlayers, settings, hostAuthUserId = '' } = {}) {
+  async function createLobby({
+    hostPlayer,
+    hostName,
+    maxPlayers,
+    settings,
+    hostAuthUserId = '',
+    seenPromptIds,
+    blockedPromptIds,
+  } = {}) {
     const code = await ensureUniqueCode();
     const createdAt = nowIso();
     const host = sanitizePlayer(hostPlayer, { fallbackName: hostName || 'Host', forceHost: true });
+    const promptHistory = createLobbyHistory();
+    ingestPlayerHistory(promptHistory, { seenPromptIds, blockedPromptIds });
     const lobby = {
       code,
       status: 'waiting',
@@ -666,14 +758,15 @@ function buildStoreCore({
       playerSessions: {},
       activeRound: null,
       roundCounter: 0,
-      recentPromptKeys: [],
+      promptHistory,
+      sessionPromptIds: [],
     };
     lobby.playerSessions[host.id] = {
       token: randomSessionToken(),
       issuedAt: Date.now(),
       expiresAt: Date.now() + sessionTokenTtlMs,
     };
-    await writeLobbyRaw(code, lobby);
+    await writeLobbyRaw(code, lobbyForPersistence(lobby));
     return {
       lobby,
       player: host,
@@ -681,7 +774,7 @@ function buildStoreCore({
     };
   }
 
-  async function upsertPlayer(code, playerInput, providedSessionToken = '') {
+  async function upsertPlayer(code, playerInput, providedSessionToken = '', historyPayload = {}) {
     const lobby = await getLobby(code);
     if (!lobby) return { error: 'not-found' };
     if (lobby.status === 'started') return { error: 'already-started' };
@@ -719,6 +812,7 @@ function buildStoreCore({
         personaImageSrc: incoming.personaImageSrc || existingByClient.personaImageSrc,
       };
       lobby.players = lobby.players.map((player) => (player.id === merged.id ? merged : player));
+      ingestPlayerHistory(lobby.promptHistory, historyPayload);
       const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, merged.id);
       await saveLobby(lobby);
       return { lobby, player: merged, sessionToken };
@@ -733,6 +827,7 @@ function buildStoreCore({
     incoming.isReady = false;
     incoming.joinedAt = nowIso();
     lobby.players.push(incoming);
+    ingestPlayerHistory(lobby.promptHistory, historyPayload);
     const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, incoming.id);
     await saveLobby(lobby);
     return { lobby, player: incoming, sessionToken };
@@ -788,6 +883,7 @@ function buildStoreCore({
       lobby.activeRound.voteTargetCount = lobby.players.length;
       lobby.activeRound.voteCompletionCount = Object.values(lobby.activeRound.votesByPlayerId).filter(Boolean).length;
     }
+    if (lobby.activeRound) applyBoxLeaver(lobby.activeRound, playerId);
     if (!lobby.players.length) {
       await deleteLobby(code);
       return { lobby: null };
@@ -1011,7 +1107,8 @@ function buildStoreCore({
     if (!active || normalizeRoundPhase(active.phase, active.roundTypeId) !== 'lobby-pending') {
       return { error: 'round-already-configured' };
     }
-    const roundTypeId = String(payload.roundTypeId || '').trim() || 'prompt';
+    const requestedRoundTypeId = String(payload.roundTypeId || '').trim();
+    const roundTypeId = requestedRoundTypeId || 'prompt';
     const categoryId = String(payload.categoryId || 'sports').trim() || 'sports';
     const preferredPromptKey = String(payload.promptKey || '').trim();
     const rc = Number(lobby.roundCounter);
@@ -1027,11 +1124,12 @@ function buildStoreCore({
         preferredPromptKey,
       );
     } else {
-      nextRound = buildAuthoritativeRound(lobby.players, roundNumber, lobby.recentPromptKeys || []);
+      nextRound = buildAuthoritativeRound(lobby, roundNumber, getLayerPool, requestedRoundTypeId);
     }
     if (!nextRound) return { error: 'round-generation-failed' };
     lobby.activeRound = nextRound;
     lobby.roundCounter = roundNumber;
+    recordRoundInSession(lobby, nextRound);
     lobby.recentPromptKeys = [...(lobby.recentPromptKeys || []), nextRound.promptKey]
       .filter(Boolean)
       .slice(-MAX_RECENT_PROMPT_KEYS);
@@ -1517,6 +1615,7 @@ export function toClientSnapshot(lobby) {
 export function createInMemoryLobbyStore({
   sessionTokenTtlMs = 1000 * 60 * 60 * 12,
   lobbyIdleTtlMs = DEFAULT_LOBBY_IDLE_TTL_MS,
+  mashupLayerManifests = MASHUP_LAYER_MANIFESTS,
 } = {}) {
   const lobbies = new Map();
   async function ensureUniqueCode() {
@@ -1548,6 +1647,7 @@ export function createInMemoryLobbyStore({
     shutdown: async () => {
       clearInterval(sweepTimer);
     },
+    getLayerPool: createLayerPoolGetter(mashupLayerManifests),
   });
 }
 
@@ -1556,6 +1656,7 @@ export function createRedisLobbyStore({
   keyPrefix = 'pof:lobby',
   sessionTokenTtlMs = 1000 * 60 * 60 * 12,
   lobbyIdleTtlMs = DEFAULT_LOBBY_IDLE_TTL_MS,
+  mashupLayerManifests = MASHUP_LAYER_MANIFESTS,
 } = {}) {
   if (!redis) throw new Error('Redis client is required');
   const lobbyTtlSeconds = Math.max(60, Math.floor(lobbyIdleTtlMs / 1000));
@@ -1598,6 +1699,7 @@ export function createRedisLobbyStore({
         await redis.quit();
       } catch {}
     },
+    getLayerPool: createLayerPoolGetter(mashupLayerManifests),
   });
 }
 
