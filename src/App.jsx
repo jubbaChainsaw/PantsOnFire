@@ -258,6 +258,13 @@ import {
   IAN_POSTER_VOICE_THEME_NAMES,
 } from "./data/ianPosterThemeVoice";
 import {
+  getIanPosterRoundStingerClip,
+  resolveThemeHostIntroPlayback,
+} from "./data/ianPosterClips";
+import { normalizeThemeSelection } from "./data/themeSelection";
+import IanRoundStinger from "./components/IanRoundStinger.jsx";
+import { usePrefersReducedMotion } from "./lib/prefersReducedMotion";
+import {
   createLobbyTransport,
   createNextRoundOnServer,
   createLobbyOnServer,
@@ -1818,7 +1825,13 @@ function ThemeHostVisual({
   className = "",
   testId = "theme-host-visual",
   preferVideo = false,
+  useIanPosterIntro = false,
 }) {
+  const reducedMotion = usePrefersReducedMotion();
+  const introPlayback = useIanPosterIntro
+    ? resolveThemeHostIntroPlayback(themeName, { reducedMotion })
+    : { mode: "fallback", clip: null };
+  const introActive = introPlayback.mode === "ian-poster-intro";
   const hostAssets = useMemo(() => getThemeHostAssets(themeName), [themeName]);
   const animatedHostRaw = useTalkingAnimation({
     enabled: isTalking,
@@ -1829,10 +1842,12 @@ function ThemeHostVisual({
     hostAssets?.idle || getThemeHostFrameSources(themeName, "idle")[0] || "",
   );
   const talkingVideoSrc = resolveBundledAssetSrc(
-    hostAssets?.talkingVideoWebm ||
-      hostAssets?.talkingVideo ||
-      hostAssets?.talkingVideoMp4 ||
-      "",
+    introActive
+      ? introPlayback.clip.mp4
+      : hostAssets?.talkingVideoWebm ||
+          hostAssets?.talkingVideo ||
+          hostAssets?.talkingVideoMp4 ||
+          "",
   );
   const fallbackHostPoster = resolveBundledAssetSrc(
     "/assets/themes/default/hosts/persona-host-idle.png",
@@ -1842,13 +1857,14 @@ function ThemeHostVisual({
   const [videoBroken, setVideoBroken] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoHasPaintedFrame, setVideoHasPaintedFrame] = useState(false);
-  const shouldTryVideo = Boolean(talkingVideoSrc) && (isTalking || preferVideo);
+  const shouldTryVideo =
+    Boolean(talkingVideoSrc) && (isTalking || preferVideo || introActive);
   const showVideoLayer =
     shouldTryVideo &&
     !videoBroken &&
     videoReady &&
     videoHasPaintedFrame &&
-    isTalking;
+    (isTalking || introActive);
 
   useEffect(() => {
     setVideoBroken(false);
@@ -1859,6 +1875,7 @@ function ThemeHostVisual({
   return (
     <div
       data-testid={testId}
+      data-ian-poster-intro={introActive ? introPlayback.clip.slug : undefined}
       className={`relative h-full w-full overflow-hidden bg-black ${className}`}
     >
       {posterImgSrc ? (
@@ -1884,8 +1901,8 @@ function ThemeHostVisual({
         <MultiSourceVideo
           src={talkingVideoSrc}
           className={`absolute inset-0 z-10 h-full w-full object-cover object-top transition-opacity duration-200 ${showVideoLayer ? "opacity-100" : "opacity-0"}`}
-          autoPlay={isTalking || preferVideo}
-          loop={isTalking || preferVideo}
+          autoPlay={isTalking || preferVideo || introActive}
+          loop={isTalking || preferVideo || introActive}
           muted
           playsInline
           preload="auto"
@@ -2194,6 +2211,7 @@ function GameIntroScreen({
               <ThemeHostVisual
                 themeName={theme}
                 isTalking={isTalking}
+                useIanPosterIntro
                 alt="host"
                 className="h-full w-full object-cover object-top"
               />
@@ -2748,9 +2766,17 @@ function HostIntroScreen({
   });
   const canContinue = speechIndex >= speechSteps.length - 1;
   const isTalking = speechIndex < speechSteps.length - 1 || isPlaying;
+  const stingerClip = getIanPosterRoundStingerClip(round.roundTypeId);
+  const [stingerDismissed, setStingerDismissed] = useState(false);
+  const dismissStinger = useCallback(() => {
+    setStingerDismissed(true);
+  }, []);
   useEffect(() => {
     setSpeechIndex(0);
   }, [round.id, round.roundNumber, round.roundTypeId, speechSteps.length]);
+  useEffect(() => {
+    setStingerDismissed(false);
+  }, [round.id, round.roundNumber, round.roundTypeId]);
   useLayoutEffect(() => {
     const nextSize = fitTextToBubble(
       speechBubbleTextRef.current,
@@ -2801,15 +2827,24 @@ function HostIntroScreen({
       <HostDialogueScreenLayout
         hostSlot={
           <div className="flex h-full min-h-0 w-full flex-col rounded-[1.65rem] bg-[#e60096] p-2 shadow-[0_20px_45px_rgba(0,0,0,0.7)]">
-            <div className="min-h-0 flex-1 overflow-hidden rounded-[1.15rem] bg-black">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-[1.15rem] bg-black">
               <ThemeHostVisual
                 themeName={theme}
                 isTalking={isTalking}
                 preferVideo
+                useIanPosterIntro
                 testId="host-intro-visual"
                 alt="host"
                 className="h-full w-full object-cover object-top"
               />
+              {stingerClip && !stingerDismissed ? (
+                <div className="absolute inset-0 z-30">
+                  <IanRoundStinger
+                    roundTypeId={round.roundTypeId}
+                    onDismiss={dismissStinger}
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
         }
@@ -6833,20 +6868,6 @@ function FinalScreen({
   );
 }
 
-function normalizeThemeSelection(themeName, themeOptions = []) {
-  const canonicalTheme = toCanonicalThemeName(themeName || "Default");
-  if (!themeOptions.length) return canonicalTheme;
-  const optionByName = new Map(
-    themeOptions.map((option) => [option.name, option]),
-  );
-  const canonicalOption = optionByName.get(canonicalTheme);
-  if (canonicalOption?.isUnlocked !== false) return canonicalTheme;
-  const defaultOption = optionByName.get("Default");
-  if (defaultOption?.isUnlocked !== false) return "Default";
-  const fallback = themeOptions.find((option) => option.isUnlocked !== false);
-  return fallback?.name || "Default";
-}
-
 function ThemeCardStylePicker({
   themeName,
   selectedStyle,
@@ -7802,8 +7823,9 @@ export default function App() {
   }, [screen]);
   const [isDesktopLandscapeWeb, setIsDesktopLandscapeWeb] = useState(false);
   const [players, setPlayers] = useState(() => {
-    const initialThemeName = toCanonicalThemeName(
+    const initialThemeName = normalizeThemeSelection(
       getStored("imposter-theme-v3", "Default"),
+      [],
     );
     const storedPersonaProfile = normalizePersonaProfile(
       getStored(PERSONA_PROFILE_STORAGE_KEY, DEFAULT_PERSONA_PROFILE),
@@ -7816,8 +7838,8 @@ export default function App() {
   });
   const [liarCount, setLiarCount] = useState(1);
   const [onlineRoundTypeIds, setOnlineRoundTypeIds] = useState(["prompt"]);
-  const [nameTheme, setNameTheme] = useState(
-    toCanonicalThemeName(getStored("imposter-theme-v3", "Default")),
+  const [nameTheme, setNameTheme] = useState(() =>
+    normalizeThemeSelection(getStored("imposter-theme-v3", "Default"), []),
   );
   const [personaOnlyMode, setPersonaOnlyMode] = useState(
     getStored("imposter-persona-only-v1", false),
