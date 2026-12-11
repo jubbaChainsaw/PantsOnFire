@@ -54,17 +54,12 @@ export function sanitizeBannedWords(categoryName, hint, main, imposter, words) {
   return selected.slice(0, 5);
 }
 
-import {
-  PICTURE_DLC_MANIFESTS,
-  buildPictureRoundsFromManifest,
-  validatePictureDlcManifest,
-} from './pictureDlcManifests.js';
+import { buildDefaultHotSeatCategories } from './buildDefaultHotSeatCategories.js';
 import {
   NAME_AND_BLAME_ROUNDS as UPLOADED_NAME_AND_BLAME_ROUNDS,
   SOUND_CLUES_ROUNDS as UPLOADED_SOUND_CLUES_ROUNDS,
 } from './specialRoundPromptPools.js';
 import { buildTwoTruthsOneFireRoundsForCategory } from './twoTruthsOneFirePrompts.js';
-import { buildDefaultHotSeatCategories } from './buildDefaultHotSeatCategories.js';
 
 export const DEFAULT_CATEGORIES = buildDefaultHotSeatCategories();
 
@@ -296,7 +291,7 @@ const SOUND_OFF_ADULT_IMPOSTER = [
   'Nightclub crowd chant',
   'Poker chips on table',
   'Wine bottle cork pop',
-  'Elevator ding at hotel',
+  'Lift ding at hotel',
   'Taxi meter beep',
   'Open mic crowd clap',
   'Sneakers on hallway tiles',
@@ -548,24 +543,26 @@ OPINION_ROUNDS.push(
   ...buildOpinionBatch(true, 50)
 );
 
+let pictureRoundsPromise = null;
+
+export function loadPictureAndPairsRounds() {
+  if (!pictureRoundsPromise) {
+    pictureRoundsPromise = import('./pictureDlcManifests.js').then((mod) => {
+      MEDIA_ROUNDS.picture = mod.buildAllPictureDlcRounds();
+      MEDIA_ROUNDS.pairs = mod.buildAllPairsDlcRounds();
+      refreshLoadedMediaBannedWords();
+      return mod.PICTURE_DLC_MANIFESTS;
+    });
+  }
+  return pictureRoundsPromise;
+}
+
 function buildPicturePromptRounds() {
-  return PICTURE_DLC_MANIFESTS
-    .filter(
-      (manifest) =>
-        validatePictureDlcManifest(manifest) &&
-        String(manifest.roundType || 'picture').trim() !== 'pairs',
-    )
-    .flatMap((manifest) => buildPictureRoundsFromManifest(manifest));
+  return [];
 }
 
 function buildPairsPromptRounds() {
-  return PICTURE_DLC_MANIFESTS
-    .filter(
-      (manifest) =>
-        validatePictureDlcManifest(manifest) &&
-        String(manifest.roundType || '').trim() === 'pairs',
-    )
-    .flatMap((manifest) => buildPictureRoundsFromManifest(manifest));
+  return [];
 }
 
 export const MEDIA_ROUNDS = {
@@ -733,6 +730,15 @@ function ensureBannedWordCoverage() {
     const key = `noise::global::${index}`;
     BANNED_WORD_BANK[key] = autoBannedWords(prompt, BANNED_WORD_BANK[key] || []);
   });
+  Object.keys(MEDIA_ROUNDS).forEach((type) => {
+    MEDIA_ROUNDS[type].forEach((prompt, index) => {
+      const key = `${type}::global::${index}`;
+      BANNED_WORD_BANK[key] = autoBannedWords(prompt, BANNED_WORD_BANK[key] || []);
+    });
+  });
+}
+
+function refreshLoadedMediaBannedWords() {
   Object.keys(MEDIA_ROUNDS).forEach((type) => {
     MEDIA_ROUNDS[type].forEach((prompt, index) => {
       const key = `${type}::global::${index}`;

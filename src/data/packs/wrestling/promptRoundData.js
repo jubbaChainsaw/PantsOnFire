@@ -13,7 +13,7 @@ const WRESTLING_PROMPT_PAIRS = [
   ['Top rope splash', 'Top rope elbow'],
   ['Intercontinental title', 'United States title'],
   ['World heavyweight title', 'Universal title'],
-  ['Title defense', 'Number one contender match'],
+  ['Title defence', 'Number one contender match'],
   ['Face turn', 'Heel turn'],
   ['Promo segment', 'Backstage interview'],
   ['Faction entrance', 'Solo entrance'],

@@ -13,6 +13,12 @@ import { WebView } from 'react-native-webview';
 import Purchases from 'react-native-purchases';
 import * as FileSystem from 'expo-file-system/legacy';
 import { unzip } from 'fflate';
+import {
+  assertSafePackId,
+  assertSafeZipEntry,
+  hashesMatch,
+  sha256HexSync,
+} from './nativeShell/contentPackSafety.js';
 import Constants from 'expo-constants';
 import {
   liveUrlWithCacheBust,
@@ -70,8 +76,12 @@ function base64ToUint8Array(b64) {
 }
 
 function uint8ToBase64(bytes) {
+  const chunkSize = 0x4000;
   let binary = '';
-  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    const slice = bytes.subarray(offset, offset + chunkSize);
+    binary += String.fromCharCode.apply(null, slice);
+  }
   return global.btoa(binary);
 }
 
@@ -309,9 +319,9 @@ async function listInstalledPackIds() {
 }
 
 async function writeUnzippedPack(packId, zipBytes, onProgress) {
-  const tempZip = `${FileSystem.cacheDirectory}pof-pack-${packId}.zip`;
-  const stagingDir = `${FileSystem.cacheDirectory}pof-pack-stage-${packId}/`;
-  const finalDir = `${PACKS_ROOT}${packId}/`;
+  const safePackId = assertSafePackId(packId);
+  const stagingDir = `${FileSystem.cacheDirectory}pof-pack-stage-${safePackId}/`;
+  const finalDir = `${PACKS_ROOT}${safePackId}/`;
 
   await FileSystem.deleteAsync(stagingDir, { idempotent: true });
   await FileSystem.deleteAsync(finalDir, { idempotent: true });
@@ -329,7 +339,8 @@ async function writeUnzippedPack(packId, zipBytes, onProgress) {
   let written = 0;
   for (const name of names) {
     if (name.endsWith('/')) continue;
-    const target = `${stagingDir}${name}`;
+    const safeName = assertSafeZipEntry(name);
+    const target = `${stagingDir}${safeName}`;
     const slash = target.lastIndexOf('/');
     if (slash > 0) {
       await FileSystem.makeDirectoryAsync(target.slice(0, slash), { intermediates: true });
@@ -343,7 +354,6 @@ async function writeUnzippedPack(packId, zipBytes, onProgress) {
   }
 
   await FileSystem.moveAsync({ from: stagingDir, to: finalDir });
-  await FileSystem.deleteAsync(tempZip, { idempotent: true });
 }
 
 const activeDownloads = new Map();
@@ -361,8 +371,12 @@ async function handleContentPackMessage(webViewRef, msg) {
   }
 
   if (msg.type === CONTENT_PACK_MESSAGE.DELETE) {
-    const packId = String(msg.packId || '').trim();
-    if (!packId) return;
+    let packId = '';
+    try {
+      packId = assertSafePackId(msg.packId);
+    } catch {
+      return;
+    }
     await FileSystem.deleteAsync(`${PACKS_ROOT}${packId}/`, { idempotent: true });
     const installedPackIds = await listInstalledPackIds();
     injectNativeContentPackEvent(webViewRef, {
@@ -382,7 +396,17 @@ async function handleContentPackMessage(webViewRef, msg) {
 
   if (msg.type === CONTENT_PACK_MESSAGE.DOWNLOAD) {
     const pack = msg.pack || {};
-    const packId = String(pack.id || '').trim();
+    let packId = '';
+    try {
+      packId = assertSafePackId(pack.id);
+    } catch {
+      injectNativeContentPackEvent(webViewRef, {
+        type: CONTENT_PACK_MESSAGE.ERROR,
+        packId: String(pack.id || ''),
+        error: 'invalid-pack-id',
+      });
+      return;
+    }
     const baseUrl = String(msg.baseUrl || pack.baseUrl || '').trim();
     const file = String(pack.file || '').trim();
     const directUrl = String(msg.downloadUrl || '').trim();
@@ -417,9 +441,10 @@ async function handleContentPackMessage(webViewRef, msg) {
         bytesTotal: Number(pack.sizeBytes) || 0,
       });
 
+      const downloadPath = `${FileSystem.cacheDirectory}${packId}.zip`;
       const download = FileSystem.createDownloadResumable(
         urlToFetch,
-        `${FileSystem.cacheDirectory}${packId}.zip`,
+        downloadPath,
         {},
         (progress) => {
         if (cancelled) return;
@@ -439,10 +464,13 @@ async function handleContentPackMessage(webViewRef, msg) {
         status: 'verifying',
       });
 
-      const b64 = await FileSystem.readAsStringAsync(result.uri, {
+      let encodedZip = await FileSystem.readAsStringAsync(result.uri, {
         encoding: FileSystem.EncodingType.Base64,
       });
-      const zipBytes = base64ToUint8Array(b64);
+      const zipBytes = base64ToUint8Array(encodedZip);
+      encodedZip = '';
+      const digest = sha256HexSync(zipBytes);
+      if (!hashesMatch(digest, pack.sha256)) throw new Error('pack-hash-mismatch');
       await writeUnzippedPack(packId, zipBytes, (loaded, total) => {
         injectNativeContentPackEvent(webViewRef, {
           type: CONTENT_PACK_MESSAGE.PROGRESS,
@@ -480,6 +508,8 @@ async function handleContentPackMessage(webViewRef, msg) {
       await FileSystem.deleteAsync(`${PACKS_ROOT}${packId}/`, { idempotent: true });
     } finally {
       activeDownloads.delete(packId);
+      const downloadPath = `${FileSystem.cacheDirectory}${packId}.zip`;
+      await FileSystem.deleteAsync(downloadPath, { idempotent: true }).catch(() => {});
     }
   }
 }

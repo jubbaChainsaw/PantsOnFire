@@ -43,7 +43,7 @@ function PlayerOneWordStrip({
                 : "border-white/15 bg-white/5 text-white/85"
             }`}
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-[0.55rem] font-bold">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-xs font-bold">
               {(player.name || "?").slice(0, 1).toUpperCase()}
             </span>
             <span className="max-w-[5rem] truncate">{player.name}</span>
@@ -75,7 +75,7 @@ export function OneWordRoundPanel({
   hintLine = ONE_WORD_HINT,
   micAvailable = true,
   micPermissionDenied = false,
-  voiceChatEnabled = true,
+  voiceChatEnabled = false,
   onSubmitTyped = async () => {},
   onDoneSpeaking = async () => {},
   onLocalNext = () => {},

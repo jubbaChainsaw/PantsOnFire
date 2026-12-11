@@ -162,6 +162,14 @@ button, input, select {
   font: inherit;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  [class*="transition"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 .text-left {
   text-align: center !important;
 }

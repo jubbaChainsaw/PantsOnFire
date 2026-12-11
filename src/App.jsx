@@ -1,4 +1,6 @@
 import React, {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -148,7 +150,7 @@ import {
   clearPendingReferralCode,
 } from "./lib/referralAttribution.js";
 import { completeHostedOnlineGameOnServer } from "./lib/altCardUnlockApi.js";
-import NeonPlayerProfileScreen from "./components/neon/NeonPlayerProfileScreen.jsx";
+const NeonPlayerProfileScreen = lazy(() => import("./components/neon/NeonPlayerProfileScreen.jsx"));
 import LobbyPlayerModerationMenu from "./components/online/LobbyPlayerModerationMenu.jsx";
 import { DeleteAccountSettingsPanel } from "./components/DeleteAccountSettingsPanel.jsx";
 import { SiteLegalLinks } from "./components/SiteLegalLinks.jsx";
@@ -216,6 +218,7 @@ import {
   TWO_TRUTHS_ONE_FIRE_ROUNDS,
   BANNED_WORD_BANK,
   sanitizeBannedWords,
+  loadPictureAndPairsRounds,
 } from "./data/categories";
 import {
   buildPresentationsFromSubmissions,
@@ -229,7 +232,8 @@ import NeonTwoTruthsInputScreen from "./components/neon/NeonTwoTruthsInputScreen
 import NeonTwoTruthsVotingScreen from "./components/neon/NeonTwoTruthsVotingScreen.jsx";
 import NeonTwoTruthsRevealScreen from "./components/neon/NeonTwoTruthsRevealScreen.jsx";
 import DoubleTakeSquareRevealCard from "./components/neon/DoubleTakeSquareRevealCard.jsx";
-import { PICTURE_DLC_MANIFESTS } from "./data/pictureDlcManifests";
+import { hasConfirmedOnlineAge, confirmOnlineAge } from "./lib/onlineAgeGate.js";
+import { readStoredReducedMotionMode, storeReducedMotionMode } from "./lib/prefersReducedMotion.js";
 import {
   getHostVoiceSrcCandidatesForLine,
   buildHostIntroSpeechSteps,
@@ -284,9 +288,8 @@ import {
   submitOneWordTurnOnServer,
   toGamePlayers,
 } from "./online/lobbyTransport";
-import { createVoicePartyTransport } from "./online/voicePartyTransport";
 import NeonHomeScreen from "./components/neon/NeonHomeScreen.jsx";
-import NeonStoreScreen from "./components/neon/NeonStoreScreen.jsx";
+const NeonStoreScreen = lazy(() => import("./components/neon/NeonStoreScreen.jsx"));
 import {
   isWebJoinOnlyMode,
   parseJoinCodeFromLocation,
@@ -324,7 +327,9 @@ import {
   ContentPackPromptModal,
   ContentPackSettingsPanel,
 } from "./components/ContentPackDownloadUI.jsx";
-import { BugReportScreen } from "./components/BugReportScreen.jsx";
+const BugReportScreen = lazy(() =>
+  import("./components/BugReportScreen.jsx").then((mod) => ({ default: mod.BugReportScreen })),
+);
 import {
   ONE_WORD_HINT,
   OneWordRoundPanel,
@@ -2281,7 +2286,7 @@ function getRoundRuleText(roundTypeId = "prompt") {
     return "Sound Off: perform your clue as a sound only. No words, no letters, no humming lyrics.";
   }
   if (roundTypeId === "offtopic") {
-    return "Off Topic Defense: truth players share one scenario. Liars got an irrelevant prompt and must argue like it still fits.";
+    return "Off Topic Defence: truth players share one scenario. Liars got an irrelevant prompt and must argue like it still fits.";
   }
   if (roundTypeId === "chain") {
     return "Chain Reaction: everyone gets one clue card. Liars were fed decoy links, so listen for players describing the wrong chain.";
@@ -2753,11 +2758,17 @@ function HostIntroScreen({
       Math.min(current + 1, speechSteps.length - 1),
     );
   }, [speechSteps.length]);
+  const stingerClip = getIanPosterRoundStingerClip(round.roundTypeId);
+  const [stingerDismissed, setStingerDismissed] = useState(false);
+  const stingerBlocking = Boolean(stingerClip) && !stingerDismissed;
+  const dismissStinger = useCallback(() => {
+    setStingerDismissed(true);
+  }, []);
   const { isPlaying, bumpSession, clearAdvanceTimer } = useHostSpeechAutoAdvance({
     stepIndex: speechIndex,
     stepCount: speechSteps.length,
     lineKey: `${round.id || round.roundNumber}-${currentStep.id}`,
-    voiceEnabled: voicePlaybackEnabled && bundledHostBanterAllowed && Boolean(currentStep.voice),
+    voiceEnabled: !stingerBlocking && voicePlaybackEnabled && bundledHostBanterAllowed && Boolean(currentStep.voice),
     voiceLine: currentStep.voice,
     nextVoiceLine: nextStep?.voice || "",
     themeName: theme,
@@ -2766,11 +2777,6 @@ function HostIntroScreen({
   });
   const canContinue = speechIndex >= speechSteps.length - 1;
   const isTalking = speechIndex < speechSteps.length - 1 || isPlaying;
-  const stingerClip = getIanPosterRoundStingerClip(round.roundTypeId);
-  const [stingerDismissed, setStingerDismissed] = useState(false);
-  const dismissStinger = useCallback(() => {
-    setStingerDismissed(true);
-  }, []);
   useEffect(() => {
     setSpeechIndex(0);
   }, [round.id, round.roundNumber, round.roundTypeId, speechSteps.length]);
@@ -2828,15 +2834,17 @@ function HostIntroScreen({
         hostSlot={
           <div className="flex h-full min-h-0 w-full flex-col rounded-[1.65rem] bg-[#e60096] p-2 shadow-[0_20px_45px_rgba(0,0,0,0.7)]">
             <div className="relative min-h-0 flex-1 overflow-hidden rounded-[1.15rem] bg-black">
-              <ThemeHostVisual
-                themeName={theme}
-                isTalking={isTalking}
-                preferVideo
-                useIanPosterIntro
-                testId="host-intro-visual"
-                alt="host"
-                className="h-full w-full object-cover object-top"
-              />
+              {!stingerBlocking ? (
+                <ThemeHostVisual
+                  themeName={theme}
+                  isTalking={isTalking}
+                  preferVideo
+                  useIanPosterIntro
+                  testId="host-intro-visual"
+                  alt="host"
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : null}
               {stingerClip && !stingerDismissed ? (
                 <div className="absolute inset-0 z-30">
                   <IanRoundStinger
@@ -3227,7 +3235,7 @@ function AccountGateScreen({ onSignedIn }) {
                 />
               </div>
               {cloudError && (
-                <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-100">
+                <div role="alert" className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-100">
                   {cloudError}
                 </div>
               )}
@@ -3315,7 +3323,7 @@ function AccountGateScreen({ onSignedIn }) {
               </div>
             )}
             {error && (
-              <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-100">
+              <div role="alert" className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-100">
                 {error}
               </div>
             )}
@@ -3326,7 +3334,7 @@ function AccountGateScreen({ onSignedIn }) {
               {mode === "register" ? "Create Fibber account" : "Log in"}
             </Button>
           </form>
-          <p className="mt-4 text-center text-[0.65rem] text-white/55">
+          <p className="mt-4 text-center text-xs text-white/80">
             Device accounts stay on this browser. Use a cloud account to sync
             with mobile and server-driven entitlements.
           </p>
@@ -3430,7 +3438,7 @@ function HomeScreen({
             {username && <span className="text-white/65">(@{username})</span>}
           </div>
           {accountTierLabel && (
-            <div className="mt-1 text-center text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-amber-200/90">
+            <div className="mt-1 text-center text-xs font-semibold uppercase tracking-[0.22em] text-amber-200/90">
               {accountTierLabel}
             </div>
           )}
@@ -7026,6 +7034,36 @@ function SettingsToggleRow({
   );
 }
 
+function ReducedMotionSettingsRow() {
+  const [mode, setMode] = useState(() => readStoredReducedMotionMode());
+  return (
+    <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5">
+      <div className="pof-heading text-lg text-white">Reduced motion</div>
+      <p className="pof-desc mt-1 text-sm text-white/75">
+        Follow your device, always reduce motion, or keep animations on.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {[
+          ['system', 'Match device'],
+          ['on', 'Reduce'],
+          ['off', 'Allow'],
+        ].map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={`min-h-11 rounded-full px-4 py-2 text-sm font-black ${
+              mode === value ? 'bg-yellow-300 text-zinc-950' : 'bg-white/10 text-white'
+            }`}
+            onClick={() => setMode(storeReducedMotionMode(value))}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SettingsSliderRow({ title, description, value, onChange, suffix }) {
   return (
     <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5">
@@ -7081,6 +7119,7 @@ function SettingsScreen({
   onReportBug = () => {},
   cloudSignedIn = false,
   onDeleteAccount = () => {},
+  pictureDlcManifests = [],
 }) {
   const [effectsEnabled, setEffectsEnabled] = useState(true);
   const [largeText, setLargeText] = useState(false);
@@ -7122,7 +7161,7 @@ function SettingsScreen({
       })),
     [allCategories],
   );
-  const creditItems = buildSettingsCreditItems([...PICTURE_DLC_MANIFESTS, ...MASHUP_LAYER_MANIFESTS], [
+  const creditItems = buildSettingsCreditItems([...(pictureDlcManifests || []), ...MASHUP_LAYER_MANIFESTS], [
     {
       name: "Pexels",
       blurb: "Royalty-free photo provider used by the picture-pack importer.",
@@ -7336,12 +7375,13 @@ function SettingsScreen({
             />
             <SettingsToggleRow
               title="Voice chat (online)"
-              description="When off, you won't join live voice in online lobbies (text chat still works)."
-              checked={audioSettings.voiceChatEnabled !== false}
+              description="Off until you switch it on. Text chat still works."
+              checked={audioSettings.voiceChatEnabled === true}
               onCheckedChange={(next) =>
                 setAudioSettings((cur) => ({ ...cur, voiceChatEnabled: next }))
               }
             />
+            <ReducedMotionSettingsRow />
             <SettingsToggleRow
               title="IAN HOST COMMENTARY"
               description="When off, Ian’s voice lines stay silent. Music, sound effects, and party voice chat are unchanged. You’ll still see on-screen text."
@@ -7885,24 +7925,16 @@ export default function App() {
       Object.fromEntries(DEFAULT_CATEGORIES.map((c) => [c.id, true])),
     ),
   );
+  const [pictureDlcManifests, setPictureDlcManifests] = useState([]);
   const [enabledPicturePacks, setEnabledPicturePacks] = useState(
-    getStored(
-      "imposter-enabled-picture-packs-v1",
-      normalizeEnabledPicturePacks({}, PICTURE_DLC_MANIFESTS),
-    ),
+    getStored("imposter-enabled-picture-packs-v1", {}),
   );
   const [picturePackWeights, setPicturePackWeights] = useState(
-    getStored(
-      "imposter-picture-pack-weights-v1",
-      normalizePackWeights({}, PICTURE_DLC_MANIFESTS),
-    ),
+    getStored("imposter-picture-pack-weights-v1", {}),
   );
   const [enabledPictureReleaseChannels, setEnabledPictureReleaseChannels] =
     useState(
-      getStored(
-        "imposter-enabled-picture-release-channels-v1",
-        normalizeEnabledPictureReleaseChannels({}, PICTURE_DLC_MANIFESTS),
-      ),
+      getStored("imposter-enabled-picture-release-channels-v1", {}),
     );
   const [unlockedThemePackIds, setUnlockedThemePackIds] = useState(
     normalizeUnlockedThemePackIds(
@@ -7913,6 +7945,8 @@ export default function App() {
     readAccountSession(),
   );
   const [onlineMode, setOnlineMode] = useState(false);
+  const [onlineAgeConfirmed, setOnlineAgeConfirmed] = useState(() => hasConfirmedOnlineAge());
+  const [onlineSessionRecovery, setOnlineSessionRecovery] = useState(false);
   const [onlineRole, setOnlineRole] = useState("offline");
   const [lobbyCode, setLobbyCode] = useState("");
   const [onlineHostName, setOnlineHostName] = useState("");
@@ -8015,7 +8049,7 @@ export default function App() {
       musicEnabled: Boolean(fxSettings.music),
       sfxEnabled: Boolean(fxSettings.sfx),
       hapticsEnabled: Boolean(fxSettings.haptics),
-      voiceChatEnabled: fxSettings.voiceChat !== false,
+      voiceChatEnabled: fxSettings.voiceChat === true,
       musicVol: Number(fxSettings.musicVol) || 60,
       sfxVol: Number(fxSettings.sfxVol) || 80,
     };
@@ -8401,8 +8435,8 @@ export default function App() {
   }, []);
   const themeMeta = THEME_META[normalizedThemeName] || THEME_META.Default;
   const availablePicturePackManifests = useMemo(
-    () => PICTURE_DLC_MANIFESTS || [],
-    [],
+    () => pictureDlcManifests || [],
+    [pictureDlcManifests],
   );
   const picturePackReleaseChannelsById = useMemo(
     () =>
@@ -8737,7 +8771,7 @@ export default function App() {
       music: audioSettings.musicEnabled,
       sfx: audioSettings.sfxEnabled,
       haptics: audioSettings.hapticsEnabled !== false,
-      voiceChat: audioSettings.voiceChatEnabled !== false,
+      voiceChat: audioSettings.voiceChatEnabled === true,
       musicVol: audioSettings.musicVol ?? 60,
       sfxVol: audioSettings.sfxVol ?? 80,
     });
@@ -8808,6 +8842,17 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    let cancelled = false;
+    loadPictureAndPairsRounds()
+      .then((manifests) => {
+        if (!cancelled) setPictureDlcManifests(Array.isArray(manifests) ? manifests : []);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  useEffect(() => {
     setEnabledPicturePacks((cur) =>
       normalizeEnabledPicturePacks(cur, availablePicturePackManifests),
     );
@@ -8823,13 +8868,13 @@ export default function App() {
   }, [availablePicturePackManifests]);
   useEffect(() => {
     const phaseAllowsVoice = onlinePhaseAllowsPartyVoice(onlineMode, screen);
-    const userWantsVoice = audioSettings.voiceChatEnabled !== false;
+    const userWantsVoice = audioSettings.voiceChatEnabled === true && onlineAgeConfirmed;
     setOnlineVoiceEnabled(phaseAllowsVoice && userWantsVoice);
     if (!phaseAllowsVoice || !userWantsVoice) {
       setOnlineVoiceMuted(false);
       setPartyTalkingPlayers({});
     }
-  }, [onlineMode, screen, audioSettings.voiceChatEnabled]);
+  }, [onlineMode, screen, audioSettings.voiceChatEnabled, onlineAgeConfirmed]);
   useEffect(() => {
     roundSyncRef.current = round;
   }, [round]);
@@ -9133,6 +9178,7 @@ export default function App() {
     (async () => {
       await disconnectOnlineVoiceTransport();
       try {
+        const { createVoicePartyTransport } = await import("./online/voicePartyTransport.js");
         const transport = await createVoicePartyTransport({
           lobbyCode: effectiveLobbyCode,
           playerId,
@@ -9366,18 +9412,29 @@ export default function App() {
       sessionToken: session?.sessionToken || "",
       onSnapshot: (snapshot) => {
         if (!snapshot) {
-          setOnlineLobbyPlayers([]);
-          setOnlineLobbyStatus("closed");
-          if (onlineRole === "player") {
-            setOnlineLobbyError(
-              "Lobby closed by host. Enter a new code to rejoin.",
-            );
-            setOnlineMode(false);
-            setOnlineRole("offline");
-            setLobbyCode("");
-            setOnlineJoinedPlayerId("");
-            setScreen("online-join");
-          }
+          const codeToCheck = effectiveLobbyCode;
+          setOnlineLobbyError("Connection lost, retrying…");
+          void readLobbySnapshot(codeToCheck)
+            .then((lobby) => {
+              if (lobby) {
+                setOnlineLobbyError("");
+                void onlineTransportRef.current?.syncSnapshot?.();
+                return;
+              }
+              setOnlineLobbyPlayers([]);
+              setOnlineLobbyStatus("closed");
+              setOnlineLobbyError("This lobby has ended.");
+              if (onlineRole === "player") {
+                setOnlineMode(false);
+                setOnlineRole("offline");
+                setLobbyCode("");
+                setOnlineJoinedPlayerId("");
+                setScreen("online-join");
+              }
+            })
+            .catch(() => {
+              setOnlineLobbyError("Connection lost, retrying…");
+            });
           return;
         }
         const snapshotPlayers = Array.isArray(snapshot.players)
@@ -9533,6 +9590,15 @@ export default function App() {
           const kickedId = String(event.payload.playerId || "").trim();
           if (kickedId && kickedId === onlineSessionRef.current?.playerId) {
             setOnlineLobbyError("You were removed from this lobby by the host.");
+            void leaveOnlineLobby({ nextScreen: "online-join" });
+          }
+        }
+        if (event?.type === "player-removed" && event?.payload?.reason === "not-ready") {
+          const removedId = String(event.payload.playerId || "").trim();
+          if (removedId && removedId === onlineSessionRef.current?.playerId) {
+            setOnlineLobbyError(
+              "You were not ready when the host started, so you were removed from the lobby.",
+            );
             void leaveOnlineLobby({ nextScreen: "online-join" });
           }
         }
@@ -9969,8 +10035,32 @@ export default function App() {
     const currentSession = onlineSessionRef.current;
     const hostSessionToken = currentSession?.sessionToken || "";
     if (!hostSessionToken) {
+      const stored = currentSession;
+      if (stored?.playerId && stored?.sessionToken) {
+        try {
+          const resumed = await resumeLobbySessionOnServer(lobbyCode, {
+            playerId: stored.playerId,
+            sessionToken: stored.sessionToken,
+            clientId: onlineClientId,
+          });
+          if (resumed?.sessionToken) {
+            const nextSession = {
+              ...(stored || {}),
+              sessionToken: resumed.sessionToken,
+              playerId: resumed.player?.id || stored.playerId,
+            };
+            onlineSessionRef.current = nextSession;
+            setStoredOnlineSession(nextSession);
+            onlineTransportRef.current?.updateSessionToken(nextSession.sessionToken);
+            return createNextOnlineRound({ openHostIntro });
+          }
+        } catch {
+          /* offer rejoin below */
+        }
+      }
+      setOnlineSessionRecovery(true);
       setOnlineLobbyError(
-        "Host session token missing. Please leave and recreate the lobby.",
+        "We could not refresh your host session. Rejoin this lobby, or start a new one.",
       );
       return null;
     }
@@ -10158,7 +10248,7 @@ export default function App() {
     if (!fallbackCategory?.id) return;
     chooseCategory(fallbackCategory.id);
   }, [screen, selectedRoundType, categoryOptions, activeCategories]);
-  function chooseCategory(categoryId) {
+  async function chooseCategory(categoryId) {
     const category = activeCategories.find((c) => c.id === categoryId);
     if (!category) return;
     if (roundNumber > 1 && !selectedRoundType) return;
@@ -10219,21 +10309,24 @@ export default function App() {
       })();
       return;
     }
-    const built = buildLocalRound(
-      players,
-      category,
-      roundNumber,
-      liarCount,
-      devicePromptHistory.getHistoryMap(),
-      selectedTypeForRound,
-      {
-        enabledPacks: enabledPicturePacks,
-        weights: picturePackWeights,
-        enabledReleaseChannels: enabledPictureReleaseChannels,
-        releaseChannelsByPackId: picturePackReleaseChannelsById,
-      },
-      devicePromptHistory.getCurrentGameIndex(),
-    );
+    const built = await (async () => {
+      await loadPictureAndPairsRounds();
+      return buildLocalRound(
+        players,
+        category,
+        roundNumber,
+        liarCount,
+        devicePromptHistory.getHistoryMap(),
+        selectedTypeForRound,
+        {
+          enabledPacks: enabledPicturePacks,
+          weights: picturePackWeights,
+          enabledReleaseChannels: enabledPictureReleaseChannels,
+          releaseChannelsByPackId: picturePackReleaseChannelsById,
+        },
+        devicePromptHistory.getCurrentGameIndex(),
+      );
+    })();
     if (!built) return;
     setRound(built);
     setPreviousRoundType(built.roundTypeId);
@@ -11080,6 +11173,10 @@ export default function App() {
       !currentSession?.sessionToken
     )
       return;
+    if (!onlineAgeConfirmed) {
+      setOnlineLobbyError("Confirm you are 13 or older before using online chat.");
+      return;
+    }
     onlineTransportRef.current?.sendPartyMessage({
       playerId: currentSession.playerId,
       sessionToken: currentSession.sessionToken,
@@ -11226,6 +11323,7 @@ export default function App() {
         />
       )}
       {screen === "player-profile" && (
+        <Suspense fallback={null}>
         <NeonPlayerProfileScreen
           profile={playerProfile}
           unlockedAltCardThemeKeys={unlockedAltCardThemeKeys}
@@ -11234,6 +11332,7 @@ export default function App() {
           cloudSignedIn={isCloudAuthProvider(accountSession?.authProvider)}
           onBack={() => setScreen("home")}
         />
+        </Suspense>
       )}
       {screen === "development-progress" && (
         <DevelopmentProgressScreen
@@ -11444,8 +11543,33 @@ export default function App() {
                 Reconnect-safe session active on this device.
               </p>
               {onlineLobbyError && (
-                <div className="mt-3 rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-sm text-cyan-100">
+                <div role="alert" className="mt-3 rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-sm text-cyan-100">
                   {onlineLobbyError}
+                  {onlineSessionRecovery ? (
+                    <div className="mt-3 flex flex-wrap justify-center gap-2">
+                      <Button
+                        type="button"
+                        className="rounded-full bg-white px-4 py-2 text-sm font-black text-zinc-950"
+                        onClick={() => {
+                          setOnlineSessionRecovery(false);
+                          setScreen("online-join");
+                        }}
+                      >
+                        Rejoin
+                      </Button>
+                      <Button
+                        type="button"
+                        className="rounded-full border border-white/30 bg-transparent px-4 py-2 text-sm font-black text-white"
+                        onClick={() => {
+                          setOnlineSessionRecovery(false);
+                          setOnlineLobbyError("");
+                          void leaveOnlineLobby({ nextScreen: "home" });
+                        }}
+                      >
+                        New lobby
+                      </Button>
+                    </div>
+                  ) : null}
                 </div>
               )}
               <div className="mt-5 text-xs uppercase tracking-[0.22em] text-white/55">
@@ -11938,7 +12062,7 @@ export default function App() {
               hintLine={ONE_WORD_HINT}
               micAvailable={!onlineVoiceMicBlocked}
               micPermissionDenied={onlineVoiceMicBlocked}
-              voiceChatEnabled={audioSettings.voiceChatEnabled !== false}
+              voiceChatEnabled={audioSettings.voiceChatEnabled === true}
               onSubmitTyped={(word) => runOnlineOneWordAction("typed", word)}
               onDoneSpeaking={() => runOnlineOneWordAction("done")}
               onLocalNext={handleLocalOneWordNext}
@@ -12135,12 +12259,14 @@ export default function App() {
         </button>
       )}
       {screen === "bug-report" && (
+        <Suspense fallback={null}>
         <BugReportScreen
           onBack={() => setScreen(bugReportReturnScreen || "home")}
           theme={canonicalThemeName}
           appContext={bugReportAppContext}
           nativeBridge={nativeDiagnostics}
         />
+        </Suspense>
       )}
       <PartySpeakerOverlay
         onlineMode={onlineMode}
@@ -12149,6 +12275,7 @@ export default function App() {
         themeName={canonicalThemeName}
       />
       {screen === "store" && (
+        <Suspense fallback={null}>
         <NeonStoreScreen
           onBack={() => setScreen("home")}
           onOpenAccount={() => setScreen("account-gate")}
@@ -12258,6 +12385,7 @@ export default function App() {
             return redemption;
           }}
         />
+        </Suspense>
       )}
       {screen === "settings" && (
         <SettingsScreen
@@ -12285,6 +12413,7 @@ export default function App() {
           }
           defaultTab={activeSettingsTab}
           contentPacks={contentPacks}
+          pictureDlcManifests={pictureDlcManifests}
           cloudSignedIn={isCloudAuthProvider(accountSession?.authProvider)}
           onDeleteAccount={handleDeleteCloudAccount}
         />
@@ -12361,6 +12490,48 @@ export default function App() {
         setCustomCategories={setCustomCategories}
       />
       <StartupPreloadOverlay show={!startupGraphicsReady} />
+      <p className="sr-only" aria-live="polite">
+        {screen ? `Screen ${String(screen).replace(/-/g, " ")}` : ""}
+        {round?.phase ? `. Phase ${String(round.phase).replace(/-/g, " ")}` : ""}
+      </p>
+      {!onlineAgeConfirmed && onlineMode ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="online-age-title"
+          className="fixed inset-0 z-[140] flex items-center justify-center bg-black/70 p-4"
+        >
+          <div className="max-w-md rounded-3xl border border-white/20 bg-[#0b1233] p-6 text-white">
+            <h2 id="online-age-title" className="text-xl font-black">
+              Online play is for ages 13 and over
+            </h2>
+            <p className="mt-3 text-sm text-white/80">
+              Confirm you are 13 or older before using online chat and voice with other players.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button
+                type="button"
+                className="rounded-full bg-yellow-300 px-4 py-2 font-black text-zinc-950"
+                onClick={() => {
+                  confirmOnlineAge();
+                  setOnlineAgeConfirmed(true);
+                }}
+              >
+                I am 13 or older
+              </Button>
+              <Button
+                type="button"
+                className="rounded-full border border-white/30 bg-transparent px-4 py-2 font-black text-white"
+                onClick={() => {
+                  void leaveOnlineLobby({ nextScreen: "home" });
+                }}
+              >
+                Leave online
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {achievementUnlockToast ? (
         <div
           className="fixed bottom-6 left-1/2 z-[135] w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 rounded-2xl border border-fuchsia-300/45 bg-fuchsia-500/20 px-4 py-3 pr-10 text-center shadow-[0_12px_32px_rgba(0,0,0,0.45)]"

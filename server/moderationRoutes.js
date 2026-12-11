@@ -1,5 +1,10 @@
 import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { recentLobbyChatMessages } from './lobbyChatContext.js';
+import { normalizeCode, validateLobbyPlayerSession } from './lobbySession.js';
+import { createRateLimiter } from './rateLimit.js';
+
+const reportLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
+const kickLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 
 const REPORT_REASONS = new Set([
   'harassment',
@@ -9,34 +14,10 @@ const REPORT_REASONS = new Set([
   'other',
 ]);
 
-function normalizeCode(raw = '') {
-  return String(raw || '').trim().toUpperCase();
-}
-
-function validateLobbyPlayerSession(lobby, playerId, sessionToken) {
-  if (!lobby) return { error: 'lobby-not-found' };
-  const normalizedPlayerId = String(playerId || '').trim();
-  const normalizedSessionToken = String(sessionToken || '').trim();
-  if (!normalizedPlayerId) return { error: 'player-id-required' };
-  if (!normalizedSessionToken) return { error: 'session-token-required' };
-  const player = Array.isArray(lobby.players)
-    ? lobby.players.find((entry) => String(entry?.id || '') === normalizedPlayerId)
-    : null;
-  if (!player) return { error: 'session-player-missing' };
-  const sessionEntry = lobby.playerSessions?.[normalizedPlayerId] || null;
-  if (!sessionEntry?.token || sessionEntry.token !== normalizedSessionToken) {
-    return { error: 'invalid-session-token' };
-  }
-  if (Number(sessionEntry.expiresAt) <= Date.now()) {
-    return { error: 'session-token-expired' };
-  }
-  return { player };
-}
-
 export function mountModerationRoutes(app, { moderationStore, lobbyStore, io, broadcastSnapshot } = {}) {
   if (!moderationStore || !lobbyStore) return;
 
-  app.post('/api/lobbies/:code/report', async (req, res) => {
+  app.post('/api/lobbies/:code/report', reportLimiter, async (req, res) => {
     const code = normalizeCode(req.params.code);
     const reporterPlayerId = String(req.body?.playerId || '').trim();
     const sessionToken = String(req.body?.sessionToken || '').trim();
@@ -75,7 +56,7 @@ export function mountModerationRoutes(app, { moderationStore, lobbyStore, io, br
     res.status(201).json({ ok: true, reportId: saved.id });
   });
 
-  app.post('/api/lobbies/:code/kick', async (req, res) => {
+  app.post('/api/lobbies/:code/kick', kickLimiter, async (req, res) => {
     const code = normalizeCode(req.params.code);
     const hostPlayerId = String(req.body?.hostPlayerId || '').trim();
     const sessionToken = String(req.body?.sessionToken || '').trim();

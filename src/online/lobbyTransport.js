@@ -206,12 +206,15 @@ export async function readCurrentRoundOnServer(lobbyCode) {
 
 export async function readPrivateRoundOnServer(lobbyCode, { playerId, sessionToken } = {}) {
   const normalizedCode = normalizeCode(lobbyCode);
-  const query = new URLSearchParams({
-    playerId: String(playerId || ''),
-    sessionToken: String(sessionToken || ''),
-  });
   const payload = await requestJson(
-    `/lobbies/${encodeURIComponent(normalizedCode)}/round/private?${query.toString()}`
+    `/lobbies/${encodeURIComponent(normalizedCode)}/round/private`,
+    {
+      method: 'POST',
+      body: {
+        playerId: String(playerId || ''),
+        sessionToken: String(sessionToken || ''),
+      },
+    },
   );
   return {
     round: payload?.round || null,
@@ -420,6 +423,10 @@ export function createLobbyTransport({
     if (closed || !payload) return;
     onEvent({ type: 'player-kicked', payload }, 'socket');
   });
+  socket.on('lobby:player-removed', (payload) => {
+    if (closed || !payload) return;
+    onEvent({ type: 'player-removed', payload }, 'socket');
+  });
   socket.emit('lobby:subscribe', {
     code: normalizedCode,
     playerId: normalizedPlayerId,
@@ -461,6 +468,7 @@ export function createLobbyTransport({
       socket.off('party-chat:message');
       socket.off('party-voice:activity');
       socket.off('lobby:player-kicked');
+      socket.off('lobby:player-removed');
       socket.disconnect();
     },
   };

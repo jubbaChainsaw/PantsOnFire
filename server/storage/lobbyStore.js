@@ -24,8 +24,10 @@ import { MASHUP_LAYER_MANIFESTS } from '../../src/data/generatedMashupLayerManif
 import {
   createLobbyHistory,
   ingestPlayerHistory,
+  restoreServerHistory,
   toPickerHistory,
 } from '../../src/prompts/lobbyHistoryMerge.js';
+import { clearLobbyChatContext } from '../lobbyChatContext.js';
 
 const LOBBY_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LOBBY_CODE_LENGTH = 6;
@@ -147,20 +149,55 @@ function generateLobbyCode() {
   return code;
 }
 
+function capText(value, max) {
+  return String(value || '').trim().slice(0, max);
+}
+
+function safePersonaImageSrc(value) {
+  const src = capText(value, 240);
+  if (!src.startsWith('/assets/') || src.includes('..') || src.includes('\\')) return '';
+  return src;
+}
+
+function safePlayerColor(value) {
+  const color = capText(value, 16);
+  if (!color) return '';
+  return /^#?[0-9a-fA-F]{3,8}$/.test(color) ? color : '';
+}
+
+function allocateDisplayName(name, players, exceptId = '') {
+  const base = capText(name, 28) || 'Player';
+  const taken = new Set(
+    (Array.isArray(players) ? players : [])
+      .filter((player) => String(player?.id || '') !== String(exceptId || ''))
+      .map((player) => String(player?.name || '').trim().toLowerCase())
+      .filter(Boolean),
+  );
+  if (!taken.has(base.toLowerCase())) return base;
+  let suffix = 2;
+  let candidate = `${base} (${suffix})`;
+  while (taken.has(candidate.toLowerCase())) {
+    suffix += 1;
+    candidate = `${base} (${suffix})`;
+  }
+  return candidate.slice(0, 32);
+}
+
 function sanitizePlayer(raw = {}, { fallbackName = 'Player', forceHost = false } = {}) {
   const normalizedScore = Number(raw.score);
+  const personaId = capText(raw.personaId, 64).replace(/[^a-z0-9_-]/gi, '');
   return {
-    id: String(raw.id || randomId('opl')),
-    name: String(raw.name || fallbackName).trim() || fallbackName,
-    clientId: String(raw.clientId || ''),
+    id: randomId('opl'),
+    name: capText(raw.name || fallbackName, 32) || capText(fallbackName, 32) || 'Player',
+    clientId: capText(raw.clientId, 80),
     isHost: forceHost ? true : Boolean(raw.isHost),
     isReady: Boolean(raw.isReady),
     joinedAt: raw.joinedAt || nowIso(),
     score: Number.isFinite(normalizedScore) ? Math.max(0, normalizedScore) : 0,
-    color: typeof raw.color === 'string' ? raw.color : '',
-    personaId: typeof raw.personaId === 'string' ? raw.personaId : '',
-    personaBio: typeof raw.personaBio === 'string' ? raw.personaBio : '',
-    personaImageSrc: typeof raw.personaImageSrc === 'string' ? raw.personaImageSrc : '',
+    color: safePlayerColor(raw.color),
+    personaId,
+    personaBio: capText(raw.personaBio, 200),
+    personaImageSrc: safePersonaImageSrc(raw.personaImageSrc),
   };
 }
 
@@ -206,7 +243,7 @@ function sanitizeLobbySettings(raw = {}) {
 function shuffle(items = []) {
   const clone = [...items];
   for (let i = clone.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randomInt(i + 1);
     [clone[i], clone[j]] = [clone[j], clone[i]];
   }
   return clone;
@@ -214,7 +251,7 @@ function shuffle(items = []) {
 
 function pickRandom(items = []) {
   if (!Array.isArray(items) || items.length === 0) return null;
-  return items[Math.floor(Math.random() * items.length)];
+  return items[randomInt(items.length)];
 }
 
 function sanitizeServerBannedWords(categoryName, hint, main, imposter, words) {
@@ -628,13 +665,7 @@ function hydrateLobby(rawLobby) {
       : (Number(rawLobby.activeRound?.roundNumber) || 0),
     promptHistory: (() => {
       const history = createLobbyHistory();
-      const raw = rawLobby.promptHistory;
-      if (raw && typeof raw === 'object') {
-        ingestPlayerHistory(history, {
-          seenPromptIds: Array.isArray(raw.seenPromptIds) ? raw.seenPromptIds : [...(raw.seen || [])],
-          blockedPromptIds: Array.isArray(raw.blockedPromptIds) ? raw.blockedPromptIds : [...(raw.blocked || [])],
-        });
-      }
+      restoreServerHistory(history, rawLobby.promptHistory);
       return history;
     })(),
     sessionPromptIds: Array.isArray(rawLobby.sessionPromptIds)
@@ -712,6 +743,7 @@ function buildStoreCore({
     const lobby = hydrateLobby(nextLobby);
     if (!lobby) return null;
     lobby.updatedAt = nowIso();
+    if (lobby.status === 'ended') clearLobbyChatContext(lobby.code);
     await writeLobbyRaw(lobby.code, lobbyForPersistence(lobby));
     return lobby;
   }
@@ -719,6 +751,7 @@ function buildStoreCore({
   async function deleteLobby(code) {
     const normalized = normalizeCode(code);
     if (!normalized) return false;
+    clearLobbyChatContext(normalized);
     return removeLobbyRaw(normalized);
   }
 
@@ -734,6 +767,7 @@ function buildStoreCore({
     const code = await ensureUniqueCode();
     const createdAt = nowIso();
     const host = sanitizePlayer(hostPlayer, { fallbackName: hostName || 'Host', forceHost: true });
+    host.name = allocateDisplayName(host.name, []);
     const promptHistory = createLobbyHistory();
     ingestPlayerHistory(promptHistory, { seenPromptIds, blockedPromptIds });
     const lobby = {
@@ -805,7 +839,7 @@ function buildStoreCore({
       }
       const merged = {
         ...existingByClient,
-        name: incoming.name,
+        name: allocateDisplayName(incoming.name, lobby.players, existingByClient.id),
         color: incoming.color || existingByClient.color,
         personaId: incoming.personaId || existingByClient.personaId,
         personaBio: incoming.personaBio || existingByClient.personaBio,
@@ -821,9 +855,7 @@ function buildStoreCore({
       return { error: 'lobby-full', maxPlayers: clampLobbyMaxPlayers(lobby.maxPlayers) };
     }
     // Never trust a caller-supplied id that collides with an existing player.
-    if (lobby.players.some((player) => player.id === incoming.id)) {
-      incoming.id = randomId('opl');
-    }
+    incoming.name = allocateDisplayName(incoming.name, lobby.players);
     incoming.isReady = false;
     incoming.joinedAt = nowIso();
     lobby.players.push(incoming);
@@ -1007,8 +1039,12 @@ function buildStoreCore({
         minPlayers: MIN_PLAYERS,
       };
     }
+    let removedNotReady = [];
     if (readyPlayers.length !== lobby.players.length) {
       const readyPlayerIds = new Set(readyPlayers.map((player) => player.id));
+      removedNotReady = lobby.players
+        .filter((player) => !readyPlayerIds.has(player.id))
+        .map((player) => ({ id: player.id, name: player.name || 'Player' }));
       lobby.players = readyPlayers;
       if (lobby.playerSessions && typeof lobby.playerSessions === 'object') {
         lobby.playerSessions = Object.fromEntries(
@@ -1039,7 +1075,7 @@ function buildStoreCore({
     }
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);
-    return { lobby, sessionToken: rotatedHostToken };
+    return { lobby, sessionToken: rotatedHostToken, removedNotReady };
   }
 
   async function createNextRound(code, hostClientId, sessionToken = '') {
@@ -1631,7 +1667,10 @@ export function createInMemoryLobbyStore({
     const cutoff = Date.now() - lobbyIdleTtlMs;
     for (const [code, lobby] of lobbies.entries()) {
       const updatedAt = Date.parse(String(lobby?.updatedAt || lobby?.createdAt || '')) || 0;
-      if (updatedAt < cutoff) lobbies.delete(code);
+      if (updatedAt < cutoff) {
+        lobbies.delete(code);
+        clearLobbyChatContext(code);
+      }
     }
   }, Math.min(lobbyIdleTtlMs, 1000 * 60 * 10));
   sweepTimer.unref?.();

@@ -102,6 +102,7 @@ jobs:
           SFTP_KEY: ${{ secrets.IONOS_SFTP_KEY }}
           SFTP_PORT: ${{ steps.sftp.outputs.port }}
           REMOTE_DIR: ${{ secrets.IONOS_SFTP_REMOTE_DIR }}
+          IONOS_SSH_HOST_KEY: ${{ secrets.IONOS_SSH_HOST_KEY }}
         run: bash scripts/ionosUploadDist.sh
 
       - name: Verify live www.pantsonfire.app build stamps

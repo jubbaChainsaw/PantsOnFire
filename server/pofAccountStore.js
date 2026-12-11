@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS pof_accounts (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS pof_accounts_email_lower_idx ON pof_accounts (lower(email));
+ALTER TABLE pof_accounts ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 1;
 `;
 
 /**
@@ -96,13 +97,14 @@ export function createPoFAccountStore(pool) {
           email: normalizedEmail,
           displayName: name,
           passwordHash,
+          tokenVersion: 1,
         };
         memoryUsersByEmail.set(normalizedEmail, row);
         memoryUsersById.set(id, row);
       }
       return {
         ok: true,
-        user: { id, email: normalizedEmail, displayName: name },
+        user: { id, email: normalizedEmail, displayName: name, tokenVersion: 1 },
       };
     },
 
@@ -115,7 +117,7 @@ export function createPoFAccountStore(pool) {
       let row;
       if (usePg) {
         const res = await pool.query(
-          `SELECT id, email, display_name, password_hash
+          `SELECT id, email, display_name, password_hash, token_version
            FROM pof_accounts WHERE lower(email) = lower($1) LIMIT 1`,
           [normalizedEmail],
         );
@@ -132,6 +134,7 @@ export function createPoFAccountStore(pool) {
           id: String(row.id),
           email: String(row.email || normalizedEmail),
           displayName: String(row.display_name || row.displayName || ''),
+          tokenVersion: Number(row.token_version || row.tokenVersion || 1),
         },
       };
     },
@@ -141,7 +144,7 @@ export function createPoFAccountStore(pool) {
       if (!id) return null;
       if (usePg) {
         const res = await pool.query(
-          `SELECT id, email, display_name FROM pof_accounts WHERE id = $1 LIMIT 1`,
+          `SELECT id, email, display_name, token_version FROM pof_accounts WHERE id = $1 LIMIT 1`,
           [id],
         );
         const row = res.rows[0];
@@ -150,6 +153,7 @@ export function createPoFAccountStore(pool) {
           id: String(row.id),
           email: String(row.email || ''),
           displayName: String(row.display_name || ''),
+          tokenVersion: Number(row.token_version || 1),
         };
       }
       const row = memoryUsersById.get(id);
@@ -158,6 +162,7 @@ export function createPoFAccountStore(pool) {
         id: row.id,
         email: row.email,
         displayName: row.displayName,
+        tokenVersion: Number(row.tokenVersion || 1),
       };
     },
 
@@ -175,6 +180,30 @@ export function createPoFAccountStore(pool) {
         }
       }
       memoryUsersById.delete(id);
+    },
+
+    async changePassword({ userId, password }) {
+      const id = String(userId || '').trim();
+      const pass = String(password || '');
+      if (!id) return { ok: false, error: 'not-found' };
+      if (pass.length < 8) return { ok: false, error: 'password-too-short' };
+      const passwordHash = await hashPassword(pass);
+      if (usePg) {
+        const res = await pool.query(
+          `UPDATE pof_accounts
+             SET password_hash = $2, token_version = COALESCE(token_version, 1) + 1
+           WHERE id = $1
+           RETURNING token_version`,
+          [id, passwordHash],
+        );
+        if (!res.rows[0]) return { ok: false, error: 'not-found' };
+        return { ok: true, tokenVersion: Number(res.rows[0].token_version) };
+      }
+      const row = memoryUsersById.get(id);
+      if (!row) return { ok: false, error: 'not-found' };
+      row.passwordHash = passwordHash;
+      row.tokenVersion = Number(row.tokenVersion || 1) + 1;
+      return { ok: true, tokenVersion: row.tokenVersion };
     },
   };
 }

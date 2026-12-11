@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS pof_account_deletion_requests (
 );
 `;
 
+const REPORT_RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
+
 function newId(prefix) {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 }
@@ -48,7 +50,19 @@ export function createModerationStore(pool) {
   const memoryDeletionRequests = [];
 
   return {
+    async purgeExpiredReports(now = Date.now()) {
+      const cutoff = new Date(now - REPORT_RETENTION_MS).toISOString();
+      if (pool) {
+        await pool.query(`DELETE FROM pof_moderation_reports WHERE created_at < $1`, [cutoff]);
+        return;
+      }
+      for (let index = memoryReports.length - 1; index >= 0; index -= 1) {
+        if (String(memoryReports[index]?.createdAt || '') < cutoff) memoryReports.splice(index, 1);
+      }
+    },
+
     async saveReport(row) {
+      await this.purgeExpiredReports();
       const record = {
         id: newId('rep'),
         lobbyCode: String(row.lobbyCode || '').toUpperCase(),

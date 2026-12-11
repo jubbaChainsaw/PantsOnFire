@@ -1,7 +1,11 @@
 import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { deleteAccountAndPersonalData } from './accountDeletionService.js';
+import { createRateLimiter } from './rateLimit.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const deletionRequestLimiter = createRateLimiter({ windowMs: 60_000, max: 5 });
+const PRIVACY_EMAIL = String(process.env.POF_PRIVACY_EMAIL || 'privacy@pantsonfire.app').trim()
+  || 'privacy@pantsonfire.app';
 
 export function mountAccountDeletionRoutes(
   app,
@@ -52,7 +56,7 @@ export function mountAccountDeletionRoutes(
     res.json({ ok: true, deleted: true });
   });
 
-  app.post('/api/public/account-deletion-request', async (req, res) => {
+  app.post('/api/public/account-deletion-request', deletionRequestLimiter, async (req, res) => {
     const email = String(req.body?.email || '').trim().toLowerCase();
     const note = String(req.body?.note || '').trim();
     if (!EMAIL_RE.test(email)) {
@@ -65,7 +69,7 @@ export function mountAccountDeletionRoutes(
     res.status(202).json({
       ok: true,
       message:
-        'Request received. We will process account deletion within 30 days. You can also email jubbamhc@gmail.com from your account email.',
+        `Request received. We will process account deletion within 30 days. You can also email ${PRIVACY_EMAIL} from your account email.`,
     });
   });
 }

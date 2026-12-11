@@ -28,7 +28,17 @@ trap cleanup EXIT
   echo "put -r ."
 } > "$SFTP_BATCH"
 
-SFTP_ARGS=(-oBatchMode=no -o StrictHostKeyChecking=accept-new -P "$PORT" -b "$SFTP_BATCH")
+mkdir -p "${HOME}/.ssh"
+chmod 700 "${HOME}/.ssh"
+KNOWN_HOSTS="${HOME}/.ssh/known_hosts"
+if [ -z "${IONOS_SSH_HOST_KEY:-}" ]; then
+  echo "::error::IONOS_SSH_HOST_KEY is required. Pin the IONOS host key and set StrictHostKeyChecking=yes." >&2
+  exit 1
+fi
+printf '%s\n' "$IONOS_SSH_HOST_KEY" >> "$KNOWN_HOSTS"
+chmod 600 "$KNOWN_HOSTS"
+
+SFTP_ARGS=(-oBatchMode=no -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS" -P "$PORT" -b "$SFTP_BATCH")
 
 if [ -n "${SFTP_PASS:-}" ]; then
   if ! command -v sshpass >/dev/null 2>&1; then
