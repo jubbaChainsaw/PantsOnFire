@@ -106,6 +106,21 @@ function parseThemeHostTalkingVideos(themeAssetsPath) {
   });
 }
 
+function parseIanPosterClipMp4s(clipsPath, errors) {
+  if (!fs.existsSync(clipsPath)) {
+    errors.push('missing src/data/ianPosterClips.js');
+    return [];
+  }
+  const source = fs.readFileSync(clipsPath, 'utf8');
+  const refs = [...source.matchAll(/['"`](\/assets\/videos\/(?:themes|rounds)\/[a-z0-9-]+\.mp4)['"`]/g)]
+    .map((match) => match[1]);
+  const unique = [...new Set(refs)];
+  if (unique.length !== 33) {
+    errors.push(`expected 33 Ian Poster clip mp4 references, found ${unique.length}`);
+  }
+  return unique;
+}
+
 function lintVideoExtensionInventory(errors) {
   const videosRoot = path.join(publicRoot, 'assets', 'videos');
   const files = walkFiles(videosRoot);
@@ -132,10 +147,12 @@ function main() {
     process.exit(1);
   }
 
+  const clipsPath = path.join(repoRoot, 'src', 'data', 'ianPosterClips.js');
+  const ianPosterRefs = parseIanPosterClipMp4s(clipsPath, errors);
   const coreRefs = parseCoreVideoConstants(appJsPath);
   const byteblitzRefs = parseByteblitzVideoRefs(appJsPath);
   const hostTalkingRefs = parseThemeHostTalkingVideos(themeAssetsPath);
-  const allRefs = [...new Set([...coreRefs, ...byteblitzRefs, ...hostTalkingRefs])];
+  const allRefs = [...new Set([...coreRefs, ...byteblitzRefs, ...hostTalkingRefs, ...ianPosterRefs])];
 
   allRefs.forEach((publicLikePath) => {
     const label = `video reference ${publicLikePath}`;
