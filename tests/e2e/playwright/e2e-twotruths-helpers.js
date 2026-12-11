@@ -14,6 +14,7 @@ function hostLs(suffix = 'a') {
     authProvider: 'local',
   }),
   'pof-content-packs-prompt-dismissed-v1': 'true',
+  'pof-online-age-confirmed': '1',
   'pof-e2e-force-round-type': 'twotruths',
 };
 }
@@ -29,6 +30,7 @@ export function joinerLs(displayName, suffix = 'a') {
       authProvider: 'local',
     }),
     'pof-content-packs-prompt-dismissed-v1': 'true',
+    'pof-online-age-confirmed': '1',
     'pof-e2e-force-round-type': 'twotruths',
   };
 }
@@ -43,10 +45,19 @@ export async function openMultiplayerCreateLobby(page) {
   await page.getByRole('button', { name: 'Create lobby' }).click({ timeout: 30_000 });
 }
 
+async function dismissAgeGate(page) {
+  const confirm = page.getByRole('button', { name: 'I am 13 or older' });
+  if (await confirm.isVisible().catch(() => false)) {
+    await confirm.click();
+  }
+}
+
 export async function seedReadyAndStart(host, joiners) {
   host.once('dialog', (d) => d.accept());
+  await dismissAgeGate(host);
   await host.getByTestId('online-lobby-toggle-ready').click();
   for (const j of joiners) {
+    await dismissAgeGate(j);
     await j.getByTestId('online-lobby-toggle-ready').click();
   }
   await host.getByTestId('online-lobby-start-match').click({ timeout: 30_000 });
