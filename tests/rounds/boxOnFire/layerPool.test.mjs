@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildFixtureManifest } from '../../fixtures/mashup/fixtureLayerManifest.mjs';
 import {
   buildLayerPool, isBoxOnFireAvailable, MIN_LAYERS_FOR_LAUNCH, BOX_ON_FIRE_AVAILABLE,
+  BOX_ON_FIRE_POOL, selectBoxOnFirePool,
 } from '../../../src/rounds/boxOnFire/layerPool.js';
 import { ROUND_TYPES, PASS_THE_PHONE_ROUND_TYPES } from '../../../src/data/roundTypes.js';
 import { MASHUP_LAYER_MANIFESTS } from '../../../src/data/generatedMashupLayerManifests.js';
@@ -42,4 +43,13 @@ test('boxonfire is registered and gated by shipped layers', () => {
   assert.equal(roundType.passThePhoneReady, BOX_ON_FIRE_AVAILABLE);
   assert.equal(BOX_ON_FIRE_AVAILABLE, isBoxOnFireAvailable(buildLayerPool(MASHUP_LAYER_MANIFESTS)));
   assert.equal(PASS_THE_PHONE_ROUND_TYPES.some((t) => t.id === 'boxonfire'), BOX_ON_FIRE_AVAILABLE);
+});
+
+test('adult mode off reuses the filtered launch pool', () => {
+  assert.equal(selectBoxOnFirePool(false), BOX_ON_FIRE_POOL);
+  const adultPool = selectBoxOnFirePool(true);
+  for (const slot of Object.keys(BOX_ON_FIRE_POOL)) {
+    assert.equal(BOX_ON_FIRE_POOL[slot].some((entry) => entry.adultOnly), false);
+    assert.ok(adultPool[slot].length >= BOX_ON_FIRE_POOL[slot].length);
+  }
 });

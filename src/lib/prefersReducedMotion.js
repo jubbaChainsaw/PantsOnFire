@@ -20,7 +20,12 @@ export function storeReducedMotionMode(mode) {
   } catch {
     /* private mode */
   }
-  window.dispatchEvent(new CustomEvent('pof-reduced-motion', { detail: next }));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pof-reduced-motion', { detail: next }));
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.pofReducedMotion = next === 'on' ? 'on' : next === 'off' ? 'off' : 'system';
+    }
+  }
   return next;
 }
 

@@ -36,3 +36,8 @@ export function isBoxOnFireAvailable(pool) {
 
 export const BOX_ON_FIRE_POOL = buildLayerPool(MASHUP_LAYER_MANIFESTS);
 export const BOX_ON_FIRE_AVAILABLE = isBoxOnFireAvailable(BOX_ON_FIRE_POOL);
+
+export function selectBoxOnFirePool(adultMode = false) {
+  if (!adultMode) return BOX_ON_FIRE_POOL;
+  return buildLayerPool(MASHUP_LAYER_MANIFESTS, { adultMode: true });
+}

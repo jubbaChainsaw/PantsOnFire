@@ -552,6 +552,9 @@ export function loadPictureAndPairsRounds() {
       MEDIA_ROUNDS.pairs = mod.buildAllPairsDlcRounds();
       refreshLoadedMediaBannedWords();
       return mod.PICTURE_DLC_MANIFESTS;
+    }).catch((error) => {
+      pictureRoundsPromise = null;
+      throw error;
     });
   }
   return pictureRoundsPromise;

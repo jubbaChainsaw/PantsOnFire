@@ -102,7 +102,7 @@ export default function IanRoundStinger({
         onEnded={dismiss}
         onError={dismiss}
       >
-        {webm ? <source src={webm} type="video/webm" /> : null}
+        {webm ? <source src={webm} type="video/webm" onError={dismiss} /> : null}
         {mp4 ? <source src={mp4} type="video/mp4" onError={dismiss} /> : null}
       </video>
       <button

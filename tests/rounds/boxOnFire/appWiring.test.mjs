@@ -19,7 +19,10 @@ test('round type is a no-category round with a mascot and rule copy', () => {
 
 test('buildLocalRound branches to the shared builder; history is recorded', () => {
   assert.match(between('function buildLocalRound(', 'function calculateRoundResolutionLocal'), /=== "boxonfire"[\s\S]*buildBoxOnFireRound\(/);
+  assert.match(between('function buildLocalRound(', 'function calculateRoundResolutionLocal'), /adultMode = false/);
+  assert.match(between('function buildLocalRound(', 'function calculateRoundResolutionLocal'), /selectBoxOnFirePool\(adultMode\)/);
   assert.match(between('function chooseCategory(', 'setRevealIndex(0)'), /recordBoxHistory\(devicePromptHistory, built\)/);
+  assert.match(between('function chooseCategory(', 'setRevealIndex(0)'), /adultMode,/);
 });
 
 test('screens branch for box rounds', () => {

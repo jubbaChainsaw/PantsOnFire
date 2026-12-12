@@ -146,7 +146,7 @@ const ConspiracyLitePromptRoundData = {
     { hint: 'Government Mystery', main: 'Area 51 cover-up', imposter: 'Secret underground bunkers' },
     { hint: 'Food Theory', main: 'Secret menu code', imposter: 'Shrinkflation sabotage' },
     { hint: 'Celebrity Theory', main: 'Industry clone rumours', imposter: 'Publicity contract rumours' },
-    { hint: 'History Mystery', main: 'Lost civilization map', imposter: 'Hidden ancient technology' },
+    { hint: 'History Mystery', main: 'Lost civilisation map', imposter: 'Hidden ancient technology' },
     { hint: 'Everyday Suspicion', main: 'Birds are drones', imposter: 'Pigeons are camera spies' },
     { hint: 'Tin-foil Take', main: 'Your ex has a burner account watching you', imposter: 'Someone leaked your private voice notes' },
   ],

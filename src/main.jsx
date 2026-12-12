@@ -1,11 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { MotionConfig } from 'framer-motion';
 import './styles.css';
-import {
-  ReducedMotionProvider,
-  readStoredReducedMotionMode,
-} from './lib/prefersReducedMotion.js';
 
 const rootElement = document.getElementById('root');
 
@@ -40,22 +35,6 @@ function renderBootstrapError(error) {
   button.addEventListener('click', () => window.location.reload());
   page.appendChild(card);
   rootElement.appendChild(page);
-}
-
-function MotionPreference({ children }) {
-  const [mode, setMode] = useState(() => readStoredReducedMotionMode());
-  useEffect(() => {
-    const onChange = () => setMode(readStoredReducedMotionMode());
-    window.addEventListener('pof-reduced-motion', onChange);
-    return () => window.removeEventListener('pof-reduced-motion', onChange);
-  }, []);
-  const reducedMotion = mode === 'on' ? 'always' : mode === 'off' ? 'never' : 'user';
-  const override = mode === 'on' ? true : mode === 'off' ? false : undefined;
-  return (
-    <ReducedMotionProvider override={override}>
-      <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>
-    </ReducedMotionProvider>
-  );
 }
 
 class RootErrorBoundary extends React.Component {
@@ -109,6 +88,7 @@ async function bootstrap() {
       ReactDOM.createRoot(rootElement).render(<BoxOnFireDevPreview view={view} />);
       return;
     }
+    const { MotionPreference } = await import('./lib/MotionPreference.jsx');
     const { AuthProvider } = await import('./auth/AuthProvider.jsx');
     const { HostCommentaryProvider } = await import('./context/HostCommentaryContext.js');
     const { default: App } = await import('./App.jsx');
@@ -127,7 +107,6 @@ async function bootstrap() {
       </React.StrictMode>,
     );
   } catch (error) {
-    console.error('[bootstrap] Failed to load app', error);
     renderBootstrapError(error);
   }
 }

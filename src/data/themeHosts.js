@@ -211,7 +211,7 @@ export const THEME_HOST_PERSONAS = {
     passPrompt: 'Pass the phone with grace and absolutely no peeking.',
     roundStingers: [
       "{roundTypeName}, darling. One clue, all charisma, no confession.",
-      "In {roundTypeFlavor}, the liar always over-accessorizes the story.",
+      "In {roundTypeFlavor}, the liar always over-accessorises the story.",
       'Give us confidence, camp, and plausible deniability.',
     ],
   },
@@ -384,7 +384,7 @@ export const THEME_HOST_PERSONAS = {
     name: 'Alibi Kadabra',
     role: 'archmage of suspicious spellwork',
     introHooks: [
-      'One of you has cast a bluff spell and it is unraveling.',
+      'One of you has cast a bluff spell and it is unravelling.',
       'One clue each. No rambling incantations.',
     ],
     onlinePrompt: 'Online arcane channel open: private runes, public judgement.',
@@ -429,7 +429,7 @@ export const THEME_HOST_PERSONAS = {
     name: 'Sir Bluffalot',
     role: 'castle steward of suspicious testimony',
     introHooks: [
-      'The court demands honor, brevity, and fewer fairy tales.',
+      'The court demands honour, brevity, and fewer fairy tales.',
       'One clue each, and no bardic padding.',
     ],
     onlinePrompt: 'Online keep is sealed: private scrolls, public judgement.',

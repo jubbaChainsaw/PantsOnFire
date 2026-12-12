@@ -73,7 +73,7 @@ import { recordBoxHistory } from "./rounds/boxOnFire/recordBoxHistory.js";
 import { collectBoxLayerHistoryIds } from "./rounds/boxOnFire/layerHistoryIds.js";
 import { collectBoxImageSources } from "./rounds/boxOnFire/layerLayout.js";
 import { makeClientRoundSeed } from "./rounds/boxOnFire/seededRng.js";
-import { BOX_ON_FIRE_AVAILABLE, BOX_ON_FIRE_POOL, buildLayerPool } from "./rounds/boxOnFire/layerPool.js";
+import { BOX_ON_FIRE_AVAILABLE, selectBoxOnFirePool } from "./rounds/boxOnFire/layerPool.js";
 import {
   getBoxRuleText, getBoxInstructionLines, getBoxHostExamplePrompts, VOIDED_ROUND_LINE,
 } from "./rounds/boxOnFire/boxOnFireCopy.js";
@@ -1180,6 +1180,7 @@ function buildLocalRound(
     releaseChannelsByPackId: {},
   },
   currentGameIndex = 1,
+  adultMode = false,
 ) {
   const selectedRoundType = selectedRoundTypeId
     ? ROUND_TYPES[selectedRoundTypeId]
@@ -1189,7 +1190,7 @@ function buildLocalRound(
       players,
       roundNumber,
       seed: makeClientRoundSeed(),
-      pool: adultMode ? buildLayerPool(MASHUP_LAYER_MANIFESTS, { adultMode: true }) : BOX_ON_FIRE_POOL,
+      pool: selectBoxOnFirePool(adultMode),
       history: promptHistory,
       currentGameIndex,
       hostLiarCount: liarCount,
@@ -1275,9 +1276,9 @@ function buildLocalRound(
     picturePackConfig.releaseChannelsByPackId,
   );
 
-  const ageFilteredOptions = promptOptions.filter(
-    (item) => !item.prompt?.adultOnly,
-  );
+  const ageFilteredOptions = adultMode
+    ? promptOptions
+    : promptOptions.filter((item) => !item.prompt?.adultOnly);
   if (!ageFilteredOptions.length) return null;
   const selected = selectPromptFromOptions(ageFilteredOptions, {
     packId: effectiveCategory.id,
@@ -4443,7 +4444,7 @@ function OnlineJoinLobbyScreen({
                       type="button"
                       className="pof-sq cyan pof-focus shrink-0"
                       onClick={onRandomizeName}
-                      aria-label="Randomize name"
+                      aria-label="Randomise name"
                     >
                       <Dice6 className="h-4 w-4" />
                     </button>
@@ -4610,6 +4611,9 @@ function OnlineLobbyCodeScreen({
   onBlockPlayer = () => {},
   onKickPlayer = () => {},
   localPlayerIsHost = false,
+  sessionRecovery = false,
+  onRejoin = () => {},
+  onStartNewLobby = () => {},
 }) {
   const readyCount = players.filter((player) =>
     Boolean(player?.isReady),
@@ -4796,8 +4800,26 @@ function OnlineLobbyCodeScreen({
             </div>
           )}
           {onlineStatusNote && (
-            <div className="mt-3 rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-xs text-cyan-100">
+            <div role="alert" className="mt-3 rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-xs text-cyan-100">
               {onlineStatusNote}
+              {sessionRecovery ? (
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
+                  <Button
+                    type="button"
+                    className="rounded-full bg-white px-4 py-2 text-sm font-black text-zinc-950"
+                    onClick={onRejoin}
+                  >
+                    Rejoin
+                  </Button>
+                  <Button
+                    type="button"
+                    className="rounded-full border border-white/30 bg-transparent px-4 py-2 text-sm font-black text-white"
+                    onClick={onStartNewLobby}
+                  >
+                    New lobby
+                  </Button>
+                </div>
+              ) : null}
             </div>
           )}
           {!canStart && (
@@ -4972,7 +4994,7 @@ function SetupScreen(props) {
                 Game Theme
               </div>
               <p className="mt-2 text-sm text-white/75">
-                This impacts randomised names, card styling and in game dialog.
+                This impacts randomised names, card styling and in-game dialogue.
               </p>
               <select
                 value={nameTheme}
@@ -5024,7 +5046,7 @@ function SetupScreen(props) {
                   onClick={randomizeAllPlayersForTheme}
                 >
                   <Dice6 className="mr-2 h-4 w-4" />
-                  Randomize all personas for this theme
+                  Randomise all personas for this theme
                 </Button>
               )}
               <div className="mt-3 rounded-2xl border border-white/10 bg-white/5 p-3">
@@ -5035,7 +5057,7 @@ function SetupScreen(props) {
                     </div>
                     <div className="mt-1 text-xs text-white/70">
                       {hasThemePersonas
-                        ? "Lock randomization to this theme's persona pool and matching portraits."
+                        ? "Lock randomisation to this theme's persona pool and matching portraits."
                         : "No persona pack is available for this theme yet."}
                     </div>
                   </div>
@@ -6110,6 +6132,8 @@ function VotingScreen({
   talkingPlayers = {},
   onToggleChat = () => {},
   votingPlayerOrder = [],
+  canCloseVoting = false,
+  onCloseVoting = () => {},
 }) {
   const leader = players.find((p) => p.id === round.leaderId);
   const localVoters = useMemo(() => {
@@ -6270,16 +6294,28 @@ function VotingScreen({
             )}
           </div>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             {onlineMode ? (
-              <Button
-                className="rounded-[1.5rem] h-14 px-8 bg-yellow-300 text-zinc-950 border-2 border-white"
-                disabled={!canSubmitOnlineVote || submitPending}
-                onClick={onSubmitVotes}
-              >
-                <Vote className="mr-2 h-5 w-5 inline" />
-                {submitPending ? "Submitting vote..." : "Submit my vote"}
-              </Button>
+              <>
+                <Button
+                  className="rounded-[1.5rem] h-14 px-8 bg-yellow-300 text-zinc-950 border-2 border-white"
+                  disabled={!canSubmitOnlineVote || submitPending}
+                  onClick={onSubmitVotes}
+                >
+                  <Vote className="mr-2 h-5 w-5 inline" />
+                  {submitPending ? "Submitting vote..." : "Submit my vote"}
+                </Button>
+                {canCloseVoting ? (
+                  <Button
+                    type="button"
+                    className="rounded-[1.5rem] h-14 px-8 border-2 border-white/40 bg-transparent text-white"
+                    disabled={submitPending}
+                    onClick={onCloseVoting}
+                  >
+                    Close voting
+                  </Button>
+                ) : null}
+              </>
             ) : (
               <button
                 type="button"
@@ -7946,6 +7982,10 @@ export default function App() {
   );
   const [onlineMode, setOnlineMode] = useState(false);
   const [onlineAgeConfirmed, setOnlineAgeConfirmed] = useState(() => hasConfirmedOnlineAge());
+  const [adultMode] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem("pof-adult-mode") === "1";
+  });
   const [onlineSessionRecovery, setOnlineSessionRecovery] = useState(false);
   const [onlineRole, setOnlineRole] = useState("offline");
   const [lobbyCode, setLobbyCode] = useState("");
@@ -8007,6 +8047,8 @@ export default function App() {
   const roundSyncRef = useRef(null);
   const onlineClientIdRef = useRef(getOrCreatePersistentClientId());
   const onlineSessionRef = useRef(getStoredOnlineSession());
+  const phaseAdvanceRequestRef = useRef({ phase: "", requestId: "" });
+  const nextRoundInFlightRef = useRef(null);
   const onlineClientId = onlineClientIdRef.current;
   const [winCondition, setWinCondition] = useState("rounds");
   const [pointsToWin, setPointsToWin] = useState(15);
@@ -8853,6 +8895,7 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    if (availablePicturePackManifests.length === 0) return;
     setEnabledPicturePacks((cur) =>
       normalizeEnabledPicturePacks(cur, availablePicturePackManifests),
     );
@@ -9590,8 +9633,20 @@ export default function App() {
           const kickedId = String(event.payload.playerId || "").trim();
           if (kickedId && kickedId === onlineSessionRef.current?.playerId) {
             setOnlineLobbyError("You were removed from this lobby by the host.");
-            void leaveOnlineLobby({ nextScreen: "online-join" });
+            void leaveOnlineLobby({
+              nextScreen: "online-join",
+              preserveError: true,
+              alreadyRemoved: true,
+            });
           }
+        }
+        if (event?.type === "lobby-closed") {
+          setOnlineLobbyError("This lobby has ended.");
+          void leaveOnlineLobby({
+            nextScreen: "home",
+            preserveError: true,
+            alreadyRemoved: true,
+          });
         }
         if (event?.type === "player-removed" && event?.payload?.reason === "not-ready") {
           const removedId = String(event.payload.playerId || "").trim();
@@ -9599,7 +9654,11 @@ export default function App() {
             setOnlineLobbyError(
               "You were not ready when the host started, so you were removed from the lobby.",
             );
-            void leaveOnlineLobby({ nextScreen: "online-join" });
+            void leaveOnlineLobby({
+              nextScreen: "online-join",
+              preserveError: true,
+              alreadyRemoved: true,
+            });
           }
         }
         if (event?.type === "party-voice-activity" && event?.payload) {
@@ -9876,14 +9935,24 @@ export default function App() {
     const playerId = sessionSnapshot?.playerId || onlineJoinedPlayerId;
     const sessionToken = sessionSnapshot?.sessionToken || "";
     if (!playerId || !sessionToken) {
-      setOnlineLobbyError("Session expired. Rejoin lobby to continue.");
+      setOnlineSessionRecovery(true);
+      setOnlineLobbyError("We could not refresh your host session. Rejoin this lobby, or start a new one.");
       return null;
+    }
+    const expectedPhase = String(roundSyncRef.current?.phase || "");
+    if (phaseAdvanceRequestRef.current.phase !== expectedPhase || !phaseAdvanceRequestRef.current.requestId) {
+      phaseAdvanceRequestRef.current = {
+        phase: expectedPhase,
+        requestId: `phase-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      };
     }
     setOnlinePhasePending(true);
     try {
       const result = await advanceRoundPhaseOnServer(lobbyCode, {
         playerId,
         sessionToken,
+        expectedPhase,
+        requestId: phaseAdvanceRequestRef.current.requestId,
       });
       applyRotatedOnlineSession(
         result?.rotatedSessionToken,
@@ -9966,7 +10035,7 @@ export default function App() {
     }
   }
 
-  async function submitOnlineVotes() {
+  async function submitOnlineVotes({ closeVoting = false } = {}) {
     if (!onlineMode || !lobbyCode) return null;
     const sessionSnapshot = onlineSessionRef.current;
     const playerId = sessionSnapshot?.playerId || onlineJoinedPlayerId;
@@ -9984,6 +10053,7 @@ export default function App() {
         playerId,
         sessionToken,
         votesByPlayerId: votesByPlayerIdToSubmit,
+        closeVoting,
       });
       if (
         result?.rotatedSessionToken &&
@@ -10030,67 +10100,83 @@ export default function App() {
     }
   }
 
+  async function recoverHostSessionToken() {
+    const current = onlineSessionRef.current;
+    if (current?.sessionToken) return current.sessionToken;
+    const stored = getStoredOnlineSession();
+    if (!stored?.playerId || !stored?.sessionToken) return "";
+    const storedCode = String(stored.lobbyCode || "").trim().toUpperCase();
+    if (storedCode && lobbyCode && storedCode !== String(lobbyCode).trim().toUpperCase()) return "";
+    try {
+      const resumed = await resumeLobbySessionOnServer(lobbyCode, {
+        playerId: stored.playerId,
+        sessionToken: stored.sessionToken,
+        clientId: onlineClientId,
+      });
+      if (!resumed?.sessionToken) return "";
+      const nextSession = {
+        ...stored,
+        lobbyCode,
+        role: stored.role || "host",
+        sessionToken: resumed.sessionToken,
+        playerId: resumed.player?.id || stored.playerId,
+      };
+      onlineSessionRef.current = nextSession;
+      setStoredOnlineSession(nextSession);
+      onlineTransportRef.current?.updateSessionToken(nextSession.sessionToken);
+      return nextSession.sessionToken;
+    } catch {
+      return "";
+    }
+  }
+
   async function createNextOnlineRound({ openHostIntro = true } = {}) {
     if (!onlineMode || onlineRole !== "host" || !lobbyCode) return null;
-    const currentSession = onlineSessionRef.current;
-    const hostSessionToken = currentSession?.sessionToken || "";
-    if (!hostSessionToken) {
-      const stored = currentSession;
-      if (stored?.playerId && stored?.sessionToken) {
-        try {
-          const resumed = await resumeLobbySessionOnServer(lobbyCode, {
-            playerId: stored.playerId,
-            sessionToken: stored.sessionToken,
-            clientId: onlineClientId,
-          });
-          if (resumed?.sessionToken) {
-            const nextSession = {
-              ...(stored || {}),
-              sessionToken: resumed.sessionToken,
-              playerId: resumed.player?.id || stored.playerId,
-            };
-            onlineSessionRef.current = nextSession;
-            setStoredOnlineSession(nextSession);
-            onlineTransportRef.current?.updateSessionToken(nextSession.sessionToken);
-            return createNextOnlineRound({ openHostIntro });
-          }
-        } catch {
-          /* offer rejoin below */
-        }
-      }
-      setOnlineSessionRecovery(true);
-      setOnlineLobbyError(
-        "We could not refresh your host session. Rejoin this lobby, or start a new one.",
-      );
-      return null;
-    }
-    try {
-      const result = await createNextRoundOnServer(lobbyCode, {
-        hostClientId: onlineClientId,
-        sessionToken: hostSessionToken,
-      });
-      const rotatedHostToken = result?.rotatedSessionToken || hostSessionToken;
-      if (rotatedHostToken && rotatedHostToken !== hostSessionToken) {
-        const nextSession = {
-          ...(currentSession || {}),
-          sessionToken: rotatedHostToken,
-        };
-        onlineSessionRef.current = nextSession;
-        setStoredOnlineSession(nextSession);
-        onlineTransportRef.current?.updateSessionToken(
-          nextSession.sessionToken,
+    if (nextRoundInFlightRef.current) return nextRoundInFlightRef.current;
+    const work = (async () => {
+      const currentSession = onlineSessionRef.current;
+      let hostSessionToken = currentSession?.sessionToken || "";
+      if (!hostSessionToken) hostSessionToken = await recoverHostSessionToken();
+      if (!hostSessionToken) {
+        setOnlineSessionRecovery(true);
+        setOnlineLobbyError(
+          "We could not refresh your host session. Rejoin this lobby, or start a new one.",
         );
+        return null;
       }
-      if (result?.lobby?.activeRound) {
-        await syncOnlineRoundFromSnapshot(result.lobby, { openHostIntro });
+      try {
+        const result = await createNextRoundOnServer(lobbyCode, {
+          hostClientId: onlineClientId,
+          sessionToken: hostSessionToken,
+        });
+        const rotatedHostToken = result?.rotatedSessionToken || hostSessionToken;
+        if (rotatedHostToken && rotatedHostToken !== hostSessionToken) {
+          const nextSession = {
+            ...(onlineSessionRef.current || currentSession || {}),
+            sessionToken: rotatedHostToken,
+          };
+          onlineSessionRef.current = nextSession;
+          setStoredOnlineSession(nextSession);
+          onlineTransportRef.current?.updateSessionToken(nextSession.sessionToken);
+        }
+        if (result?.lobby?.activeRound) {
+          await syncOnlineRoundFromSnapshot(result.lobby, { openHostIntro });
+        }
+        setOnlineSessionRecovery(false);
+        setOnlineLobbyError("");
+        return result?.lobby?.activeRound || result?.round || null;
+      } catch (error) {
+        setOnlineLobbyError(
+          mapLobbyErrorToMessage(error, "Unable to generate the next round."),
+        );
+        return null;
       }
-      setOnlineLobbyError("");
-      return result?.lobby?.activeRound || result?.round || null;
-    } catch (error) {
-      setOnlineLobbyError(
-        mapLobbyErrorToMessage(error, "Unable to generate the next round."),
-      );
-      return null;
+    })();
+    nextRoundInFlightRef.current = work;
+    try {
+      return await work;
+    } finally {
+      if (nextRoundInFlightRef.current === work) nextRoundInFlightRef.current = null;
     }
   }
 
@@ -10267,10 +10353,12 @@ export default function App() {
     }
     if (onlineMode && onlineRole === "host" && lobbyCode) {
       const sessionSnapshot = onlineSessionRef.current;
-      const hostSessionToken = sessionSnapshot?.sessionToken || "";
+      let hostSessionToken = sessionSnapshot?.sessionToken || "";
+      if (!hostSessionToken) hostSessionToken = await recoverHostSessionToken();
       if (!hostSessionToken) {
+        setOnlineSessionRecovery(true);
         setOnlineLobbyError(
-          "Host session token missing. Please leave and recreate the lobby.",
+          "We could not refresh your host session. Rejoin this lobby, or start a new one.",
         );
         return;
       }
@@ -10325,6 +10413,7 @@ export default function App() {
           releaseChannelsByPackId: picturePackReleaseChannelsById,
         },
         devicePromptHistory.getCurrentGameIndex(),
+        adultMode,
       );
     })();
     if (!built) return;
@@ -10545,14 +10634,19 @@ export default function App() {
     refreshCopy(["winner"]);
     setScreen("final");
   }
-  async function leaveOnlineLobby({ nextScreen = "home" } = {}) {
+  async function leaveOnlineLobby({
+    nextScreen = "home",
+    preserveError = false,
+    alreadyRemoved = false,
+  } = {}) {
     await disconnectOnlineVoiceTransport();
     const normalizedCode = lobbyCode?.trim().toUpperCase();
-    if (normalizedCode) {
+    if (normalizedCode && !alreadyRemoved) {
       try {
         await leaveLobbyOnServer(normalizedCode, {
           role: onlineRole === "host" ? "host" : "player",
-          playerId: onlineJoinedPlayerId || undefined,
+          playerId: onlineJoinedPlayerId || onlineSessionRef.current?.playerId || undefined,
+          sessionToken: onlineSessionRef.current?.sessionToken || "",
         });
       } catch {}
     }
@@ -10567,7 +10661,6 @@ export default function App() {
     setLobbyCode("");
     setOnlineLobbyPlayers([]);
     setOnlineLobbyStatus("idle");
-    setOnlineLobbyError("");
     setOnlineJoinedPlayerId("");
     setOnlinePrivatePrompt(null);
     setOnlinePrivatePromptError("");
@@ -10575,6 +10668,10 @@ export default function App() {
     setOnlineVoteSubmissionPending(false);
     setOnlineVoiceEnabled(false);
     setOnlineVoiceMuted(false);
+    if (!preserveError) {
+      setOnlineLobbyError("");
+      setOnlineSessionRecovery(false);
+    }
     if (nextScreen === "home") {
       setOnlineHostName("");
       setOnlinePlayerName("");
@@ -10982,10 +11079,12 @@ export default function App() {
   async function startOnlineMatch() {
     if (onlineRole !== "host" || !lobbyCode) return;
     const currentSession = onlineSessionRef.current;
-    const hostSessionToken = currentSession?.sessionToken || "";
+    let hostSessionToken = currentSession?.sessionToken || "";
+    if (!hostSessionToken) hostSessionToken = await recoverHostSessionToken();
     if (!hostSessionToken) {
+      setOnlineSessionRecovery(true);
       setOnlineLobbyError(
-        "Host session token missing. Please leave and recreate the lobby.",
+        "We could not refresh your host session. Rejoin this lobby, or start a new one.",
       );
       return;
     }
@@ -11495,6 +11594,16 @@ export default function App() {
           onBlockPlayer={handleBlockLobbyPlayer}
           onKickPlayer={handleKickLobbyPlayer}
           localPlayerIsHost={onlineRole === "host"}
+          sessionRecovery={onlineSessionRecovery}
+          onRejoin={() => {
+            setOnlineSessionRecovery(false);
+            setScreen("online-join");
+          }}
+          onStartNewLobby={() => {
+            setOnlineSessionRecovery(false);
+            setOnlineLobbyError("");
+            void leaveOnlineLobby({ nextScreen: "home" });
+          }}
         />
       )}
       {screen === "persona" && (
@@ -12146,6 +12255,10 @@ export default function App() {
           playSfx={playSfx}
           talkingPlayers={partyTalkingPlayers}
           onToggleChat={() => setPartyChatOpen((current) => !current)}
+          canCloseVoting={onlineMode && onlineRole === "host"}
+          onCloseVoting={() => {
+            void submitOnlineVotes({ closeVoting: true });
+          }}
         />
       )}
       {screen === "liar-reveal" && round && round.voided && (
