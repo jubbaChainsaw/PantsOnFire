@@ -4,6 +4,7 @@ import {
   sanitizeHistoryPayload,
   createLobbyHistory,
   ingestPlayerHistory,
+  restoreServerHistory,
   toPickerHistory,
 } from '../../src/prompts/lobbyHistoryMerge.js';
 import { pickPrompt } from '../../src/prompts/promptPicker.js';
@@ -51,6 +52,14 @@ test('the block applies if any player blocked the prompt, and fallback uses olde
   const { history, currentGameIndex } = toPickerHistory(lobby);
   const picked = pickPrompt({ pool, history, currentGameIndex, rng: () => 0.99 });
   assert.equal(picked.id, 'sports:00000001');
+});
+
+test('server-written history is restored past the per-player client cap', () => {
+  const lobby = createLobbyHistory();
+  const ids = Array.from({ length: 6000 }, (_, index) => `sports:${index.toString(16).padStart(8, '0')}`);
+  restoreServerHistory(lobby, { seenPromptIds: ids, blockedPromptIds: ids.slice(0, 10) });
+  assert.equal(lobby.seen.size, 6000);
+  assert.equal(lobby.blocked.length, 10);
 });
 
 test('a late joiner is merged for the next pick only', () => {

@@ -43,6 +43,15 @@ export function isProductionWebOrigin(req) {
   return PRODUCTION_WEB_HOSTS.has(requestOriginHost(req));
 }
 
+export function allowLocalWebHost() {
+  const raw = process.env.POF_ALLOW_LOCAL_WEB_HOST;
+  if (raw === undefined || String(raw).trim() === '') {
+    return String(process.env.NODE_ENV || '').trim() !== 'production';
+  }
+  const normalized = String(raw).trim().toLowerCase();
+  return normalized !== '0' && normalized !== 'false' && normalized !== 'off';
+}
+
 export function isLocalDevOrigin(req) {
   const host = requestOriginHost(req);
   if (!host) return false;
@@ -58,8 +67,7 @@ export function verifyHostingCredentials(req) {
     return { ok: true, reason: 'enforcement-disabled' };
   }
 
-  const allowLocal =
-    String(process.env.POF_ALLOW_LOCAL_WEB_HOST ?? '1').trim().toLowerCase() !== '0';
+  const allowLocal = allowLocalWebHost();
   if (allowLocal && isLocalDevOrigin(req)) {
     return { ok: true, reason: 'local-dev-origin' };
   }
@@ -107,6 +115,12 @@ export function assertMayMintAppInstallToken(req, res) {
   }
   if (readClientSurface(req) !== NATIVE_SHELL_SURFACE) {
     res.status(403).json({ error: 'native-shell-required' });
+    return false;
+  }
+  const requireAttestation = String(process.env.POF_REQUIRE_DEVICE_ATTESTATION || '').trim() === '1';
+  const attestation = String(req.headers['x-pof-device-attestation'] || '').trim();
+  if (requireAttestation && !attestation) {
+    res.status(503).json({ error: 'device-attestation-not-configured' });
     return false;
   }
   return true;

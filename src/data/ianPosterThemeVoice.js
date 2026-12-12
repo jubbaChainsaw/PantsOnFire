@@ -20,7 +20,7 @@ const CORE_THEME_VOICE_SLUG_BY_NAME = {
 const ROUND_STINGER_TEMPLATES = [
   'Welcome to {roundTypeName}. Keep your clue short and your alibi suspiciously tidy.',
   '{roundTypeName} runs on confidence, nonsense, and someone absolutely overexplaining.',
-  'In {roundTypeFlavor}, one player is bluffing. Please panic in an organized way.',
+  'In {roundTypeFlavor}, one player is bluffing. Please panic in an organised way.',
 ];
 
 function flowCopy(home, setup, chooser, passPhone, revealNormal, revealLiar, discussion, voting, caught, escaped, winner, onlineLobby) {

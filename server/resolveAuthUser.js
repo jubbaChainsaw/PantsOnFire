@@ -1,6 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 import { verifyPoFAccessToken, isPoFAuthConfigured } from './pofAuthJwt.js';
 
+let boundAccountStore = null;
+
+export function bindPoFAccountStore(store) {
+  boundAccountStore = store || null;
+}
+
 function getSupabaseAdmin() {
   const supabaseUrl = String(
     process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '',
@@ -25,6 +31,13 @@ export async function resolveAuthUserFromBearer(req) {
   if (isPoFAuthConfigured()) {
     const pof = verifyPoFAccessToken(token);
     if (pof?.userId) {
+      if (boundAccountStore?.getUserById) {
+        const user = await boundAccountStore.getUserById(pof.userId);
+        if (!user) return { error: 'invalid-token' };
+        const expected = Number(user.tokenVersion || 1);
+        const claimed = Number(pof.tokenVersion || 1);
+        if (expected !== claimed) return { error: 'invalid-token' };
+      }
       return { userId: pof.userId, provider: 'pof' };
     }
   }

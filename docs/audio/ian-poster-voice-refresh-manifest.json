@@ -11636,14 +11636,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense is live. One clue each, and no one reads from a fake script.",
+      "spokenText": "Off Topic Defence is live. One clue each, and no one reads from a fake script.",
       "primaryFilename": "cops-and-robbers_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11669,14 +11669,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense is live. One clue each, and no one reads from a fake script.",
+      "spokenText": "Off Topic Defence is live. One clue each, and no one reads from a fake script.",
       "primaryFilename": "cops-and-robbers_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11702,14 +11702,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense is live. One clue each, and no one reads from a fake script.",
+      "spokenText": "Off Topic Defence is live. One clue each, and no one reads from a fake script.",
       "primaryFilename": "cops-and-robbers_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11742,7 +11742,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11774,7 +11774,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11806,7 +11806,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11839,7 +11839,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11872,7 +11872,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -11905,7 +11905,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -17469,7 +17469,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "chain",
-      "spokenText": "In chain reaction links, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In chain reaction links, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_chain_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17486,7 +17486,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in chain reaction links, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in chain reaction links, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_chain_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_chain_v3.mp3",
@@ -17567,7 +17567,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "nameblame",
-      "spokenText": "In name-and-blame callouts, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In name-and-blame callouts, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_nameblame_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17584,7 +17584,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in name-and-blame callouts, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in name-and-blame callouts, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_nameblame_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_nameblame_v3.mp3",
@@ -17665,7 +17665,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "noise",
-      "spokenText": "In sound-off bluffs, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In sound-off bluffs, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_noise_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17682,7 +17682,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in sound-off bluffs, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in sound-off bluffs, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_noise_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_noise_v3.mp3",
@@ -17698,14 +17698,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Welcome to Off Topic Defense. Keep your clue short and your alibi suspiciously tidy.",
+      "spokenText": "Welcome to Off Topic Defence. Keep your clue short and your alibi suspiciously tidy.",
       "primaryFilename": "default_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -17731,14 +17731,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v2, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense runs on confidence, nonsense, and someone absolutely overexplaining.",
+      "spokenText": "Off Topic Defence runs on confidence, nonsense, and someone absolutely overexplaining.",
       "primaryFilename": "default_stinger_offtopic_v2.mp3",
       "templateSlot": "roundStingers[1]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -17763,7 +17763,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "In off-topic defenses, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In off-topic defences, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_offtopic_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17771,7 +17771,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -17780,7 +17780,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in off-topic defenses, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in off-topic defences, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_offtopic_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_offtopic_v3.mp3",
@@ -17861,7 +17861,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "opinion",
-      "spokenText": "In truth-or-twisted debates, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In truth-or-twisted debates, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_opinion_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17878,7 +17878,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in truth-or-twisted debates, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in truth-or-twisted debates, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_opinion_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_opinion_v3.mp3",
@@ -17959,7 +17959,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "pairs",
-      "spokenText": "In double-take spot-the-difference, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In double-take spot-the-difference, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_pairs_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -17976,7 +17976,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in double-take spot-the-difference, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in double-take spot-the-difference, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_pairs_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_pairs_v3.mp3",
@@ -18057,7 +18057,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "picture",
-      "spokenText": "In flash-frame visuals, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In flash-frame visuals, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_picture_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -18074,7 +18074,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in flash-frame visuals, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in flash-frame visuals, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_picture_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_picture_v3.mp3",
@@ -18155,7 +18155,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "prompt",
-      "spokenText": "In hot-seat clues, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In hot-seat clues, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_prompt_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -18172,7 +18172,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in hot-seat clues, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in hot-seat clues, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_prompt_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_prompt_v3.mp3",
@@ -18253,7 +18253,7 @@
       "category": "round-stinger",
       "context": "Host intro stinger (template v3, {roundTypeFlavor} replaced).",
       "relatedRoundTypeId": "twotruths",
-      "spokenText": "In two-truths-one-fire fibs, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In two-truths-one-fire fibs, one player is bluffing. Please panic in an organised way.",
       "primaryFilename": "default_stinger_twotruths_v3.mp3",
       "templateSlot": "roundStingers[2]",
       "dynamicFields": [
@@ -18270,7 +18270,7 @@
       ],
       "themeName": "Default",
       "themeSlug": "default",
-      "lookupKey": "in two-truths-one-fire fibs, one player is bluffing. please panic in an organized way.",
+      "lookupKey": "in two-truths-one-fire fibs, one player is bluffing. please panic in an organised way.",
       "canonicalThemeName": "Default",
       "repoRelativePreferredPath": "public/assets/audio/host/default/tts/default_stinger_twotruths_v3.mp3",
       "bundledUrlPrimary": "/assets/audio/host/default/tts/default_stinger_twotruths_v3.mp3",
@@ -21228,14 +21228,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense rises from the grave. One clue each, no séance monologues.",
+      "spokenText": "Off Topic Defence rises from the grave. One clue each, no séance monologues.",
       "primaryFilename": "ghosts-and-ghouls_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -21268,7 +21268,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -21301,7 +21301,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -24781,14 +24781,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense is now in session. One clue each, no melodramatic confessions.",
+      "spokenText": "Off Topic Defence is now in session. One clue each, no melodramatic confessions.",
       "primaryFilename": "murder-mystery_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -24821,7 +24821,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -24854,7 +24854,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -28311,14 +28311,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense on deck. One clue only, unless ye fancy the Locker of Lies.",
+      "spokenText": "Off Topic Defence on deck. One clue only, unless ye fancy the Locker of Lies.",
       "primaryFilename": "pirates_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -28351,7 +28351,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -28384,7 +28384,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -31841,14 +31841,14 @@
       "category": "round-stinger",
       "context": "Host intro stinger voice line step 0 / fallback (template v1, {roundTypeName} replaced).",
       "relatedRoundTypeId": "offtopic",
-      "spokenText": "Off Topic Defense main event. One clue each, no twenty-minute promos.",
+      "spokenText": "Off Topic Defence main event. One clue each, no twenty-minute promos.",
       "primaryFilename": "wrestlers_stinger_offtopic_v1.mp3",
       "templateSlot": "roundStingers[0]",
       "dynamicFields": [
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -31881,7 +31881,7 @@
         "roundTypeName"
       ],
       "dynamicValues": {
-        "roundTypeName": "Off Topic Defense",
+        "roundTypeName": "Off Topic Defence",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [
@@ -31914,7 +31914,7 @@
         "roundTypeId"
       ],
       "dynamicValues": {
-        "roundTypeFlavor": "off-topic defenses",
+        "roundTypeFlavor": "off-topic defences",
         "roundTypeId": "offtopic"
       },
       "screenplayRefs": [

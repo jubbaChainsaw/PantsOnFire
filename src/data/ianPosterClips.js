@@ -29,7 +29,7 @@ const ROUND_STINGER_ROWS = [
   ['pairs', 'Double Take', 'DOUBLE TAKE', 4.542],
   ['nameblame', 'Name and Blame', 'NAME AND BLAME', 4.542],
   ['noise', 'Sound Off', 'SOUND OFF', 4.542],
-  ['offtopic', 'Off Topic Defense', 'OFF TOPIC DEFENSE', 4.542],
+  ['offtopic', 'Off Topic Defence', 'OFF TOPIC DEFENCE', 4.542],
   ['chain', 'Chain Reaction', 'CHAIN REACTION', 4.542],
   ['twotruths', 'Two Truths, One Fire', 'TWO TRUTHS, ONE FIRE', 4.542],
   ['boxonfire', 'Liar Liar, Box on Fire', 'LIAR LIAR, BOX ON FIRE', 4.542],

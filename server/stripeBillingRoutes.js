@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { mergeEntitlementsRow, defaultEntitlements } from './entitlementsRoutes.js';
+import { publicEntitlements, updateEntitlementSource } from './entitlementSources.js';
 import { resolveStripePriceId, stripePurchaseToEntitlementPatch } from './stripeCatalog.js';
 import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { buildBillingCatalog } from './billingCatalog.js';
@@ -36,7 +37,8 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
       const catalog = await buildBillingCatalog();
       res.json(catalog);
     } catch (err) {
-      res.status(500).json({ error: 'catalog-failed', detail: String(err?.message || err) });
+      console.error('[billing] catalog failed', err);
+      res.status(500).json({ error: 'catalog-failed' });
     }
   });
 
@@ -71,10 +73,18 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
           kind,
           productId,
         },
+        payment_intent_data: {
+          metadata: {
+            userId: auth.userId,
+            kind,
+            productId,
+          },
+        },
       });
       res.json({ url: session.url, sessionId: session.id });
     } catch (err) {
-      res.status(500).json({ error: 'stripe-session-failed', detail: String(err?.message || err) });
+      console.error('[billing] stripe session failed', err);
+      res.status(500).json({ error: 'stripe-session-failed' });
     }
   });
 
@@ -93,11 +103,9 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
         return;
       }
       const prev = await Promise.resolve(entitlementStore.get(userId));
-      const next = mergeEntitlementsRow(
-        prev ? mergeEntitlementsRow(defaultEntitlements(), prev) : defaultEntitlements(),
-        patch,
-      );
-      await Promise.resolve(entitlementStore.set(userId, next));
+      const next = await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => (
+        mergeEntitlementsRow(current || defaultEntitlements(), { ...patch, source: 'stripe' })
+      ));
       if (
         referralHooks?.onInviteeFirstPaidPurchase &&
         isFirstPaidEntitlementTransition(prev, next)
@@ -121,14 +129,7 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
         return;
       }
       const stored = await Promise.resolve(entitlementStore.get(userId));
-      const row = stored
-        ? mergeEntitlementsRow(defaultEntitlements(), stored)
-        : defaultEntitlements();
-      res.json({
-        tierId: row.tierId,
-        addonTwistTruth: row.addonTwistTruth,
-        unlockedThemePackIds: row.unlockedThemePackIds,
-      });
+      res.json(publicEntitlements(stored));
     });
   }
 }
@@ -151,32 +152,23 @@ export function mountStripeWebhook(app, { store, referralHooks } = {}) {
       try {
         event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
       } catch (err) {
-        res.status(400).send(`Webhook Error: ${err.message}`);
+        console.error('[billing] stripe webhook signature failed', err);
+        res.status(400).send('invalid-signature');
         return;
       }
-      if (event.type === 'checkout.session.completed') {
-        const session = event.data.object;
-        const userId =
-          String(session.metadata?.userId || session.client_reference_id || '').trim();
-        const kind = String(session.metadata?.kind || '').trim();
-        const productId = String(session.metadata?.productId || '').trim();
-        if (userId && kind && productId) {
-          const patch = stripePurchaseToEntitlementPatch(kind, productId);
-          if (patch) {
-            const prev = await Promise.resolve(entitlementStore.get(userId));
-            const next = mergeEntitlementsRow(
-              prev ? mergeEntitlementsRow(defaultEntitlements(), prev) : defaultEntitlements(),
-              patch,
-            );
-            await Promise.resolve(entitlementStore.set(userId, next));
-            if (
-              referralHooks?.onInviteeFirstPaidPurchase &&
-              isFirstPaidEntitlementTransition(prev, next)
-            ) {
-              await referralHooks.onInviteeFirstPaidPurchase(userId, 'stripe');
-            }
-          }
+      try {
+        if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
+          await grantPaidCheckoutSession(entitlementStore, event.data.object, referralHooks);
+        } else if (event.type === 'checkout.session.async_payment_failed') {
+          console.error('[billing] async payment failed', event.data.object?.id || '');
+        } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
+          const charge = await resolveChargeForRevocation(event.data.object, event.type, stripe);
+          await revokeStripeCharge(entitlementStore, charge, event.type);
         }
+      } catch (err) {
+        console.error('[billing] stripe webhook handler failed', err);
+        res.status(500).json({ error: 'webhook-handler-failed' });
+        return;
       }
       res.json({ received: true });
     },
@@ -191,3 +183,87 @@ function expressRawJson(req, res, next) {
     next();
   });
 }
+
+export async function resolveChargeForRevocation(object, eventType, stripe) {
+  if (eventType !== 'charge.dispute.created') return object;
+  const chargeId = String(object?.charge || '').trim();
+  if (!chargeId || typeof stripe?.charges?.retrieve !== 'function') {
+    const error = new Error('dispute-charge-unresolved');
+    error.code = 'dispute-charge-unresolved';
+    throw error;
+  }
+  const charge = await stripe.charges.retrieve(chargeId);
+  if (!charge?.metadata?.userId && charge?.payment_intent && typeof stripe.paymentIntents?.retrieve === 'function') {
+    const paymentIntent = await stripe.paymentIntents.retrieve(String(charge.payment_intent));
+    charge.metadata = { ...(charge.metadata || {}), ...(paymentIntent?.metadata || {}) };
+  }
+  return charge;
+}
+
+function stripeSourceFromLedger(ledger) {
+  let next = { ...defaultEntitlements(), source: 'stripe', stripeLedger: ledger };
+  for (const entry of ledger) {
+    if (entry.status !== 'active') continue;
+    const patch = stripePurchaseToEntitlementPatch(entry.kind, entry.productId);
+    if (!patch) continue;
+    next = mergeEntitlementsRow(next, { ...patch, source: 'stripe' });
+  }
+  next.stripeLedger = ledger;
+  next.source = 'stripe';
+  next.updatedAt = new Date().toISOString();
+  return next;
+}
+
+export async function grantPaidCheckoutSession(entitlementStore, session, referralHooks) {
+  if (String(session?.payment_status || '') !== 'paid') return;
+  const userId = String(session.metadata?.userId || session.client_reference_id || '').trim();
+  const kind = String(session.metadata?.kind || '').trim();
+  const productId = String(session.metadata?.productId || '').trim();
+  const sessionId = String(session.id || '').trim();
+  if (!userId || !kind || !productId || !sessionId) return;
+  const patch = stripePurchaseToEntitlementPatch(kind, productId);
+  if (!patch) return;
+  const prev = await Promise.resolve(entitlementStore.get(userId));
+  let applied = false;
+  const next = await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => {
+    const ledger = Array.isArray(current?.stripeLedger) ? current.stripeLedger.map((entry) => ({ ...entry })) : [];
+    if (ledger.some((entry) => entry.sessionId === sessionId)) return current;
+    applied = true;
+    ledger.push({
+      sessionId,
+      paymentIntentId: String(session.payment_intent || ''),
+      kind,
+      productId,
+      status: 'active',
+    });
+    return stripeSourceFromLedger(ledger);
+  });
+  if (!applied) return;
+  if (referralHooks?.onInviteeFirstPaidPurchase && isFirstPaidEntitlementTransition(prev, next)) {
+    await referralHooks.onInviteeFirstPaidPurchase(userId, 'stripe');
+  }
+}
+
+export async function revokeStripeCharge(entitlementStore, charge, reason) {
+  const userId = String(charge?.metadata?.userId || '').trim();
+  const paymentIntentId = String(charge?.payment_intent || '').trim();
+  if (!userId || !paymentIntentId) {
+    console.error('[billing] refund or dispute missing user id or payment intent', reason);
+    return;
+  }
+  const status = reason === 'charge.dispute.created' ? 'disputed' : 'refunded';
+  await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => {
+    const ledger = (Array.isArray(current?.stripeLedger) ? current.stripeLedger : []).map((entry) => ({ ...entry }));
+    let changed = false;
+    for (const entry of ledger) {
+      if (entry.status !== 'active') continue;
+      if (entry.paymentIntentId === paymentIntentId) {
+        entry.status = status;
+        changed = true;
+      }
+    }
+    if (!changed) return current;
+    return stripeSourceFromLedger(ledger);
+  });
+}
+

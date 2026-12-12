@@ -74,13 +74,13 @@ const TravelDisastersPromptRoundData = {
   prompts: [
     { hint: 'Airport Disaster', main: 'Missed flight', imposter: 'Lost passport' },
     { hint: 'Hotel Problem', main: 'Wrong room booking', imposter: 'No hot water' },
-    { hint: 'Transport Chaos', main: 'Train canceled', imposter: 'Bus breakdown' },
+    { hint: 'Transport Chaos', main: 'Train cancelled', imposter: 'Bus breakdown' },
     { hint: 'Packing Fail', main: 'Forgot charger', imposter: 'Forgot shoes' },
     { hint: 'Language Mishap', main: 'Ordered the wrong meal', imposter: 'Asked for directions to nowhere' },
     { hint: 'Weather Ruin', main: 'Monsoon beach holiday', imposter: 'Heatwave city break' },
     { hint: 'Luggage Drama', main: 'Suitcase sent to the wrong country', imposter: 'Suitcase arrives days late' },
     { hint: 'Tourist Trap', main: 'Overpriced taxi scam', imposter: 'Fake ticket scam' },
-    { hint: 'Travel Mix-up', main: 'Embarrassing lobby checkout queue', imposter: 'Early-morning dash to the airport in pajamas' },
+    { hint: 'Travel Mix-up', main: 'Embarrassing lobby checkout queue', imposter: 'Early-morning dash to the airport in pyjamas' },
   ],
 };
 
@@ -107,7 +107,7 @@ const DatingBiosPromptRoundData = {
   emoji: '💘',
   prompts: [
     { hint: 'Basic Bio Line', main: 'Fluent in sarcasm', imposter: 'Partner in crime' },
-    { hint: 'Pet Flex', main: 'Dog dad', imposter: 'Cat mom' },
+    { hint: 'Pet Flex', main: 'Dog dad', imposter: 'Cat mum' },
     { hint: 'Adventure Claim', main: 'Always planning my next trip', imposter: 'Spontaneous weekend warrior' },
     { hint: 'Food Personality', main: 'Taco enthusiast', imposter: 'Coffee addict' },
     { hint: 'Gym Bio', main: '6AM gym sessions', imposter: 'Post-gym smoothie person' },
@@ -145,8 +145,8 @@ const ConspiracyLitePromptRoundData = {
     { hint: 'Tech Conspiracy', main: 'Phone always listening', imposter: 'Smart TV spying' },
     { hint: 'Government Mystery', main: 'Area 51 cover-up', imposter: 'Secret underground bunkers' },
     { hint: 'Food Theory', main: 'Secret menu code', imposter: 'Shrinkflation sabotage' },
-    { hint: 'Celebrity Theory', main: 'Industry clone rumors', imposter: 'Publicity contract rumors' },
-    { hint: 'History Mystery', main: 'Lost civilization map', imposter: 'Hidden ancient technology' },
+    { hint: 'Celebrity Theory', main: 'Industry clone rumours', imposter: 'Publicity contract rumours' },
+    { hint: 'History Mystery', main: 'Lost civilisation map', imposter: 'Hidden ancient technology' },
     { hint: 'Everyday Suspicion', main: 'Birds are drones', imposter: 'Pigeons are camera spies' },
     { hint: 'Tin-foil Take', main: 'Your ex has a burner account watching you', imposter: 'Someone leaked your private voice notes' },
   ],
@@ -165,7 +165,7 @@ const MythicalCreaturesPromptRoundData = {
     { hint: 'Ancient Guardian', main: 'Griffin', imposter: 'Sphinx' },
     { hint: 'Tiny Myth', main: 'Fairy', imposter: 'Pixie' },
     { hint: 'Dark Fantasy Creature', main: 'Banshee', imposter: 'Wraith' },
-    { hint: 'Tavern Tale', main: 'Seductive succubus rumor', imposter: 'Charming vampire rumor' },
+    { hint: 'Tavern Tale', main: 'Seductive succubus rumour', imposter: 'Charming vampire rumour' },
   ],
 };
 

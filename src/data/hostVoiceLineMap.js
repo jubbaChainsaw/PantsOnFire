@@ -41,7 +41,7 @@ const ROUND_TYPE_FLAVOR_BY_ID = {
   pairs: 'double-take spot-the-difference',
   nameblame: 'name-and-blame callouts',
   noise: 'sound-off bluffs',
-  offtopic: 'off-topic defenses',
+  offtopic: 'off-topic defences',
   chain: 'chain reaction links',
   twotruths: 'two-truths-one-fire fibs',
   meme: 'meme chaos',

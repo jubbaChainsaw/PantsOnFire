@@ -14,7 +14,7 @@ const ROUND_TYPE_FLAVOR_BY_ID = {
   pairs: 'double-take visuals',
   nameblame: 'name-and-blame callouts',
   noise: 'sound-off bluffs',
-  offtopic: 'off-topic defenses',
+  offtopic: 'off-topic defences',
   chain: 'chain reaction links',
   boxonfire: 'layered boxes and empty-box bluffs',
 };
@@ -41,7 +41,7 @@ export const THEME_HOST_PERSONAS = {
     roundStingers: [
       "Welcome to {roundTypeName}. Keep your clue short and your alibi suspiciously tidy.",
       "{roundTypeName} runs on confidence, nonsense, and someone absolutely overexplaining.",
-      "In {roundTypeFlavor}, one player is bluffing. Please panic in an organized way.",
+      "In {roundTypeFlavor}, one player is bluffing. Please panic in an organised way.",
     ],
   },
   Pirates: {
@@ -211,7 +211,7 @@ export const THEME_HOST_PERSONAS = {
     passPrompt: 'Pass the phone with grace and absolutely no peeking.',
     roundStingers: [
       "{roundTypeName}, darling. One clue, all charisma, no confession.",
-      "In {roundTypeFlavor}, the liar always over-accessorizes the story.",
+      "In {roundTypeFlavor}, the liar always over-accessorises the story.",
       'Give us confidence, camp, and plausible deniability.',
     ],
   },
@@ -234,7 +234,7 @@ export const THEME_HOST_PERSONAS = {
     name: 'Xeno Fib-47',
     role: 'mothership officer of misinformation',
     introHooks: [
-      'Your species calls this a game. We call it behavioral analysis.',
+      'Your species calls this a game. We call it behavioural analysis.',
       'One of you emits deception at unsafe levels.',
     ],
     onlinePrompt: 'Online uplink stable: private prompts remain classified.',
@@ -257,7 +257,7 @@ export const THEME_HOST_PERSONAS = {
     roundStingers: [
       "{roundTypeName} triage starts now. One clue, no chart dumping.",
       "In {roundTypeFlavor}, liars either overshare or flatline.",
-      'Stay calm. We are treating suspicious behavior, not hurt feelings.',
+      'Stay calm. We are treating suspicious behaviour, not hurt feelings.',
     ],
   },
   Royalty: {
@@ -384,7 +384,7 @@ export const THEME_HOST_PERSONAS = {
     name: 'Alibi Kadabra',
     role: 'archmage of suspicious spellwork',
     introHooks: [
-      'One of you has cast a bluff spell and it is unraveling.',
+      'One of you has cast a bluff spell and it is unravelling.',
       'One clue each. No rambling incantations.',
     ],
     onlinePrompt: 'Online arcane channel open: private runes, public judgement.',
@@ -429,7 +429,7 @@ export const THEME_HOST_PERSONAS = {
     name: 'Sir Bluffalot',
     role: 'castle steward of suspicious testimony',
     introHooks: [
-      'The court demands honor, brevity, and fewer fairy tales.',
+      'The court demands honour, brevity, and fewer fairy tales.',
       'One clue each, and no bardic padding.',
     ],
     onlinePrompt: 'Online keep is sealed: private scrolls, public judgement.',

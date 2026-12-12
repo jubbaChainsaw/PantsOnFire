@@ -69,7 +69,10 @@ test('a Hot Seat liar who leaves is not auto-caught (Box on Fire handles this se
   assert.equal(lobby.activeRound.phase, 'voting');
   const liarId = lobby.activeRound.imposterIds[0];
   const liar = members.find((member) => member.player.id === liarId);
-  const removed = await store.removePlayer(code, liar.player.id);
+  const removed = await store.removePlayer(code, liar.player.id, {
+    sessionToken: liar.sessionToken,
+    actorPlayerId: liar.player.id,
+  });
   assert.equal(removed.error, undefined);
   assert.equal(removed.lobby.players.length, 3);
 

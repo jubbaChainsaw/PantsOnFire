@@ -55,7 +55,7 @@ export const ROUND_TYPES = {
   },
   offtopic: {
     id: 'offtopic',
-    name: 'Off Topic Defense',
+    name: 'Off Topic Defence',
     tagline: 'Liars get a rogue scenario and must argue like it belongs.',
     logoSrc: '/assets/ui/game-modes/offtopic.png',
     passThePhoneReady: true,

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import cors from 'cors';
 import express from 'express';
 import { createServer } from 'node:http';
@@ -31,9 +32,9 @@ import { mountAltCardUnlockRoutes } from './altCardUnlockRoutes.js';
 import { mountContentPackRoutes } from './contentPackRoutes.js';
 import { mountAppInstallRoutes } from './appInstallRoutes.js';
 import { assertMayHostLobby } from './hostingGate.js';
-import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
+import { resolveAuthUserFromBearer, bindPoFAccountStore } from './resolveAuthUser.js';
 import { filterProfanity, sanitizeDisplayName } from '../src/lib/profanityFilter.js';
-import { appendLobbyChatMessage } from './lobbyChatContext.js';
+import { appendLobbyChatMessage, clearLobbyChatContext } from './lobbyChatContext.js';
 import {
   createModerationStore,
   ensureModerationSchema,
@@ -41,6 +42,9 @@ import {
 import { mountModerationRoutes } from './moderationRoutes.js';
 import { mountAccountDeletionRoutes } from './accountDeletionRoutes.js';
 import { createRateLimiter } from './rateLimit.js';
+import { sendStoreError as sendMappedStoreError } from './http/errorMap.js';
+import { LOBBY_JSON_LIMIT } from './http/bodyLimit.js';
+import { normalizeCode, validateLobbyPlayerSession } from './lobbySession.js';
 
 const PORT = Number(process.env.LOBBY_SERVER_PORT || process.env.PORT || 8787);
 const CLIENT_ORIGINS_RAW = String(
@@ -105,10 +109,6 @@ function nowIso() {
   return new Date().toISOString();
 }
 
-function normalizeCode(raw = '') {
-  return String(raw).trim().toUpperCase();
-}
-
 function isLiveKitConfigured() {
   return Boolean(LIVEKIT_URL && LIVEKIT_API_KEY && LIVEKIT_API_SECRET);
 }
@@ -117,24 +117,13 @@ function resolveVoiceRoomName(code) {
   return `${LIVEKIT_ROOM_PREFIX}-${normalizeCode(code)}`;
 }
 
-function validateLobbyPlayerSession(lobby, playerId, sessionToken) {
-  if (!lobby) return { error: 'lobby-not-found' };
-  const normalizedPlayerId = String(playerId || '').trim();
-  const normalizedSessionToken = String(sessionToken || '').trim();
-  if (!normalizedPlayerId) return { error: 'player-id-required' };
-  if (!normalizedSessionToken) return { error: 'session-token-required' };
-  const player = Array.isArray(lobby.players)
-    ? lobby.players.find((entry) => String(entry?.id || '') === normalizedPlayerId)
-    : null;
-  if (!player) return { error: 'session-player-missing' };
-  const sessionEntry = lobby.playerSessions?.[normalizedPlayerId] || null;
-  if (!sessionEntry?.token || sessionEntry.token !== normalizedSessionToken) {
-    return { error: 'invalid-session-token' };
-  }
-  if (Number(sessionEntry.expiresAt) <= Date.now()) {
-    return { error: 'session-token-expired' };
-  }
-  return { player };
+function sendStoreError(res, result, options = {}) {
+  return sendMappedStoreError(res, result, {
+    includeEndedLobby: true,
+    toClientSnapshot,
+    minPlayers: MIN_PLAYERS,
+    ...options,
+  });
 }
 
 const { store, kind: storeKind, close: closeStore, redisClient } = await createLobbyStore({
@@ -149,6 +138,7 @@ const resumeLimiter = createRateLimiter({ windowMs: 60_000, max: rateMax(30, 240
 const lookupLimiter = createRateLimiter({ windowMs: 60_000, max: rateMax(60, 600) });
 const voiceTokenLimiter = createRateLimiter({ windowMs: 60_000, max: 12 });
 const appInstallTokenLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
+const mutationLimiter = createRateLimiter({ windowMs: 60_000, max: rateMax(120, 2000) });
 
 // Entitlements: Postgres when DATABASE_URL is set; else Redis; else in-memory (local dev).
 const entitlementsRedisPrefix = String(process.env.ENTITLEMENTS_REDIS_KEY_PREFIX || 'pof:entitlements').trim() || 'pof:entitlements';
@@ -169,6 +159,7 @@ if (pgPool) {
 }
 
 const accountStore = createPoFAccountStore(pgPool);
+bindPoFAccountStore(accountStore);
 
 let entitlementsStore;
 if (pgPool) {
@@ -230,7 +221,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(cors({ origin: corsOriginHandler }));
 mountStripeWebhook(app, { store: entitlementsStore, referralHooks });
-app.use(express.json({ limit: '3mb' }));
+app.use(express.json({ limit: LOBBY_JSON_LIMIT }));
 mountPoFAuthRoutes(app, { accountStore });
 mountEntitlementsRoutes(app, { store: entitlementsStore, referralHooks });
 mountPlayerProfileRoutes(app, { store: playerProfileStore });
@@ -261,6 +252,9 @@ mountModerationRoutes(app, {
   lobbyStore: store,
   io,
   broadcastSnapshot,
+  broadcastLobbyClosed,
+  evictPlayer: evictPlayerSockets,
+  toClientSnapshot,
 });
 
 function roomName(code) {
@@ -268,7 +262,64 @@ function roomName(code) {
 }
 
 function broadcastSnapshot(code, lobby) {
+  if (!lobby) return;
   io.to(roomName(code)).emit('lobby:snapshot', toClientSnapshot(lobby));
+}
+
+function broadcastLobbyClosed(code) {
+  const normalized = normalizeCode(code);
+  if (!normalized) return;
+  io.to(roomName(normalized)).emit('lobby:closed', {
+    code: normalized,
+    reason: 'ended',
+  });
+}
+
+function presenceKey(code, playerId) {
+  return `pof:presence:${normalizeCode(code)}:${String(playerId || '').trim()}`;
+}
+
+async function notePresence(code, playerId, socketId) {
+  if (!redisClient || typeof redisClient.sAdd !== 'function') return;
+  try {
+    const key = presenceKey(code, playerId);
+    await redisClient.sAdd(key, String(socketId));
+    if (typeof redisClient.expire === 'function') await redisClient.expire(key, 120);
+  } catch (error) {
+    console.error('[lobby-server] presence note failed', error);
+  }
+}
+
+async function clearPresence(code, playerId, socketId) {
+  if (!redisClient || typeof redisClient.sRem !== 'function') return;
+  try {
+    await redisClient.sRem(presenceKey(code, playerId), String(socketId));
+  } catch (error) {
+    console.error('[lobby-server] presence clear failed', error);
+  }
+}
+
+async function presenceStillHeld(code, playerId) {
+  if (hasActiveSocketSubscription(code, playerId)) return true;
+  if (!redisClient || typeof redisClient.sCard !== 'function') return false;
+  try {
+    const count = await redisClient.sCard(presenceKey(code, playerId));
+    return Number(count) > 0;
+  } catch {
+    return false;
+  }
+}
+
+function evictPlayerSockets(code, playerId) {
+  const normalizedCode = normalizeCode(code);
+  const normalizedPlayerId = String(playerId || '').trim();
+  const lobbySubscriptions = activeSocketSubscriptionsByLobbyCode.get(normalizedCode);
+  const sockets = lobbySubscriptions?.get(normalizedPlayerId);
+  for (const socketId of [...(sockets || [])]) {
+    io.sockets.sockets.get(socketId)?.leave(roomName(normalizedCode));
+    unregisterActiveSocketSubscription(normalizedCode, normalizedPlayerId, socketId);
+    void clearPresence(normalizedCode, normalizedPlayerId, socketId);
+  }
 }
 
 const disconnectTimersByLobbyCode = new Map();
@@ -351,8 +402,9 @@ function scheduleDisconnectGraceTimer(code, playerId) {
     disconnectTimersByLobbyCode.set(normalizedCode, lobbyTimers);
   }
   const timeoutRef = setTimeout(async () => {
+    let reschedule = false;
     try {
-      if (hasActiveSocketSubscription(normalizedCode, normalizedPlayerId)) {
+      if (await presenceStillHeld(normalizedCode, normalizedPlayerId)) {
         clearDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
         return;
       }
@@ -368,16 +420,28 @@ function scheduleDisconnectGraceTimer(code, playerId) {
         clearDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
         return;
       }
-      const removed = await store.removePlayer(normalizedCode, normalizedPlayerId);
-      if (removed?.error === 'not-found') {
+      if (await presenceStillHeld(normalizedCode, normalizedPlayerId)) {
         clearDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
         return;
       }
+      const removed = await store.removePlayer(normalizedCode, normalizedPlayerId, {
+        trusted: true,
+        stillConnected: () => hasActiveSocketSubscription(normalizedCode, normalizedPlayerId),
+      });
+      if (removed?.error === 'lock-timeout') {
+        reschedule = true;
+        return;
+      }
+      if (removed?.error === 'player-reconnected' || removed?.error === 'not-found') {
+        clearDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
+        return;
+      }
+      if (removed?.error) return;
       if (removed?.lobby) {
         broadcastSnapshot(normalizedCode, removed.lobby);
         return;
       }
-      broadcastSnapshot(normalizedCode, null);
+      broadcastLobbyClosed(normalizedCode);
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('[lobby-server] disconnect grace removal failed', {
@@ -387,6 +451,7 @@ function scheduleDisconnectGraceTimer(code, playerId) {
       });
     } finally {
       clearDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
+      if (reschedule) scheduleDisconnectGraceTimer(normalizedCode, normalizedPlayerId);
     }
   }, DISCONNECT_GRACE_MS);
   lobbyTimers.set(normalizedPlayerId, timeoutRef);
@@ -416,18 +481,7 @@ app.post('/api/lobbies/:code/voice/token', voiceTokenLimiter, async (req, res) =
     return;
   }
   const validation = validateLobbyPlayerSession(lobby, playerId, sessionToken);
-  if (validation.error === 'player-id-required' || validation.error === 'session-token-required') {
-    res.status(400).json({ error: validation.error });
-    return;
-  }
-  if (validation.error === 'invalid-session-token' || validation.error === 'session-token-expired') {
-    res.status(401).json({ error: validation.error });
-    return;
-  }
-  if (validation.error === 'session-player-missing') {
-    res.status(410).json({ error: validation.error });
-    return;
-  }
+  if (sendStoreError(res, validation)) return;
   const roomName = resolveVoiceRoomName(code);
   try {
     const accessToken = new AccessToken(LIVEKIT_API_KEY, LIVEKIT_API_SECRET, {
@@ -482,6 +536,7 @@ app.post('/api/lobbies', createLobbyLimiter, async (req, res) => {
     seenPromptIds: req.body?.seenPromptIds,
     blockedPromptIds: req.body?.blockedPromptIds,
   });
+  if (sendStoreError(res, created) || !created?.lobby) return;
   broadcastSnapshot(created.lobby.code, created.lobby);
   res.status(201).json({
     lobby: toClientSnapshot(created.lobby),
@@ -511,33 +566,7 @@ app.post('/api/lobbies/:code/join', joinLobbyLimiter, async (req, res) => {
     seenPromptIds: req.body?.seenPromptIds,
     blockedPromptIds: req.body?.blockedPromptIds,
   });
-  if (joined.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (joined.error === 'already-started') {
-    res.status(409).json({ error: 'lobby-already-started' });
-    return;
-  }
-  if (joined.error === 'lobby-ended') {
-    res.status(409).json({ error: 'lobby-ended' });
-    return;
-  }
-  if (joined.error === 'client-id-in-use') {
-    res.status(409).json({ error: 'client-id-in-use' });
-    return;
-  }
-  if (joined.error === 'lobby-full') {
-    res.status(409).json({
-      error: 'lobby-full',
-      maxPlayers: Number(joined.maxPlayers || 0),
-    });
-    return;
-  }
-  if (joined.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, joined)) return;
   broadcastSnapshot(code, joined.lobby);
   if (joined?.player?.id) {
     clearDisconnectGraceTimer(code, joined.player.id);
@@ -554,37 +583,7 @@ app.post('/api/lobbies/:code/resume', resumeLimiter, async (req, res) => {
   const sessionToken = String(req.body?.sessionToken || '');
   const clientId = String(req.body?.clientId || '');
   const result = await store.resumePlayer(code, sessionToken, clientId);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'session-token-required') {
-    res.status(400).json({ error: 'session-token-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token') {
-    res.status(401).json({ error: 'invalid-session-token' });
-    return;
-  }
-  if (result.error === 'session-player-missing') {
-    res.status(410).json({ error: 'session-player-missing' });
-    return;
-  }
-  if (result.error === 'lobby-session-expired') {
-    res.status(410).json({ error: 'lobby-session-expired' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   broadcastSnapshot(code, result.lobby);
   if (result?.player?.id) {
     clearDisconnectGraceTimer(code, result.player.id);
@@ -597,86 +596,45 @@ app.post('/api/lobbies/:code/resume', resumeLimiter, async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/leave', async (req, res) => {
+app.post('/api/lobbies/:code/leave', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
-  const role = String(req.body?.role || '');
+  const sessionToken = String(req.body?.sessionToken || '');
   if (!playerId) {
     res.status(400).json({ error: 'player-id-required' });
     return;
   }
-  const result = await store.removePlayer(code, playerId);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  const result = await store.removePlayer(code, playerId, {
+    sessionToken,
+    actorPlayerId: playerId,
+  });
+  if (sendStoreError(res, result)) return;
+  evictPlayerSockets(code, playerId);
+  clearDisconnectGraceTimer(code, playerId);
   if (!result.lobby) {
-    broadcastSnapshot(code, null);
-    clearDisconnectGraceTimer(code, playerId);
+    broadcastLobbyClosed(code);
     res.json({ lobby: null, removed: true });
     return;
   }
-  clearDisconnectGraceTimer(code, playerId);
   broadcastSnapshot(code, result.lobby);
   res.json({ lobby: toClientSnapshot(result.lobby) });
 });
 
-app.post('/api/lobbies/:code/start', async (req, res) => {
+app.post('/api/lobbies/:code/start', mutationLimiter, async (req, res) => {
   if (!assertMayHostLobby(req, res)) return;
   const code = normalizeCode(req.params.code);
   const hostClientId = String(req.body?.hostClientId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const result = await store.startLobby(code, hostClientId, sessionToken);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'host-only') {
-    res.status(403).json({ error: 'host-only' });
-    return;
-  }
-  if (result.error === 'not-enough-players') {
-    res.status(409).json({ error: 'not-enough-players', minPlayers: MIN_PLAYERS });
-    return;
-  }
-  if (result.error === 'not-enough-ready-players') {
-    res.status(409).json({
-      error: 'not-enough-ready-players',
-      minPlayers: MIN_PLAYERS,
-      readyCount: Number(result.readyCount || 0),
+  if (sendStoreError(res, result)) return;
+  for (const removed of result.removedNotReady || []) {
+    evictPlayerSockets(code, removed.id);
+    io.to(roomName(code)).emit('lobby:player-removed', {
+      lobbyCode: code,
+      playerId: removed.id,
+      playerName: removed.name,
+      reason: 'not-ready',
     });
-    return;
-  }
-  if (result.error === 'host-not-ready') {
-    res.status(409).json({ error: 'host-not-ready' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'host-session-token-required') {
-    res.status(400).json({ error: 'host-session-token-required' });
-    return;
-  }
-  if (result.error === 'token-rotation-required') {
-    res.status(401).json({ error: 'token-rotation-required' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
   }
   broadcastSnapshot(code, result.lobby);
   res.json({
@@ -685,56 +643,14 @@ app.post('/api/lobbies/:code/start', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/configure', async (req, res) => {
+app.post('/api/lobbies/:code/round/configure', mutationLimiter, async (req, res) => {
   if (!assertMayHostLobby(req, res)) return;
   const code = normalizeCode(req.params.code);
   const hostClientId = String(req.body?.hostClientId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const payload = req.body?.round && typeof req.body.round === 'object' ? req.body.round : req.body || {};
   const result = await store.configureOnlineRound(code, hostClientId, sessionToken, payload);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'host-only') {
-    res.status(403).json({ error: 'host-only' });
-    return;
-  }
-  if (result.error === 'host-session-token-required') {
-    res.status(400).json({ error: 'host-session-token-required' });
-    return;
-  }
-  if (result.error === 'token-rotation-required') {
-    res.status(401).json({ error: 'token-rotation-required' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'round-already-configured') {
-    res.status(409).json({ error: 'round-already-configured' });
-    return;
-  }
-  if (result.error === 'round-generation-failed') {
-    res.status(500).json({ error: 'round-generation-failed' });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   broadcastSnapshot(code, result.lobby);
   res.json({
     lobby: toClientSnapshot(result.lobby),
@@ -743,59 +659,13 @@ app.post('/api/lobbies/:code/round/configure', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/two-truths/submit', async (req, res) => {
+app.post('/api/lobbies/:code/round/two-truths/submit', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const submission = req.body?.submission && typeof req.body.submission === 'object' ? req.body.submission : {};
   const result = await store.submitTwoTruthsSubmission(code, playerId, sessionToken, submission);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token' || result.error === 'session-token-expired') {
-    res.status(401).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'not-two-truths-round') {
-    res.status(409).json({ error: 'not-two-truths-round' });
-    return;
-  }
-  if (result.error === 'twotruths-input-not-active') {
-    res.status(409).json({ error: 'twotruths-input-not-active' });
-    return;
-  }
-  if (result.error === 'not-your-turn') {
-    res.status(409).json({ error: 'not-your-turn' });
-    return;
-  }
-  if (result.error === 'twotruths-invalid-items' || result.error === 'twotruths-invalid-lie-index') {
-    res.status(400).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   if (result.lobby) {
     broadcastSnapshot(code, result.lobby);
   }
@@ -806,64 +676,14 @@ app.post('/api/lobbies/:code/round/two-truths/submit', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/two-truths/vote', async (req, res) => {
+app.post('/api/lobbies/:code/round/two-truths/vote', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const authorId = String(req.body?.authorId || '');
   const lieIndex = req.body?.lieIndex;
   const result = await store.submitTwoTruthsAuthorVote(code, playerId, sessionToken, authorId, lieIndex);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'vote-target-required') {
-    res.status(400).json({ error: 'vote-target-required' });
-    return;
-  }
-  if (result.error === 'vote-target-invalid') {
-    res.status(409).json({ error: 'invalid-vote-target' });
-    return;
-  }
-  if (result.error === 'invalid-session-token' || result.error === 'session-token-expired') {
-    res.status(401).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'not-two-truths-round') {
-    res.status(409).json({ error: 'not-two-truths-round' });
-    return;
-  }
-  if (result.error === 'twotruths-voting-not-active') {
-    res.status(409).json({ error: 'twotruths-voting-not-active' });
-    return;
-  }
-  if (result.error === 'twotruths-invalid-lie-index') {
-    res.status(400).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   if (result.lobby) {
     broadcastSnapshot(code, result.lobby);
   }
@@ -875,44 +695,13 @@ app.post('/api/lobbies/:code/round/two-truths/vote', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/ready', async (req, res) => {
+app.post('/api/lobbies/:code/ready', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const isReady = req.body?.ready !== false;
   const result = await store.setPlayerReady(code, playerId, sessionToken, isReady);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-already-started') {
-    res.status(409).json({ error: 'lobby-already-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({ error: 'lobby-ended', lobby: toClientSnapshot(result.lobby || null) });
-    return;
-  }
-  if (result.error === 'player-id-required' || result.error === 'session-token-required') {
-    res.status(400).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'invalid-session-token') {
-    res.status(401).json({ error: 'invalid-session-token' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'session-player-missing') {
-    res.status(410).json({ error: 'session-player-missing' });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   broadcastSnapshot(code, result.lobby);
   res.json({
     lobby: toClientSnapshot(result.lobby),
@@ -928,121 +717,42 @@ app.post('/api/lobbies/:code/ready', async (req, res) => {
 app.get('/api/lobbies/:code/round', lookupLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const result = await store.getCurrentRound(code);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   res.json({
     round: result.round || null,
     activeRoundRevision: result.round?.id || null,
   });
 });
 
-app.get('/api/lobbies/:code/round/private', lookupLimiter, async (req, res) => {
+function readPrivateRoundCredentials(req) {
+  const headerToken = String(req.headers['x-pof-session'] || '').trim();
+  const bodyToken = String(req.body?.sessionToken || '').trim();
+  return {
+    playerId: String(req.body?.playerId || req.query?.playerId || '').trim(),
+    sessionToken: headerToken || bodyToken,
+  };
+}
+
+async function handlePrivateRound(req, res) {
   const code = normalizeCode(req.params.code);
-  const playerId = String(req.query?.playerId || '');
-  const sessionToken = String(req.query?.sessionToken || '');
+  const { playerId, sessionToken } = readPrivateRoundCredentials(req);
   const result = await store.getPlayerRoundView(code, playerId, sessionToken);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'session-token-required') {
-    res.status(400).json({ error: 'session-token-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token') {
-    res.status(401).json({ error: 'invalid-session-token' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'session-player-missing' || result.error === 'round-player-missing') {
-    res.status(410).json({ error: result.error });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   res.json({
     round: result.round || null,
   });
-});
+}
 
-app.post('/api/lobbies/:code/rounds/next', async (req, res) => {
+app.get('/api/lobbies/:code/round/private', lookupLimiter, handlePrivateRound);
+app.post('/api/lobbies/:code/round/private', lookupLimiter, handlePrivateRound);
+
+app.post('/api/lobbies/:code/rounds/next', mutationLimiter, async (req, res) => {
   if (!assertMayHostLobby(req, res)) return;
   const code = normalizeCode(req.params.code);
   const hostClientId = String(req.body?.hostClientId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const result = await store.createNextRound(code, hostClientId, sessionToken);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'host-only') {
-    res.status(403).json({ error: 'host-only' });
-    return;
-  }
-  if (result.error === 'host-session-token-required') {
-    res.status(400).json({ error: 'host-session-token-required' });
-    return;
-  }
-  if (result.error === 'token-rotation-required') {
-    res.status(401).json({ error: 'token-rotation-required' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'round-generation-failed') {
-    res.status(500).json({ error: 'round-generation-failed' });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   broadcastSnapshot(code, result.lobby);
   res.json({
     lobby: toClientSnapshot(result.lobby),
@@ -1051,62 +761,17 @@ app.post('/api/lobbies/:code/rounds/next', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/phase/advance', async (req, res) => {
+app.post('/api/lobbies/:code/round/phase/advance', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const sessionToken = String(req.body?.sessionToken || '');
-  const result = await store.advanceRoundPhase(code, playerId, sessionToken);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'session-token-required') {
-    res.status(400).json({ error: 'session-token-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token') {
-    res.status(401).json({ error: 'invalid-session-token' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'session-player-missing') {
-    res.status(410).json({ error: 'session-player-missing' });
-    return;
-  }
-  if (result.error === 'host-only') {
-    res.status(403).json({ error: 'host-only' });
-    return;
-  }
-  if (result.error === 'phase-advance-not-allowed' || result.error === 'voting-incomplete' || result.error === 'invalid-round-phase') {
-    res.status(409).json({ error: 'round-phase-not-advanceable', phase: result.phase || null });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  const expectedPhase = String(req.body?.expectedPhase || '');
+  const requestId = String(req.body?.requestId || '');
+  const result = await store.advanceRoundPhase(code, playerId, sessionToken, {
+    expectedPhase,
+    requestId,
+  });
+  if (sendStoreError(res, result)) return;
   if (result.lobby) {
     broadcastSnapshot(code, result.lobby);
   }
@@ -1118,44 +783,14 @@ app.post('/api/lobbies/:code/round/phase/advance', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/one-word', async (req, res) => {
+app.post('/api/lobbies/:code/round/one-word', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const sessionToken = String(req.body?.sessionToken || '');
   const action = String(req.body?.action || '').trim();
   const word = req.body?.word;
   const result = await store.submitOneWordTurn(code, playerId, sessionToken, { action, word });
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'lobby-ended') {
-    res.status(409).json({
-      error: 'lobby-ended',
-      lobby: toClientSnapshot(result.lobby || null),
-    });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token' || result.error === 'session-token-expired') {
-    res.status(401).json({ error: result.error });
-    return;
-  }
-  if (result.error === 'one-word-not-active' || result.error === 'not-your-turn' || result.error === 'invalid-one-word-action') {
-    res.status(409).json({ error: result.error });
-    return;
-  }
+  if (sendStoreError(res, result)) return;
   if (result.lobby) {
     broadcastSnapshot(code, result.lobby);
   }
@@ -1167,60 +802,15 @@ app.post('/api/lobbies/:code/round/one-word', async (req, res) => {
   });
 });
 
-app.post('/api/lobbies/:code/round/votes', async (req, res) => {
+app.post('/api/lobbies/:code/round/votes', mutationLimiter, async (req, res) => {
   const code = normalizeCode(req.params.code);
   const playerId = String(req.body?.playerId || '');
   const targetId = String(req.body?.targetId || '');
   const sessionToken = String(req.body?.sessionToken || '');
-  const result = await store.submitRoundVote(code, playerId, targetId, sessionToken);
-  if (result.error === 'not-found') {
-    res.status(404).json({ error: 'lobby-not-found' });
-    return;
-  }
-  if (result.error === 'lobby-not-started') {
-    res.status(409).json({ error: 'lobby-not-started' });
-    return;
-  }
-  if (result.error === 'round-not-found') {
-    res.status(404).json({ error: 'round-not-found' });
-    return;
-  }
-  if (result.error === 'player-id-required') {
-    res.status(400).json({ error: 'player-id-required' });
-    return;
-  }
-  if (result.error === 'vote-target-required') {
-    res.status(400).json({ error: 'vote-target-required' });
-    return;
-  }
-  if (result.error === 'vote-target-invalid') {
-    res.status(409).json({ error: 'invalid-vote-target' });
-    return;
-  }
-  if (result.error === 'voting-not-active') {
-    res.status(409).json({ error: 'round-phase-not-voting', phase: result.phase || null });
-    return;
-  }
-  if (result.error === 'session-token-required') {
-    res.status(400).json({ error: 'session-token-required' });
-    return;
-  }
-  if (result.error === 'invalid-session-token') {
-    res.status(401).json({ error: 'invalid-session-token' });
-    return;
-  }
-  if (result.error === 'session-token-expired') {
-    res.status(401).json({ error: 'session-token-expired' });
-    return;
-  }
-  if (result.error === 'session-player-missing') {
-    res.status(410).json({ error: 'session-player-missing' });
-    return;
-  }
-  if (result.error === 'lock-timeout') {
-    res.status(503).json({ error: 'lobby-busy' });
-    return;
-  }
+  const result = req.body?.closeVoting === true
+    ? await store.closeRoundVoting(code, playerId, sessionToken)
+    : await store.submitRoundVote(code, playerId, targetId, sessionToken);
+  if (sendStoreError(res, result)) return;
   if (result.lobby) {
     broadcastSnapshot(code, result.lobby);
   }
@@ -1236,109 +826,151 @@ app.post('/api/lobbies/:code/round/votes', async (req, res) => {
 
 io.on('connection', (socket) => {
   const subscriptions = new Map();
+  let subscribeGeneration = 0;
+  const buckets = new Map();
 
-  socket.on('lobby:subscribe', async ({ code, playerId = '', sessionToken = '' }) => {
-    const normalized = normalizeCode(code);
-    if (!normalized) return;
-    socket.join(roomName(normalized));
-    const normalizedPlayerId = String(playerId || '').trim();
-    const normalizedSessionToken = String(sessionToken || '').trim();
-    const previousSubscription = subscriptions.get(normalized);
-    if (previousSubscription?.playerId) {
-      unregisterActiveSocketSubscription(normalized, previousSubscription.playerId, socket.id);
+  function allow(name, limit, windowMs) {
+    const now = Date.now();
+    const stamps = (buckets.get(name) || []).filter((stamp) => now - stamp < windowMs);
+    if (stamps.length >= limit) {
+      buckets.set(name, stamps);
+      return false;
     }
-    if (normalizedPlayerId && normalizedSessionToken) {
-      subscriptions.set(normalized, {
-        playerId: normalizedPlayerId,
-        sessionToken: normalizedSessionToken,
-      });
-      registerActiveSocketSubscription(normalized, normalizedPlayerId, socket.id);
-      clearDisconnectGraceTimer(normalized, normalizedPlayerId);
+    stamps.push(now);
+    buckets.set(name, stamps);
+    return true;
+  }
+
+  function dropSubscription(code, playerId) {
+    unregisterActiveSocketSubscription(code, playerId, socket.id);
+    void clearPresence(code, playerId, socket.id);
+    if (!hasActiveSocketSubscription(code, playerId)) {
+      scheduleDisconnectGraceTimer(code, playerId);
     }
-    const lobby = await store.getLobby(normalized);
-    socket.emit('lobby:snapshot', toClientSnapshot(lobby));
+  }
+
+  socket.on('lobby:subscribe', (payload = {}) => {
+    void (async () => {
+      const myGeneration = ++subscribeGeneration;
+      try {
+        if (!allow('subscribe', 20, 10_000)) return;
+        const normalized = normalizeCode(payload.code);
+        const playerId = String(payload.playerId || '').trim();
+        const sessionToken = String(payload.sessionToken || '').trim();
+        if (!normalized || !playerId || !sessionToken) return;
+        const lobby = await store.getLobby(normalized);
+        if (myGeneration !== subscribeGeneration || !socket.connected) return;
+        const validation = validateLobbyPlayerSession(lobby, playerId, sessionToken);
+        if (validation.error || myGeneration !== subscribeGeneration || !socket.connected) {
+          if (validation.error) socket.emit('lobby:subscribe-error', { error: validation.error });
+          return;
+        }
+        const previous = subscriptions.get(normalized);
+        if (previous?.playerId && previous.playerId !== playerId) {
+          unregisterActiveSocketSubscription(normalized, previous.playerId, socket.id);
+          void clearPresence(normalized, previous.playerId, socket.id);
+        }
+        socket.join(roomName(normalized));
+        if (myGeneration !== subscribeGeneration || !socket.connected) {
+          socket.leave(roomName(normalized));
+          return;
+        }
+        subscriptions.set(normalized, { playerId });
+        registerActiveSocketSubscription(normalized, playerId, socket.id);
+        await notePresence(normalized, playerId, socket.id);
+        clearDisconnectGraceTimer(normalized, playerId);
+        socket.emit('lobby:snapshot', toClientSnapshot(lobby));
+      } catch (error) {
+        console.error('[lobby-server] subscribe failed', error);
+      }
+    })();
   });
 
-  socket.on('party-chat:message', async ({ code, playerId, sessionToken, text }) => {
-    const normalizedCode = normalizeCode(code);
-    const normalizedPlayerId = String(playerId || '').trim();
-    const normalizedToken = String(sessionToken || '').trim();
-    const normalizedText = filterProfanity(String(text || '').trim().slice(0, 280));
-    if (!normalizedCode || !normalizedPlayerId || !normalizedToken || !normalizedText) return;
-    const lobby = await store.getLobby(normalizedCode);
-    if (!lobby) return;
-    const sessionEntry = lobby.playerSessions?.[normalizedPlayerId] || null;
-    if (!sessionEntry?.token || sessionEntry.token !== normalizedToken) return;
-    if (Number(sessionEntry.expiresAt) <= Date.now()) return;
-    const player = Array.isArray(lobby.players)
-      ? lobby.players.find((entry) => String(entry?.id || '') === normalizedPlayerId)
-      : null;
-    if (!player) return;
-    const outbound = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      lobbyCode: normalizedCode,
-      playerId: normalizedPlayerId,
-      playerName: String(player.name || 'Player'),
-      text: normalizedText,
-      createdAt: nowIso(),
-    };
-    appendLobbyChatMessage(normalizedCode, outbound);
-    io.to(roomName(normalizedCode)).emit('party-chat:message', outbound);
+  socket.on('party-chat:message', (payload = {}) => {
+    void (async () => {
+      try {
+        if (!allow('chat', 5, 10_000)) return;
+        const normalizedCode = normalizeCode(payload.code);
+        const normalizedPlayerId = String(payload.playerId || '').trim();
+        const normalizedToken = String(payload.sessionToken || '').trim();
+        const normalizedText = filterProfanity(String(payload.text || '').trim().slice(0, 280));
+        if (!normalizedCode || !normalizedPlayerId || !normalizedToken || !normalizedText) return;
+        const lobby = await store.getLobby(normalizedCode);
+        if (!lobby) return;
+        const validation = validateLobbyPlayerSession(lobby, normalizedPlayerId, normalizedToken);
+        if (validation.error) return;
+        const outbound = {
+          id: randomUUID(),
+          lobbyCode: normalizedCode,
+          playerId: normalizedPlayerId,
+          playerName: String(validation.player?.name || 'Player'),
+          text: normalizedText,
+          createdAt: nowIso(),
+        };
+        appendLobbyChatMessage(normalizedCode, outbound);
+        io.to(roomName(normalizedCode)).emit('party-chat:message', outbound);
+      } catch (error) {
+        console.error('[lobby-server] chat failed', error);
+      }
+    })();
   });
 
-  socket.on('party-voice:activity', async ({ code, playerId, sessionToken, isTalking }) => {
-    const normalizedCode = normalizeCode(code);
-    const normalizedPlayerId = String(playerId || '').trim();
-    const normalizedToken = String(sessionToken || '').trim();
-    if (!normalizedCode || !normalizedPlayerId || !normalizedToken) return;
-    const lobby = await store.getLobby(normalizedCode);
-    if (!lobby) return;
-    const validation = validateLobbyPlayerSession(lobby, normalizedPlayerId, normalizedToken);
-    if (validation.error) return;
-    io.to(roomName(normalizedCode)).emit('party-voice:activity', {
-      lobbyCode: normalizedCode,
-      playerId: normalizedPlayerId,
-      isTalking: Boolean(isTalking),
-      updatedAt: nowIso(),
-    });
+  socket.on('party-voice:activity', (payload = {}) => {
+    void (async () => {
+      try {
+        if (!allow('voice', 20, 10_000)) return;
+        const normalizedCode = normalizeCode(payload.code);
+        const normalizedPlayerId = String(payload.playerId || '').trim();
+        const normalizedToken = String(payload.sessionToken || '').trim();
+        if (!normalizedCode || !normalizedPlayerId || !normalizedToken) return;
+        const lobby = await store.getLobby(normalizedCode);
+        if (!lobby) return;
+        const validation = validateLobbyPlayerSession(lobby, normalizedPlayerId, normalizedToken);
+        if (validation.error) return;
+        io.to(roomName(normalizedCode)).emit('party-voice:activity', {
+          lobbyCode: normalizedCode,
+          playerId: normalizedPlayerId,
+          isTalking: Boolean(payload.isTalking),
+          updatedAt: nowIso(),
+        });
+      } catch (error) {
+        console.error('[lobby-server] voice activity failed', error);
+      }
+    })();
   });
 
-  socket.on('lobby:unsubscribe', ({ code }) => {
-    const normalized = normalizeCode(code);
-    if (!normalized) return;
-    socket.leave(roomName(normalized));
-    const existingSubscription = subscriptions.get(normalized);
-    if (existingSubscription?.playerId) {
-      unregisterActiveSocketSubscription(normalized, existingSubscription.playerId, socket.id);
+  socket.on('lobby:unsubscribe', (payload = {}) => {
+    try {
+      const normalized = normalizeCode(payload.code);
+      if (!normalized) return;
+      subscribeGeneration += 1;
+      socket.leave(roomName(normalized));
+      const existing = subscriptions.get(normalized);
+      subscriptions.delete(normalized);
+      if (existing?.playerId) dropSubscription(normalized, existing.playerId);
+    } catch (error) {
+      console.error('[lobby-server] unsubscribe failed', error);
     }
-    subscriptions.delete(normalized);
   });
 
-  socket.on('disconnect', async () => {
+  socket.on('disconnect', () => {
+    subscribeGeneration += 1;
     const entries = Array.from(subscriptions.entries());
     subscriptions.clear();
     for (const [code, subscription] of entries) {
-      const normalizedPlayerId = String(subscription?.playerId || '').trim();
-      const normalizedSessionToken = String(subscription?.sessionToken || '').trim();
-      if (!code || !normalizedPlayerId || !normalizedSessionToken) continue;
-      unregisterActiveSocketSubscription(code, normalizedPlayerId, socket.id);
-      if (hasActiveSocketSubscription(code, normalizedPlayerId)) continue;
+      const playerId = String(subscription?.playerId || '').trim();
+      if (!code || !playerId) continue;
       try {
-        const lobby = await store.getLobby(code);
-        if (!lobby) continue;
-        const validation = validateLobbyPlayerSession(lobby, normalizedPlayerId, normalizedSessionToken);
-        if (validation.error) continue;
-        scheduleDisconnectGraceTimer(code, normalizedPlayerId);
+        dropSubscription(code, playerId);
       } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error('[lobby-server] disconnect handling failed', {
-          code,
-          playerId: normalizedPlayerId,
-          error,
-        });
+        console.error('[lobby-server] disconnect handling failed', { code, playerId, error });
       }
     }
   });
+});
+
+process.on('unhandledRejection', (error) => {
+  console.error('[lobby-server] unhandledRejection', error);
 });
 
 httpServer.listen(PORT, () => {

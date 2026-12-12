@@ -24,7 +24,7 @@ const UFC_PROMPT_PAIRS = [
   ['Weight cut', 'Rehydration'],
   ['Pre-fight staredown', 'Faceoff photo'],
   ['Championship belt', 'Interim belt'],
-  ['Title defense', 'Title eliminator'],
+  ['Title defence', 'Title eliminator'],
   ['Training camp', 'Fight camp'],
   ['Sparring rounds', 'Pad work'],
   ['Heavy bag session', 'Speed bag session'],
