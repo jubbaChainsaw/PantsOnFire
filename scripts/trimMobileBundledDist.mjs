@@ -14,6 +14,7 @@ import {
 } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const distDir = path.resolve(process.argv[2] || 'dist-android');
@@ -33,16 +34,22 @@ const REQUIRED_POF_FONT_FILES = [
 
 const REQUIRED_DIALOGUE_FONT_FILES = ['Chewy-Regular.woff2'];
 
+function relativeAssetPrefix(cssFile, distDir) {
+  const fromCssDir = path.relative(path.dirname(cssFile), path.join(distDir, 'assets'));
+  const normalised = fromCssDir.split(path.sep).join('/');
+  if (!normalised || normalised === '.') return './';
+  return normalised.endsWith('/') ? normalised : `${normalised}/`;
+}
+
 function rewriteCssRootAbsoluteAssetUrls(distDir) {
-  const assetsCssDir = path.join(distDir, 'assets');
   for (const file of walkFiles(distDir)) {
     if (!file.endsWith('.css')) continue;
-    if (path.dirname(file) !== assetsCssDir) continue;
+    const prefix = relativeAssetPrefix(file, distDir);
     const text = readFileSync(file, 'utf8');
     const updated = text
-      .replace(/url\(\s*\/assets\//g, 'url(./')
-      .replace(/url\(\s*"\/assets\//g, 'url("./')
-      .replace(/url\(\s*'\/assets\//g, "url('./");
+      .replace(/url\(\s*\/assets\//g, `url(${prefix}`)
+      .replace(/url\(\s*"\/assets\//g, `url("${prefix}`)
+      .replace(/url\(\s*'\/assets\//g, `url('${prefix}`);
     if (updated !== text) writeFileSync(file, updated);
   }
 }
@@ -241,7 +248,13 @@ async function main() {
   console.log(JSON.stringify(report));
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1]
+  && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (invokedDirectly) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+
+export { rewriteCssRootAbsoluteAssetUrls };

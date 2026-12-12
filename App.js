@@ -38,9 +38,15 @@ import {
   readBundledBuildMeta,
   readCachedBuildMeta,
   readShellPrefs,
+  recoverPreviousCacheIfNeeded,
   syncCachedWebFromLive,
   writeShellPrefs,
 } from './nativeShell/cachedWebSync.js';
+import {
+  audioCaptureResources,
+  documentUrlFromEvent,
+  isTrustedGameDocument,
+} from './nativeShell/webViewTrust.js';
 
 const DEFAULT_WEB_URL = Platform.select({
   android: 'http://10.0.2.2:5173',
@@ -123,7 +129,10 @@ async function fetchAppInstallToken() {
       },
       body: '{}',
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn('[native-shell] install token mint failed', res.status);
+      return null;
+    }
     return await res.json();
   } catch {
     return null;
@@ -178,6 +187,7 @@ async function fetchShellGateConfig() {
 }
 
 async function resolveAndroidGameSelection() {
+  await recoverPreviousCacheIfNeeded();
   if (configuredGameUrl) {
     return {
       uri: configuredGameUrl,
@@ -324,36 +334,41 @@ async function writeUnzippedPack(packId, zipBytes, onProgress) {
   const finalDir = `${PACKS_ROOT}${safePackId}/`;
 
   await FileSystem.deleteAsync(stagingDir, { idempotent: true });
-  await FileSystem.deleteAsync(finalDir, { idempotent: true });
   await FileSystem.makeDirectoryAsync(stagingDir, { intermediates: true });
   await FileSystem.makeDirectoryAsync(PACKS_ROOT, { intermediates: true });
 
-  const files = await new Promise((resolve, reject) => {
-    unzip(zipBytes, (error, data) => {
-      if (error) reject(error);
-      else resolve(data);
+  try {
+    const files = await new Promise((resolve, reject) => {
+      unzip(zipBytes, (error, data) => {
+        if (error) reject(error);
+        else resolve(data);
+      });
     });
-  });
 
-  const names = Object.keys(files);
-  let written = 0;
-  for (const name of names) {
-    if (name.endsWith('/')) continue;
-    const safeName = assertSafeZipEntry(name);
-    const target = `${stagingDir}${safeName}`;
-    const slash = target.lastIndexOf('/');
-    if (slash > 0) {
-      await FileSystem.makeDirectoryAsync(target.slice(0, slash), { intermediates: true });
+    const names = Object.keys(files);
+    let written = 0;
+    for (const name of names) {
+      if (name.endsWith('/')) continue;
+      const safeName = assertSafeZipEntry(name);
+      const target = `${stagingDir}${safeName}`;
+      const slash = target.lastIndexOf('/');
+      if (slash > 0) {
+        await FileSystem.makeDirectoryAsync(target.slice(0, slash), { intermediates: true });
+      }
+      const b64 = uint8ToBase64(files[name]);
+      await FileSystem.writeAsStringAsync(target, b64, { encoding: FileSystem.EncodingType.Base64 });
+      written += 1;
+      if (onProgress && names.length > 0) {
+        onProgress(written, names.length);
+      }
     }
-    const b64 = uint8ToBase64(files[name]);
-    await FileSystem.writeAsStringAsync(target, b64, { encoding: FileSystem.EncodingType.Base64 });
-    written += 1;
-    if (onProgress && names.length > 0) {
-      onProgress(written, names.length);
-    }
+
+    await FileSystem.deleteAsync(finalDir, { idempotent: true });
+    await FileSystem.moveAsync({ from: stagingDir, to: finalDir });
+  } catch (error) {
+    await FileSystem.deleteAsync(stagingDir, { idempotent: true });
+    throw error;
   }
-
-  await FileSystem.moveAsync({ from: stagingDir, to: finalDir });
 }
 
 const activeDownloads = new Map();
@@ -589,6 +604,8 @@ export default function App() {
   }, []);
 
   const onWebMessage = useCallback((event) => {
+    const documentUrl = documentUrlFromEvent(event) || gameUrl;
+    if (!isTrustedGameDocument(documentUrl)) return;
     try {
       const msg = JSON.parse(String(event?.nativeEvent?.data || '{}'));
       if (msg.type === 'POF_SET_USER' && msg.userId) {
@@ -653,23 +670,29 @@ export default function App() {
     } catch {
       /* ignore malformed messages */
     }
-  }, []);
+  }, [gameUrl]);
 
   const webViewProps = useMemo(
     () => ({
-      mediaCapturePermissionGrantType: 'grant',
+      mediaCapturePermissionGrantType: 'prompt',
       allowsInlineMediaPlayback: true,
       javaScriptCanOpenWindowsAutomatically: true,
       geolocationEnabled: false,
       onPermissionRequest: (request) => {
         try {
-          request.grant(request.resources);
+          const documentUrl = String(request?.url || gameUrl || '');
+          const audio = audioCaptureResources(request?.resources);
+          if (!isTrustedGameDocument(documentUrl) || audio.length === 0) {
+            request.deny?.();
+            return;
+          }
+          request.grant(audio);
         } catch {
           /* ignore */
         }
       },
     }),
-    [],
+    [gameUrl],
   );
 
   return (
@@ -691,10 +714,15 @@ export default function App() {
           ref={webViewRef}
           source={{ uri: gameUrl }}
           style={styles.webview}
-          originWhitelist={['https://*', 'http://*', 'file://*']}
+          originWhitelist={[
+            'https://www.pantsonfire.app',
+            'https://pantsonfire.app',
+            'http://localhost:*',
+            'http://127.0.0.1:*',
+            'http://10.0.2.2:*',
+            'file://*',
+          ]}
           allowFileAccess
-          allowFileAccessFromFileURLs
-          allowUniversalAccessFromFileURLs
           setSupportMultipleWindows={false}
           startInLoadingState
           javaScriptEnabled
@@ -702,7 +730,9 @@ export default function App() {
           cacheEnabled={gameUrl.startsWith('http')}
           mediaPlaybackRequiresUserAction={false}
           onMessage={onWebMessage}
-          onLoadEnd={() => {
+          onLoadEnd={(event) => {
+            const documentUrl = documentUrlFromEvent(event) || gameUrl;
+            if (!isTrustedGameDocument(documentUrl)) return;
             injectSafeAreaInsets(webViewRef);
             injectNativeHostCredentials(
               webViewRef,

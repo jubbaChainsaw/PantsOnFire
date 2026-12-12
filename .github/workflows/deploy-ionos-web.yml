@@ -13,7 +13,7 @@ on:
 
 concurrency:
   group: deploy-ionos-web
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -27,11 +27,16 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Lint and unit tests
+        run: |
+          npm run lint:undef
+          npm test
 
       - name: Build web (www.pantsonfire.app)
         env:
@@ -73,9 +78,10 @@ jobs:
           IONOS_SFTP_REMOTE_DIR: ${{ secrets.IONOS_SFTP_REMOTE_DIR }}
           IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
           IONOS_SFTP_KEY: ${{ secrets.IONOS_SFTP_KEY }}
+          IONOS_SSH_HOST_KEY: ${{ secrets.IONOS_SSH_HOST_KEY }}
         run: |
           missing=0
-          for name in IONOS_SFTP_HOST IONOS_SFTP_USER IONOS_SFTP_REMOTE_DIR; do
+          for name in IONOS_SFTP_HOST IONOS_SFTP_USER IONOS_SFTP_REMOTE_DIR IONOS_SSH_HOST_KEY; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing GitHub secret: $name"
               missing=1

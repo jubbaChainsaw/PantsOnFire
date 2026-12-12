@@ -2,7 +2,7 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^index\.html$ - [E=POF_NOCACHE:1,L]
   RewriteCond %{REQUEST_URI} ^/_app/ [OR]
   RewriteCond %{REQUEST_URI} ^/assets/fonts/
   RewriteRule .* - [E=POF_IMMUTABLE:1]
@@ -16,7 +16,10 @@
 
 <IfModule mod_headers.c>
   Header set Cache-Control "public, max-age=31536000, immutable" env=POF_IMMUTABLE
-  Header set Cache-Control "no-cache" env=POF_NOCACHE
+  Header always set Cache-Control "no-cache, no-store, must-revalidate" env=POF_NOCACHE
+  <FilesMatch "^(index\.html|build-stamp\.json|shell-version\.json|web-offline-manifest\.json|.*-stamp\.json)$">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -31,7 +34,6 @@
   ExpiresByType video/mp4 "access plus 30 days"
   ExpiresByType video/webm "access plus 30 days"
   ExpiresByType audio/mpeg "access plus 30 days"
-  ExpiresByType application/json "access plus 30 days"
 </IfModule>
 
 <IfModule mod_deflate.c>
