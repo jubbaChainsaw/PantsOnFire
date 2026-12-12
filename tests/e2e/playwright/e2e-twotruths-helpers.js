@@ -213,12 +213,11 @@ export async function expectResumeRotatesSessionToken(page, staleSession) {
   expect(fresh.playerId).toEqual(staleSession.playerId);
 }
 
-/** Resume with a pre-rotation token must be rejected (production resume protocol). */
-export async function expectStaleSessionTokenRejected(page, staleSession) {
+async function postResume(page, { lobbyCode, playerId, sessionToken }) {
   const clientId = await page.evaluate(
     () => localStorage.getItem('imposter-online-client-id-v1') || '',
   );
-  const result = await page.evaluate(async (payload) => {
+  return page.evaluate(async (payload) => {
     const res = await fetch(
       `/api/lobbies/${encodeURIComponent(payload.lobbyCode)}/resume`,
       {
@@ -234,16 +233,37 @@ export async function expectStaleSessionTokenRejected(page, staleSession) {
     const body = await res.json().catch(() => ({}));
     return {
       status: res.status,
+      sessionToken: body?.sessionToken || '',
       error: body?.error || body?.code || body?.message || '',
     };
   }, {
+    lobbyCode,
+    playerId,
+    sessionToken,
+    clientId,
+  });
+}
+
+/**
+ * The token from before this resume stays usable for a short grace window and
+ * returns the current token again. A token that was never issued is rejected.
+ */
+export async function expectPreviousTokenGrace(page, staleSession) {
+  const current = await readStoredOnlineSession(page);
+  const replay = await postResume(page, {
     lobbyCode: staleSession.lobbyCode,
     playerId: staleSession.playerId,
     sessionToken: staleSession.sessionToken,
-    clientId,
   });
-  expect(result.status).toBeGreaterThanOrEqual(400);
-  expect(String(result.error)).toMatch(/invalid-session|session|expired/i);
+  expect(replay.status).toBeLessThan(400);
+  expect(replay.sessionToken).toEqual(current.sessionToken);
+  const unknown = await postResume(page, {
+    lobbyCode: staleSession.lobbyCode,
+    playerId: staleSession.playerId,
+    sessionToken: 'sess-never-issued',
+  });
+  expect(unknown.status).toBeGreaterThanOrEqual(400);
+  expect(String(unknown.error)).toMatch(/invalid-session|session|expired/i);
 }
 
 export const SUBMISSION_LINES = {

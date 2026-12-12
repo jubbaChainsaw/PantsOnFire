@@ -11,7 +11,7 @@ import {
   openHome,
   readStoredOnlineSession,
   expectResumeRotatesSessionToken,
-  expectStaleSessionTokenRejected,
+  expectPreviousTokenGrace,
 } from './e2e-twotruths-helpers.js';
 
 const SESSION_KEY = 'imposter-online-session-v1';
@@ -44,7 +44,7 @@ test.describe('Online Two Truths (multiplayer)', () => {
     await joiner2b.getByTestId('app-shell-ready').waitFor({ state: 'attached', timeout: 120_000 });
     const staleJoiner2 = JSON.parse(storedSession);
     await expectResumeRotatesSessionToken(joiner2b, staleJoiner2);
-    await expectStaleSessionTokenRejected(joiner2b, staleJoiner2);
+    await expectPreviousTokenGrace(joiner2b, staleJoiner2);
     await joiner2b.getByTestId('twotruths-item-0').waitFor({ state: 'visible', timeout: 120_000 });
     await fillTwotruthsSubmission(joiner2b, SUBMISSION_LINES.j2, 2);
 
@@ -92,7 +92,7 @@ test.describe('Online Two Truths (multiplayer)', () => {
     await joiner1b.goto('/');
     await joiner1b.getByTestId('app-shell-ready').waitFor({ state: 'attached', timeout: 120_000 });
     await expectResumeRotatesSessionToken(joiner1b, sessionBeforeDisconnect);
-    await expectStaleSessionTokenRejected(joiner1b, sessionBeforeDisconnect);
+    await expectPreviousTokenGrace(joiner1b, sessionBeforeDisconnect);
     await joiner1b.getByTestId('twotruths-voting-pass').waitFor({ state: 'visible', timeout: 120_000 });
     await submitVotesForPlayer(joiner1b, 'correct');
 
