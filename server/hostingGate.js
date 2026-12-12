@@ -117,9 +117,9 @@ export function assertMayMintAppInstallToken(req, res) {
     res.status(403).json({ error: 'native-shell-required' });
     return false;
   }
-  const production = String(process.env.NODE_ENV || '').trim() === 'production';
-  const headerOnlyMint = String(process.env.POF_ALLOW_HEADER_ONLY_INSTALL_MINT || '').trim() === '1';
-  if (production && !headerOnlyMint) {
+  const requireAttestation = String(process.env.POF_REQUIRE_DEVICE_ATTESTATION || '').trim() === '1';
+  const attestation = String(req.headers['x-pof-device-attestation'] || '').trim();
+  if (requireAttestation && !attestation) {
     res.status(503).json({ error: 'device-attestation-not-configured' });
     return false;
   }

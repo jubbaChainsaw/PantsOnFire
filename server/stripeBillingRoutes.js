@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { mergeEntitlementsRow, defaultEntitlements } from './entitlementsRoutes.js';
+import { publicEntitlements, updateEntitlementSource } from './entitlementSources.js';
 import { resolveStripePriceId, stripePurchaseToEntitlementPatch } from './stripeCatalog.js';
 import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { buildBillingCatalog } from './billingCatalog.js';
@@ -102,11 +103,9 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
         return;
       }
       const prev = await Promise.resolve(entitlementStore.get(userId));
-      const next = mergeEntitlementsRow(
-        prev ? mergeEntitlementsRow(defaultEntitlements(), prev) : defaultEntitlements(),
-        patch,
-      );
-      await Promise.resolve(entitlementStore.set(userId, next));
+      const next = await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => (
+        mergeEntitlementsRow(current || defaultEntitlements(), { ...patch, source: 'stripe' })
+      ));
       if (
         referralHooks?.onInviteeFirstPaidPurchase &&
         isFirstPaidEntitlementTransition(prev, next)
@@ -130,14 +129,7 @@ export function mountStripeBillingRoutes(app, { store, referralHooks } = {}) {
         return;
       }
       const stored = await Promise.resolve(entitlementStore.get(userId));
-      const row = stored
-        ? mergeEntitlementsRow(defaultEntitlements(), stored)
-        : defaultEntitlements();
-      res.json({
-        tierId: row.tierId,
-        addonTwistTruth: row.addonTwistTruth,
-        unlockedThemePackIds: row.unlockedThemePackIds,
-      });
+      res.json(publicEntitlements(stored));
     });
   }
 }
@@ -170,7 +162,8 @@ export function mountStripeWebhook(app, { store, referralHooks } = {}) {
         } else if (event.type === 'checkout.session.async_payment_failed') {
           console.error('[billing] async payment failed', event.data.object?.id || '');
         } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
-          await revokeStripeCharge(entitlementStore, event.data.object, event.type);
+          const charge = await resolveChargeForRevocation(event.data.object, event.type, stripe);
+          await revokeStripeCharge(entitlementStore, charge, event.type);
         }
       } catch (err) {
         console.error('[billing] stripe webhook handler failed', err);
@@ -191,13 +184,37 @@ function expressRawJson(req, res, next) {
   });
 }
 
-const TIER_RANK = { fibber: 0, local_liar: 1, suspect: 2, host_most: 3 };
-
-function activeLedger(row) {
-  return (Array.isArray(row?.stripeLedger) ? row.stripeLedger : []).filter((entry) => entry?.status === 'active');
+export async function resolveChargeForRevocation(object, eventType, stripe) {
+  if (eventType !== 'charge.dispute.created') return object;
+  const chargeId = String(object?.charge || '').trim();
+  if (!chargeId || typeof stripe?.charges?.retrieve !== 'function') {
+    const error = new Error('dispute-charge-unresolved');
+    error.code = 'dispute-charge-unresolved';
+    throw error;
+  }
+  const charge = await stripe.charges.retrieve(chargeId);
+  if (!charge?.metadata?.userId && charge?.payment_intent && typeof stripe.paymentIntents?.retrieve === 'function') {
+    const paymentIntent = await stripe.paymentIntents.retrieve(String(charge.payment_intent));
+    charge.metadata = { ...(charge.metadata || {}), ...(paymentIntent?.metadata || {}) };
+  }
+  return charge;
 }
 
-async function grantPaidCheckoutSession(entitlementStore, session, referralHooks) {
+function stripeSourceFromLedger(ledger) {
+  let next = { ...defaultEntitlements(), source: 'stripe', stripeLedger: ledger };
+  for (const entry of ledger) {
+    if (entry.status !== 'active') continue;
+    const patch = stripePurchaseToEntitlementPatch(entry.kind, entry.productId);
+    if (!patch) continue;
+    next = mergeEntitlementsRow(next, { ...patch, source: 'stripe' });
+  }
+  next.stripeLedger = ledger;
+  next.source = 'stripe';
+  next.updatedAt = new Date().toISOString();
+  return next;
+}
+
+export async function grantPaidCheckoutSession(entitlementStore, session, referralHooks) {
   if (String(session?.payment_status || '') !== 'paid') return;
   const userId = String(session.metadata?.userId || session.client_reference_id || '').trim();
   const kind = String(session.metadata?.kind || '').trim();
@@ -207,63 +224,46 @@ async function grantPaidCheckoutSession(entitlementStore, session, referralHooks
   const patch = stripePurchaseToEntitlementPatch(kind, productId);
   if (!patch) return;
   const prev = await Promise.resolve(entitlementStore.get(userId));
-  const ledger = Array.isArray(prev?.stripeLedger) ? [...prev.stripeLedger] : [];
-  if (ledger.some((entry) => entry.sessionId === sessionId && entry.status === 'active')) return;
-  ledger.push({
-    sessionId,
-    paymentIntentId: String(session.payment_intent || ''),
-    kind,
-    productId,
-    status: 'active',
+  let applied = false;
+  const next = await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => {
+    const ledger = Array.isArray(current?.stripeLedger) ? current.stripeLedger.map((entry) => ({ ...entry })) : [];
+    if (ledger.some((entry) => entry.sessionId === sessionId)) return current;
+    applied = true;
+    ledger.push({
+      sessionId,
+      paymentIntentId: String(session.payment_intent || ''),
+      kind,
+      productId,
+      status: 'active',
+    });
+    return stripeSourceFromLedger(ledger);
   });
-  const next = mergeEntitlementsRow(
-    prev ? mergeEntitlementsRow(defaultEntitlements(), prev) : defaultEntitlements(),
-    patch,
-  );
-  next.stripeLedger = ledger;
-  await Promise.resolve(entitlementStore.set(userId, next));
+  if (!applied) return;
   if (referralHooks?.onInviteeFirstPaidPurchase && isFirstPaidEntitlementTransition(prev, next)) {
     await referralHooks.onInviteeFirstPaidPurchase(userId, 'stripe');
   }
 }
 
-async function revokeStripeCharge(entitlementStore, charge, reason) {
+export async function revokeStripeCharge(entitlementStore, charge, reason) {
   const userId = String(charge?.metadata?.userId || '').trim();
   const paymentIntentId = String(charge?.payment_intent || '').trim();
-  if (!userId) {
-    console.error('[billing] refund or dispute missing user id', reason);
+  if (!userId || !paymentIntentId) {
+    console.error('[billing] refund or dispute missing user id or payment intent', reason);
     return;
   }
-  const prev = await Promise.resolve(entitlementStore.get(userId));
-  if (!prev) return;
-  const ledger = (Array.isArray(prev.stripeLedger) ? prev.stripeLedger : []).map((entry) => ({ ...entry }));
-  let changed = false;
-  for (const entry of ledger) {
-    if (entry.status !== 'active') continue;
-    if (paymentIntentId && entry.paymentIntentId === paymentIntentId) {
-      entry.status = reason === 'charge.dispute.created' ? 'disputed' : 'refunded';
-      changed = true;
+  const status = reason === 'charge.dispute.created' ? 'disputed' : 'refunded';
+  await updateEntitlementSource(entitlementStore, userId, 'stripe', (current) => {
+    const ledger = (Array.isArray(current?.stripeLedger) ? current.stripeLedger : []).map((entry) => ({ ...entry }));
+    let changed = false;
+    for (const entry of ledger) {
+      if (entry.status !== 'active') continue;
+      if (entry.paymentIntentId === paymentIntentId) {
+        entry.status = status;
+        changed = true;
+      }
     }
-  }
-  if (!changed) return;
-  const stillActive = activeLedger({ stripeLedger: ledger });
-  const next = { ...prev, stripeLedger: ledger, updatedAt: new Date().toISOString() };
-  const refunded = ledger.filter((entry) => entry.status !== 'active');
-  for (const entry of refunded) {
-    const stillThere = stillActive.some((active) => active.kind === entry.kind && active.productId === entry.productId);
-    if (stillThere) continue;
-    if (entry.kind === 'addon' && entry.productId === 'twist_truth') next.addonTwistTruth = false;
-    if (entry.kind === 'dlc') {
-      next.unlockedThemePackIds = (next.unlockedThemePackIds || []).filter((id) => id !== entry.productId);
-    }
-    if (entry.kind === 'tier' && next.tierId === entry.productId) {
-      const remainingTier = stillActive
-        .filter((active) => active.kind === 'tier')
-        .map((active) => active.productId)
-        .sort((a, b) => (TIER_RANK[b] || 0) - (TIER_RANK[a] || 0))[0];
-      next.tierId = remainingTier || 'fibber';
-    }
-  }
-  await Promise.resolve(entitlementStore.set(userId, next));
+    if (!changed) return current;
+    return stripeSourceFromLedger(ledger);
+  });
 }
 
