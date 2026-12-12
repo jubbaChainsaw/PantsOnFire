@@ -4,6 +4,7 @@ import { createRateLimiter } from './rateLimit.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const deletionRequestLimiter = createRateLimiter({ windowMs: 60_000, max: 5 });
+const deleteAccountLimiter = createRateLimiter({ windowMs: 60_000, max: 5 });
 const PRIVACY_EMAIL = String(process.env.POF_PRIVACY_EMAIL || 'privacy@pantsonfire.app').trim()
   || 'privacy@pantsonfire.app';
 
@@ -11,7 +12,7 @@ export function mountAccountDeletionRoutes(
   app,
   { accountStore, profileStore, entitlementsStore, moderationStore, pgPool } = {},
 ) {
-  app.post('/api/me/delete-account', async (req, res) => {
+  app.post('/api/me/delete-account', deleteAccountLimiter, async (req, res) => {
     const resolved = await resolveAuthUserFromBearer(req);
     if (resolved.error) {
       const status =

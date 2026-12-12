@@ -482,7 +482,13 @@ test('resume rotates the session token and invalidates the old one', async () =>
   assert.equal(resumed.error, undefined);
   assert.notEqual(resumed.sessionToken, member.sessionToken);
   const replay = await store.resumePlayer(code, member.sessionToken, member.clientId);
-  assert.equal(replay.error, 'invalid-session-token');
+  assert.equal(replay.error, undefined);
+  assert.equal(replay.sessionToken, resumed.sessionToken);
+  const lobby = await store.getLobby(code);
+  lobby.playerSessions[member.player.id].previousExpiresAt = Date.now() - 1000;
+  await store.saveLobby(lobby);
+  const expiredReplay = await store.resumePlayer(code, member.sessionToken, member.clientId);
+  assert.equal(expiredReplay.error, 'invalid-session-token');
 });
 
 test('expired session tokens are rejected', async () => {

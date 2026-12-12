@@ -2,9 +2,11 @@ import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { recentLobbyChatMessages } from './lobbyChatContext.js';
 import { normalizeCode, validateLobbyPlayerSession } from './lobbySession.js';
 import { createRateLimiter } from './rateLimit.js';
+import { toClientSnapshot as snapshotLobby } from './storage/lobbyStore.js';
 
 const reportLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
 const kickLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
+const blocksLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 
 const REPORT_REASONS = new Set([
   'harassment',
@@ -14,7 +16,15 @@ const REPORT_REASONS = new Set([
   'other',
 ]);
 
-export function mountModerationRoutes(app, { moderationStore, lobbyStore, io, broadcastSnapshot } = {}) {
+export function mountModerationRoutes(app, {
+  moderationStore,
+  lobbyStore,
+  io,
+  broadcastSnapshot,
+  broadcastLobbyClosed,
+  evictPlayer,
+  toClientSnapshot = snapshotLobby,
+} = {}) {
   if (!moderationStore || !lobbyStore) return;
 
   app.post('/api/lobbies/:code/report', reportLimiter, async (req, res) => {
@@ -65,26 +75,26 @@ export function mountModerationRoutes(app, { moderationStore, lobbyStore, io, br
       res.status(400).json({ error: 'missing-fields' });
       return;
     }
-    const lobby = await lobbyStore.getLobby(code);
-    const validation = validateLobbyPlayerSession(lobby, hostPlayerId, sessionToken);
-    if (validation.error) {
-      const status = validation.error === 'lobby-not-found' ? 404 : 401;
-      res.status(status).json({ error: validation.error });
-      return;
-    }
-    if (!validation.player?.isHost) {
-      res.status(403).json({ error: 'host-only' });
-      return;
-    }
     if (targetPlayerId === hostPlayerId) {
       res.status(400).json({ error: 'cannot-kick-self' });
       return;
     }
-    const removed = await lobbyStore.removePlayer(code, targetPlayerId);
-    if (removed.error === 'not-found') {
-      res.status(404).json({ error: 'lobby-not-found' });
+    const removed = await lobbyStore.removePlayer(code, targetPlayerId, {
+      sessionToken,
+      actorPlayerId: hostPlayerId,
+    });
+    if (removed?.error) {
+      const status = removed.error === 'not-found' || removed.error === 'lobby-not-found'
+        ? 404
+        : removed.error === 'host-only'
+          ? 403
+          : removed.error === 'lock-timeout'
+            ? 503
+            : 401;
+      res.status(status).json({ error: removed.error === 'not-found' ? 'lobby-not-found' : removed.error });
       return;
     }
+    evictPlayer?.(code, targetPlayerId);
     if (io) {
       io.to(`lobby:${code}`).emit('lobby:player-kicked', {
         lobbyCode: code,
@@ -94,14 +104,14 @@ export function mountModerationRoutes(app, { moderationStore, lobbyStore, io, br
     }
     if (removed.lobby) {
       broadcastSnapshot?.(code, removed.lobby);
-      res.json({ ok: true, lobby: removed.lobby });
+      res.json({ ok: true, lobby: toClientSnapshot(removed.lobby) });
       return;
     }
-    broadcastSnapshot?.(code, null);
-    res.json({ ok: true, lobby: null });
+    broadcastLobbyClosed?.(code);
+    res.json({ ok: true, lobby: null, removed: true });
   });
 
-  app.get('/api/me/blocks', async (req, res) => {
+  app.get('/api/me/blocks', blocksLimiter, async (req, res) => {
     const auth = await resolveAuthUserFromBearer(req);
     if (auth.error) {
       res.status(401).json({ error: auth.error });

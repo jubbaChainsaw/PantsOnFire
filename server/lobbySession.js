@@ -18,11 +18,21 @@ export function validateLobbyPlayerSession(lobby, playerId, sessionToken, now = 
     : null;
   if (!player) return { error: 'session-player-missing' };
   const sessionEntry = lobby.playerSessions?.[normalizedPlayerId] || null;
-  if (!sessionEntry?.token || sessionEntry.token !== normalizedSessionToken) {
+  const currentOk = Boolean(
+    sessionEntry?.token
+    && sessionEntry.token === normalizedSessionToken
+    && Number(sessionEntry.expiresAt) > now,
+  );
+  const previousOk = Boolean(
+    sessionEntry?.previousToken
+    && sessionEntry.previousToken === normalizedSessionToken
+    && Number(sessionEntry.previousExpiresAt) > now,
+  );
+  if (!currentOk && !previousOk) {
+    if (sessionEntry?.token === normalizedSessionToken || sessionEntry?.previousToken === normalizedSessionToken) {
+      return { error: 'session-token-expired' };
+    }
     return { error: 'invalid-session-token' };
-  }
-  if (Number(sessionEntry.expiresAt) <= now) {
-    return { error: 'session-token-expired' };
   }
   return { player };
 }

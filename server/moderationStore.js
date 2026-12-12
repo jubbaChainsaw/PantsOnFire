@@ -49,7 +49,7 @@ export function createModerationStore(pool) {
   const memoryBlocks = new Map();
   const memoryDeletionRequests = [];
 
-  return {
+  const store = {
     async purgeExpiredReports(now = Date.now()) {
       const cutoff = new Date(now - REPORT_RETENTION_MS).toISOString();
       if (pool) {
@@ -161,4 +161,12 @@ export function createModerationStore(pool) {
       return record;
     },
   };
+  const timer = setInterval(() => {
+    store.purgeExpiredReports().catch((error) => {
+      console.error('[moderation] report purge failed', error);
+    });
+  }, 6 * 60 * 60 * 1000);
+  timer.unref?.();
+  store.purgeExpiredReports().catch(() => {});
+  return store;
 }
