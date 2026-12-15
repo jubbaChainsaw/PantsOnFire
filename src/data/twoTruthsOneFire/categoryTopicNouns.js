@@ -487,7 +487,7 @@ export const CATEGORY_TOPIC_NOUNS = {
     'government secrets',
     'alien theories',
     'simulation arguments',
-    'celebrity conspiracy rumors',
+    'celebrity conspiracy rumours',
     'food conspiracies',
     'tech surveillance fears',
   ],

@@ -28,4 +28,18 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    assetsDir: '_app',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/livekit-client')) return 'livekit';
+          if (id.includes('node_modules/framer-motion')) return 'motion';
+          if (id.includes('node_modules/socket.io-client')) return 'socket';
+          if (id.includes('generatedPictureDlcManifests')) return 'picture-manifests';
+          if (id.includes('generatedMashupLayerManifests')) return 'mashup-manifests';
+        },
+      },
+    },
+  },
 });

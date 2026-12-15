@@ -125,18 +125,18 @@ test('revenuecat webhook replaces entitlement state so downgrades apply', async 
   assert.equal(res.statusCode, 200);
   assert.equal(store.get('user-1').tierId, 'fibber', 'expiry must remove the tier');
 
-  // Events without a subscriber payload are acknowledged but change nothing.
+  // A real event without a subscriber body must not be acknowledged as a no-op.
   store.set('user-1', { ...defaultEntitlements(), tierId: 'suspect' });
   res = createResStub();
   await webhook(
     {
       headers: { authorization: 'Bearer test-secret' },
-      body: { app_user_id: 'user-1' },
+      body: { api_version: '1.0', event: { type: 'INITIAL_PURCHASE', app_user_id: 'user-1' } },
     },
     res
   );
-  assert.equal(res.statusCode, 200);
-  assert.equal(res.body.skipped, 'no-subscriber-payload');
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, 'revenuecat-api-not-configured');
   assert.equal(store.get('user-1').tierId, 'suspect');
 });
 

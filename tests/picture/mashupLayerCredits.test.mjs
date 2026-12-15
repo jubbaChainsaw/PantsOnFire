@@ -138,7 +138,7 @@ test('App.jsx imports MASHUP_LAYER_MANIFESTS into buildSettingsCreditItems', () 
   );
   assert.match(
     source,
-    /buildSettingsCreditItems\(\s*\[\s*\.\.\.PICTURE_DLC_MANIFESTS\s*,\s*\.\.\.MASHUP_LAYER_MANIFESTS\s*\]/,
-    'App.jsx should call buildSettingsCreditItems([...PICTURE_DLC_MANIFESTS, ...MASHUP_LAYER_MANIFESTS]',
+    /buildSettingsCreditItems\(\s*\[\s*\.\.\.\(?pictureDlcManifests[^,]*,\s*\.\.\.MASHUP_LAYER_MANIFESTS\s*\]/,
+    'App.jsx should pass loaded picture manifests and mashup manifests into buildSettingsCreditItems',
   );
 });

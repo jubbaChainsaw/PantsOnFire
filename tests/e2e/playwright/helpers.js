@@ -2,6 +2,7 @@
 export async function seedLocalAccount(page, tierId = 'host_most') {
   await page.addInitScript((tier) => {
     localStorage.setItem('pof-content-packs-prompt-dismissed-v1', 'true');
+    localStorage.setItem('pof-online-age-confirmed', '1');
     localStorage.setItem(
       'imposter-account-session-v2',
       JSON.stringify({
@@ -18,6 +19,7 @@ export async function seedLocalAccount(page, tierId = 'host_most') {
   await page.evaluate(
     (tier) => {
       localStorage.setItem('pof-content-packs-prompt-dismissed-v1', 'true');
+      localStorage.setItem('pof-online-age-confirmed', '1');
       localStorage.setItem(
         'imposter-account-session-v2',
         JSON.stringify({

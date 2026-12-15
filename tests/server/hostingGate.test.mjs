@@ -68,6 +68,19 @@ test('invalid install token is rejected', () => {
   assert.equal(res.body.error, 'invalid-app-install-token');
 });
 
+test('production does not treat a localhost Origin as permission to host', () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousAllow = process.env.POF_ALLOW_LOCAL_WEB_HOST;
+  process.env.NODE_ENV = 'production';
+  delete process.env.POF_ALLOW_LOCAL_WEB_HOST;
+  const req = { headers: { origin: 'http://localhost:5173' } };
+  const res = mockRes();
+  assert.equal(assertMayHostLobby(req, res), false);
+  process.env.NODE_ENV = previousNodeEnv;
+  if (previousAllow === undefined) delete process.env.POF_ALLOW_LOCAL_WEB_HOST;
+  else process.env.POF_ALLOW_LOCAL_WEB_HOST = previousAllow;
+});
+
 test('verifyAppInstallToken rejects tampered token', () => {
   const issued = createAppInstallToken({ platform: 'ios' });
   const tampered = `${issued.installToken}x`;

@@ -29,7 +29,7 @@ test('the only liar leaving voids the round with no points', async () => {
   const { store, code, round } = await startBoxLobby(5);
   const liarId = round.imposterIds[0];
   const before = (await store.getLobby(code)).players.map((p) => p.score || 0);
-  const { lobby } = await store.removePlayer(code, liarId);
+  const { lobby } = await store.removePlayer(code, liarId, { trusted: true });
   const active = lobby.activeRound;
   assert.equal(active.phase, 'liar-reveal');
   assert.equal(active.voided, true);
@@ -44,7 +44,7 @@ test('the only liar leaving voids the round with no points', async () => {
 test('a truth-teller leaving keeps the round going', async () => {
   const { store, code, round } = await startBoxLobby(5);
   const truthId = Object.keys(round.boxesByPlayerId).find((id) => !round.imposterIds.includes(id) && id !== round.chooserId);
-  const { lobby } = await store.removePlayer(code, truthId);
+  const { lobby } = await store.removePlayer(code, truthId, { trusted: true });
   assert.equal(lobby.activeRound.phase, 'host-intro');
   assert.equal(lobby.activeRound.voided, undefined);
   assert.equal(truthId in lobby.activeRound.boxesByPlayerId, false);

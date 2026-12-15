@@ -7,7 +7,7 @@ const BOOKS_PROMPT_PAIRS = [
   ['Moby-Dick', 'Twenty Thousand Leagues Under the Sea'],
   ['The Great Gatsby', 'The Catcher in the Rye'],
   ['To Kill a Mockingbird', 'Of Mice and Men'],
-  ['The Book Thief', 'The Boy in the Striped Pajamas'],
+  ['The Book Thief', 'The Boy in the Striped Pyjamas'],
   ['The Alchemist', 'Siddhartha'],
   ['The Da Vinci Code', 'Angels & Demons'],
   ['Sherlock Holmes', 'Hercule Poirot'],

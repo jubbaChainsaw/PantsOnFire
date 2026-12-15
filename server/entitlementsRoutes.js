@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { resolveInternalThemePackIdFromStoreKey } from '../src/billing/googlePlayProductCatalog.js';
 import { resolveAuthUserFromBearer } from './resolveAuthUser.js';
 import { isFirstPaidEntitlementTransition } from './referralEntitlements.js';
+import { publicEntitlements, updateEntitlementSource } from './entitlementSources.js';
 
 const TIER_FIBBER = 'fibber';
 const TIER_LOCAL_LIAR = 'local_liar';
@@ -120,12 +121,19 @@ export function collectActiveEntitlementIds(subscriber) {
   for (const [key, value] of Object.entries(ents)) {
     if (!value || typeof value !== 'object') continue;
     const expires = value.expires_date;
-    if (!expires) {
+    const grace = value.grace_period_expires_date;
+    if (!expires && !grace) {
       ids.push(key);
       continue;
     }
-    const t = Date.parse(String(expires));
-    if (!Number.isFinite(t) || t > now) ids.push(key);
+    const expiryMs = expires ? Date.parse(String(expires)) : NaN;
+    const graceMs = grace ? Date.parse(String(grace)) : NaN;
+    if (expires && !Number.isFinite(expiryMs)) continue;
+    const until = Math.max(
+      Number.isFinite(expiryMs) ? expiryMs : 0,
+      Number.isFinite(graceMs) ? graceMs : 0,
+    );
+    if (until > now) ids.push(key);
   }
   return ids;
 }
@@ -155,7 +163,19 @@ function timingSafeStringEqual(a, b) {
   return timingSafeEqual(bufA, bufB);
 }
 
-export function mountEntitlementsRoutes(app, { store, referralHooks } = {}) {
+async function fetchRevenueCatSubscriber(appUserId) {
+  const apiKey = String(process.env.REVENUECAT_REST_API_KEY || process.env.REVENUECAT_SECRET_API_KEY || '').trim();
+  if (!apiKey) return { error: 'revenuecat-api-not-configured' };
+  const response = await fetch(
+    `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(appUserId)}`,
+    { headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' } },
+  );
+  if (!response.ok) return { error: 'revenuecat-lookup-failed', status: response.status };
+  const body = await response.json();
+  return { subscriber: body?.subscriber || null };
+}
+
+export function mountEntitlementsRoutes(app, { store, referralHooks, fetchSubscriber } = {}) {
   // The store may be a Map (dev) or an async get/set adapter (e.g. Redis).
   const entitlementStore = store || new Map();
   const webhookSecret = String(process.env.REVENUECAT_WEBHOOK_SECRET || '').trim();
@@ -174,14 +194,7 @@ export function mountEntitlementsRoutes(app, { store, referralHooks } = {}) {
     }
     const userId = resolved.userId;
     const stored = await Promise.resolve(entitlementStore.get(userId));
-    const row = stored
-      ? mergeEntitlementsRow(defaultEntitlements(), stored)
-      : defaultEntitlements();
-    res.json({
-      tierId: row.tierId,
-      addonTwistTruth: row.addonTwistTruth,
-      unlockedThemePackIds: row.unlockedThemePackIds,
-    });
+    res.json(publicEntitlements(stored));
   });
 
   app.post('/api/billing/revenuecat', async (req, res) => {
@@ -200,22 +213,36 @@ export function mountEntitlementsRoutes(app, { store, referralHooks } = {}) {
       res.status(400).json({ error: 'missing-app-user-id' });
       return;
     }
-    const subscriber = extractSubscriberFromBody(body);
-    if (!subscriber) {
-      // Without a subscriber payload we cannot know the full entitlement
-      // state; acknowledge so RevenueCat does not retry, but change nothing.
-      res.json({ ok: true, userId: appUserId, skipped: 'no-subscriber-payload' });
-      return;
+    let subscriber = null;
+    if (typeof fetchSubscriber === 'function') {
+      const lookedUp = await fetchSubscriber(appUserId, body);
+      if (lookedUp?.error) {
+        res.status(503).json({ error: lookedUp.error });
+        return;
+      }
+      subscriber = lookedUp?.subscriber || lookedUp || null;
+    } else if (String(process.env.REVENUECAT_REST_API_KEY || process.env.REVENUECAT_SECRET_API_KEY || '').trim()) {
+      const lookedUp = await fetchRevenueCatSubscriber(appUserId);
+      if (lookedUp.error) {
+        res.status(503).json({ error: lookedUp.error });
+        return;
+      }
+      subscriber = lookedUp.subscriber;
+    } else {
+      subscriber = extractSubscriberFromBody(body);
+      if (!subscriber) {
+        res.status(503).json({ error: 'revenuecat-api-not-configured' });
+        return;
+      }
     }
-    // Replace, don't merge upward: the webhook carries the full active
-    // entitlement set, so expirations and refunds must lower access too.
     const mapped = mapRevenueCatEntitlements(collectActiveEntitlementIds(subscriber));
     const prev = await Promise.resolve(entitlementStore.get(appUserId));
-    const nextRow = {
+    const nextRow = await updateEntitlementSource(entitlementStore, appUserId, 'revenuecat', () => ({
       ...mapped,
+      entitlementIds: collectActiveEntitlementIds(subscriber),
       updatedAt: new Date().toISOString(),
-    };
-    await Promise.resolve(entitlementStore.set(appUserId, nextRow));
+      source: 'revenuecat',
+    }));
     if (
       referralHooks?.onInviteeFirstPaidPurchase &&
       isFirstPaidEntitlementTransition(prev, nextRow)

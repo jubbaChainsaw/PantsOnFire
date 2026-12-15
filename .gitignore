@@ -1,7 +1,13 @@
 node_modules
+dist/
 dist-e2e-full
 dist-e2e-web
 dist-android
+/Cops and Robbers.zip
+/Ghouls and Ghosts.zip
+/Murder Mystery.zip
+/Pirates.zip
+/assets/Space-Story-18172967.zip
 test-results/
 playwright-report/
 public/assets/graphic-packs/mashup/**/layers/*.raw.*

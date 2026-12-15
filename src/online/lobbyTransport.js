@@ -122,11 +122,15 @@ export async function joinLobbyOnServer(lobbyCode, player, {
   };
 }
 
-export async function leaveLobbyOnServer(lobbyCode, { role, playerId } = {}) {
+export async function leaveLobbyOnServer(lobbyCode, { role, playerId, sessionToken } = {}) {
   const normalizedCode = normalizeCode(lobbyCode);
   const payload = await requestJson(`/lobbies/${encodeURIComponent(normalizedCode)}/leave`, {
     method: 'POST',
-    body: { role, playerId },
+    body: {
+      role,
+      playerId,
+      sessionToken: String(sessionToken || ''),
+    },
   });
   return payload?.lobby || null;
 }
@@ -206,12 +210,15 @@ export async function readCurrentRoundOnServer(lobbyCode) {
 
 export async function readPrivateRoundOnServer(lobbyCode, { playerId, sessionToken } = {}) {
   const normalizedCode = normalizeCode(lobbyCode);
-  const query = new URLSearchParams({
-    playerId: String(playerId || ''),
-    sessionToken: String(sessionToken || ''),
-  });
   const payload = await requestJson(
-    `/lobbies/${encodeURIComponent(normalizedCode)}/round/private?${query.toString()}`
+    `/lobbies/${encodeURIComponent(normalizedCode)}/round/private`,
+    {
+      method: 'POST',
+      body: {
+        playerId: String(playerId || ''),
+        sessionToken: String(sessionToken || ''),
+      },
+    },
   );
   return {
     round: payload?.round || null,
@@ -231,11 +238,19 @@ export async function createNextRoundOnServer(lobbyCode, { hostClientId, session
   };
 }
 
-export async function advanceRoundPhaseOnServer(lobbyCode, { playerId, sessionToken } = {}) {
+export async function advanceRoundPhaseOnServer(
+  lobbyCode,
+  { playerId, sessionToken, expectedPhase = '', requestId = '' } = {},
+) {
   const normalizedCode = normalizeCode(lobbyCode);
   const payload = await requestJson(`/lobbies/${encodeURIComponent(normalizedCode)}/round/phase/advance`, {
     method: 'POST',
-    body: { playerId, sessionToken },
+    body: {
+      playerId,
+      sessionToken,
+      expectedPhase: String(expectedPhase || ''),
+      requestId: String(requestId || ''),
+    },
   });
   return {
     lobby: payload?.lobby || null,
@@ -264,7 +279,7 @@ export async function submitOneWordTurnOnServer(
 
 export async function submitRoundVotesOnServer(
   lobbyCode,
-  { playerId, sessionToken, votesByPlayerId } = {}
+  { playerId, sessionToken, votesByPlayerId, closeVoting = false } = {}
 ) {
   const normalizedCode = normalizeCode(lobbyCode);
   const normalizedVotes = votesByPlayerId && typeof votesByPlayerId === 'object'
@@ -273,7 +288,12 @@ export async function submitRoundVotesOnServer(
   const targetId = String(normalizedVotes[playerId] || '').trim();
   const payload = await requestJson(`/lobbies/${encodeURIComponent(normalizedCode)}/round/votes`, {
     method: 'POST',
-    body: { playerId, targetId, sessionToken },
+    body: {
+      playerId,
+      targetId,
+      sessionToken,
+      closeVoting: Boolean(closeVoting),
+    },
   });
   return {
     lobby: payload?.lobby || null,
@@ -420,6 +440,14 @@ export function createLobbyTransport({
     if (closed || !payload) return;
     onEvent({ type: 'player-kicked', payload }, 'socket');
   });
+  socket.on('lobby:player-removed', (payload) => {
+    if (closed || !payload) return;
+    onEvent({ type: 'player-removed', payload }, 'socket');
+  });
+  socket.on('lobby:closed', (payload) => {
+    if (closed) return;
+    onEvent({ type: 'lobby-closed', payload: payload || { code: normalizedCode } }, 'socket');
+  });
   socket.emit('lobby:subscribe', {
     code: normalizedCode,
     playerId: normalizedPlayerId,
@@ -432,6 +460,12 @@ export function createLobbyTransport({
     syncSnapshot,
     updateSessionToken: (nextToken = '') => {
       currentSessionToken = String(nextToken || '').trim();
+      if (closed) return;
+      socket.emit('lobby:subscribe', {
+        code: normalizedCode,
+        playerId: normalizedPlayerId,
+        sessionToken: currentSessionToken,
+      });
     },
     sendPartyMessage: (payload = {}) => {
       if (closed) return;
@@ -461,6 +495,8 @@ export function createLobbyTransport({
       socket.off('party-chat:message');
       socket.off('party-voice:activity');
       socket.off('lobby:player-kicked');
+      socket.off('lobby:player-removed');
+      socket.off('lobby:closed');
       socket.disconnect();
     },
   };

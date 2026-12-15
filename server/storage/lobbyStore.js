@@ -1,4 +1,12 @@
 import { randomBytes, randomInt } from 'node:crypto';
+import { normalizeCode } from '../normalizeCode.js';
+import {
+  LOBBY_CAS_LUA,
+  LOBBY_DELETE_LUA,
+  LOBBY_UNLOCK_LUA,
+  casConflict,
+  createLobbyCoordinator,
+} from './lobbyLock.js';
 import { toCanonicalThemeName } from '../../src/data/themeAliases.js';
 import {
   completeOneWordTurnForPlayer,
@@ -24,8 +32,10 @@ import { MASHUP_LAYER_MANIFESTS } from '../../src/data/generatedMashupLayerManif
 import {
   createLobbyHistory,
   ingestPlayerHistory,
+  restoreServerHistory,
   toPickerHistory,
 } from '../../src/prompts/lobbyHistoryMerge.js';
+import { clearLobbyChatContext } from '../lobbyChatContext.js';
 
 const LOBBY_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LOBBY_CODE_LENGTH = 6;
@@ -115,10 +125,16 @@ function serializePromptHistory(history) {
 
 function lobbyForPersistence(lobby) {
   if (!lobby || typeof lobby !== 'object') return lobby;
-  return {
+  const persisted = {
     ...lobby,
     promptHistory: serializePromptHistory(lobby.promptHistory),
   };
+  const ordered = { rev: Number(persisted.rev || 0) };
+  for (const [key, value] of Object.entries(persisted)) {
+    if (key === 'rev') continue;
+    ordered[key] = value;
+  }
+  return ordered;
 }
 
 function nowIso() {
@@ -135,10 +151,6 @@ function randomSessionToken() {
   return `sess-${randomBytes(24).toString('base64url')}`;
 }
 
-function normalizeCode(raw = '') {
-  return String(raw).trim().toUpperCase();
-}
-
 function generateLobbyCode() {
   let code = '';
   for (let i = 0; i < LOBBY_CODE_LENGTH; i += 1) {
@@ -147,20 +159,61 @@ function generateLobbyCode() {
   return code;
 }
 
+function capText(value, max) {
+  return String(value || '').trim().slice(0, max);
+}
+
+function safePersonaImageSrc(value) {
+  const src = capText(value, 240);
+  if (!src.startsWith('/assets/') || src.includes('..') || src.includes('\\')) return '';
+  return src;
+}
+
+function safePlayerColor(value) {
+  const color = capText(value, 16);
+  if (!color) return '';
+  return /^#?[0-9a-fA-F]{3,8}$/.test(color) ? color : '';
+}
+
+function allocateDisplayName(name, players, exceptId = '') {
+  const base = capText(name, 28) || 'Player';
+  const taken = new Set(
+    (Array.isArray(players) ? players : [])
+      .filter((player) => String(player?.id || '') !== String(exceptId || ''))
+      .map((player) => String(player?.name || '').trim().toLowerCase())
+      .filter(Boolean),
+  );
+  if (!taken.has(base.toLowerCase())) return capText(base, 32);
+  let suffix = 2;
+  let candidate = fitSuffixedName(base, suffix);
+  while (taken.has(candidate.toLowerCase())) {
+    suffix += 1;
+    candidate = fitSuffixedName(base, suffix);
+  }
+  return candidate;
+}
+
+function fitSuffixedName(base, suffix) {
+  const tail = ` (${suffix})`;
+  const room = Math.max(1, 32 - tail.length);
+  return `${String(base || 'Player').slice(0, room)}${tail}`;
+}
+
 function sanitizePlayer(raw = {}, { fallbackName = 'Player', forceHost = false } = {}) {
   const normalizedScore = Number(raw.score);
+  const personaId = capText(raw.personaId, 64).replace(/[^a-z0-9_-]/gi, '');
   return {
-    id: String(raw.id || randomId('opl')),
-    name: String(raw.name || fallbackName).trim() || fallbackName,
-    clientId: String(raw.clientId || ''),
+    id: randomId('opl'),
+    name: capText(raw.name || fallbackName, 32) || capText(fallbackName, 32) || 'Player',
+    clientId: capText(raw.clientId, 80),
     isHost: forceHost ? true : Boolean(raw.isHost),
     isReady: Boolean(raw.isReady),
     joinedAt: raw.joinedAt || nowIso(),
     score: Number.isFinite(normalizedScore) ? Math.max(0, normalizedScore) : 0,
-    color: typeof raw.color === 'string' ? raw.color : '',
-    personaId: typeof raw.personaId === 'string' ? raw.personaId : '',
-    personaBio: typeof raw.personaBio === 'string' ? raw.personaBio : '',
-    personaImageSrc: typeof raw.personaImageSrc === 'string' ? raw.personaImageSrc : '',
+    color: safePlayerColor(raw.color),
+    personaId,
+    personaBio: capText(raw.personaBio, 200),
+    personaImageSrc: safePersonaImageSrc(raw.personaImageSrc),
   };
 }
 
@@ -206,7 +259,7 @@ function sanitizeLobbySettings(raw = {}) {
 function shuffle(items = []) {
   const clone = [...items];
   for (let i = clone.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randomInt(i + 1);
     [clone[i], clone[j]] = [clone[j], clone[i]];
   }
   return clone;
@@ -214,7 +267,7 @@ function shuffle(items = []) {
 
 function pickRandom(items = []) {
   if (!Array.isArray(items) || items.length === 0) return null;
-  return items[Math.floor(Math.random() * items.length)];
+  return items[randomInt(items.length)];
 }
 
 function sanitizeServerBannedWords(categoryName, hint, main, imposter, words) {
@@ -592,6 +645,7 @@ function toPrivateRoundForPlayer(round, playerId) {
 
 function hydrateLobby(rawLobby) {
   if (!rawLobby || typeof rawLobby !== 'object') return null;
+  if (rawLobby.status === 'reserving') return null;
   const code = normalizeCode(rawLobby.code);
   if (!code) return null;
   const createdAt = rawLobby.createdAt || nowIso();
@@ -602,10 +656,11 @@ function hydrateLobby(rawLobby) {
   const roundCounterRaw = Number(rawLobby.roundCounter);
   return {
     code,
+    rev: Number.isFinite(Number(rawLobby.rev)) ? Number(rawLobby.rev) : 0,
     status: rawLobby.status === 'started'
       ? 'started'
       : (rawLobby.status === 'ended' ? 'ended' : 'waiting'),
-    hostName: String(rawLobby.hostName || 'Host'),
+    hostName: capText(rawLobby.hostName || 'Host', 32) || 'Host',
     hostClientId: String(rawLobby.hostClientId || ''),
     hostAuthUserId: String(rawLobby.hostAuthUserId || '').trim(),
     altUnlockRecorded: Boolean(rawLobby.altUnlockRecorded),
@@ -628,13 +683,7 @@ function hydrateLobby(rawLobby) {
       : (Number(rawLobby.activeRound?.roundNumber) || 0),
     promptHistory: (() => {
       const history = createLobbyHistory();
-      const raw = rawLobby.promptHistory;
-      if (raw && typeof raw === 'object') {
-        ingestPlayerHistory(history, {
-          seenPromptIds: Array.isArray(raw.seenPromptIds) ? raw.seenPromptIds : [...(raw.seen || [])],
-          blockedPromptIds: Array.isArray(raw.blockedPromptIds) ? raw.blockedPromptIds : [...(raw.blocked || [])],
-        });
-      }
+      restoreServerHistory(history, rawLobby.promptHistory);
       return history;
     })(),
     sessionPromptIds: Array.isArray(rawLobby.sessionPromptIds)
@@ -643,20 +692,45 @@ function hydrateLobby(rawLobby) {
   };
 }
 
+export const PREVIOUS_TOKEN_GRACE_MS = 120_000;
+
+function sessionEntryAccepts(entry, token, now = Date.now()) {
+  if (!entry || !token) return '';
+  if (entry.token === token && Number(entry.expiresAt) > now) return 'current';
+  if (entry.previousToken && entry.previousToken === token && Number(entry.previousExpiresAt) > now) {
+    return 'previous';
+  }
+  return '';
+}
+
 function createStoreHelpers({ sessionTokenTtlMs }) {
   function findPlayerIdBySessionToken(lobby, sessionToken) {
     if (!lobby?.playerSessions || !sessionToken) return null;
     return Object.keys(lobby.playerSessions)
-      .find((playerId) => lobby.playerSessions[playerId]?.token === sessionToken) || null;
+      .find((playerId) => {
+        const entry = lobby.playerSessions[playerId];
+        return entry?.token === sessionToken || entry?.previousToken === sessionToken;
+      }) || null;
   }
 
-  function rotateSessionTokenForPlayer(lobby, playerId) {
-    if (!lobby?.playerSessions || !playerId) return '';
+  function rotateSessionTokenForPlayer(lobby, playerId, { rotate = false } = {}) {
+    if (!lobby.playerSessions || typeof lobby.playerSessions !== 'object') {
+      lobby.playerSessions = {};
+    }
+    if (!playerId) return '';
+    const now = Date.now();
+    const existing = lobby.playerSessions[playerId] || null;
+    if (!rotate && existing?.token && Number(existing.expiresAt) > now) {
+      existing.expiresAt = now + sessionTokenTtlMs;
+      return existing.token;
+    }
     const token = randomSessionToken();
     lobby.playerSessions[playerId] = {
       token,
-      issuedAt: Date.now(),
-      expiresAt: Date.now() + sessionTokenTtlMs,
+      issuedAt: now,
+      expiresAt: now + sessionTokenTtlMs,
+      previousToken: existing?.token || '',
+      previousExpiresAt: existing?.token ? now + PREVIOUS_TOKEN_GRACE_MS : 0,
     };
     return token;
   }
@@ -670,6 +744,7 @@ function createStoreHelpers({ sessionTokenTtlMs }) {
   return {
     findPlayerIdBySessionToken,
     rotateSessionTokenForPlayer,
+    sessionEntryAccepts,
     getRoleForPlayer,
   };
 }
@@ -683,6 +758,7 @@ function buildStoreCore({
   removeLobbyRaw,
   shutdown = async () => {},
   getLayerPool = () => null,
+  runLocked = async (_code, fn) => fn(),
 }) {
   const helpers = createStoreHelpers({ sessionTokenTtlMs });
   let isPlayerConnectedHook = () => true;
@@ -702,8 +778,12 @@ function buildStoreCore({
     const raw = await readLobbyRaw(normalized);
     const lobby = hydrateLobby(raw);
     if (lobby && applyOneWordTimeouts(lobby)) {
-      lobby.updatedAt = nowIso();
-      await writeLobbyRaw(lobby.code, lobby);
+      return runLocked(normalized, async () => {
+        const fresh = hydrateLobby(await readLobbyRaw(normalized));
+        if (!fresh) return null;
+        if (!applyOneWordTimeouts(fresh)) return fresh;
+        return saveLobby(fresh);
+      });
     }
     return lobby;
   }
@@ -711,15 +791,22 @@ function buildStoreCore({
   async function saveLobby(nextLobby) {
     const lobby = hydrateLobby(nextLobby);
     if (!lobby) return null;
+    const expectedRev = Number(lobby.rev || 0);
+    lobby.rev = expectedRev + 1;
     lobby.updatedAt = nowIso();
-    await writeLobbyRaw(lobby.code, lobbyForPersistence(lobby));
+    if (lobby.status === 'ended') clearLobbyChatContext(lobby.code);
+    const wrote = await writeLobbyRaw(lobby.code, lobbyForPersistence(lobby), { expectedRev });
+    if (wrote === false) throw casConflict();
     return lobby;
   }
 
-  async function deleteLobby(code) {
+  async function deleteLobby(code, { expectedRev } = {}) {
     const normalized = normalizeCode(code);
     if (!normalized) return false;
-    return removeLobbyRaw(normalized);
+    clearLobbyChatContext(normalized);
+    const removed = await removeLobbyRaw(normalized, { expectedRev });
+    if (removed === false && expectedRev !== undefined) throw casConflict();
+    return removed;
   }
 
   async function createLobby({
@@ -732,14 +819,27 @@ function buildStoreCore({
     blockedPromptIds,
   } = {}) {
     const code = await ensureUniqueCode();
+    return runLocked(code, async () => {
+    const reserved = await readLobbyRaw(code);
+    if (reserved && reserved.status && reserved.status !== 'reserving') {
+      const existing = hydrateLobby(reserved);
+      const host = existing?.players?.find((player) => player.isHost) || existing?.players?.[0] || null;
+      return {
+        lobby: existing,
+        player: host,
+        sessionToken: existing?.playerSessions?.[host?.id]?.token || '',
+      };
+    }
     const createdAt = nowIso();
     const host = sanitizePlayer(hostPlayer, { fallbackName: hostName || 'Host', forceHost: true });
+    host.name = allocateDisplayName(host.name, []);
     const promptHistory = createLobbyHistory();
     ingestPlayerHistory(promptHistory, { seenPromptIds, blockedPromptIds });
     const lobby = {
       code,
+      rev: Number(reserved?.rev || 0),
       status: 'waiting',
-      hostName: hostName || host.name || 'Host',
+      hostName: capText(host.name, 32) || 'Host',
       hostClientId: host.clientId || '',
       hostAuthUserId: String(hostAuthUserId || '').trim(),
       altUnlockRecorded: false,
@@ -766,12 +866,13 @@ function buildStoreCore({
       issuedAt: Date.now(),
       expiresAt: Date.now() + sessionTokenTtlMs,
     };
-    await writeLobbyRaw(code, lobbyForPersistence(lobby));
+    const saved = await saveLobby(lobby);
     return {
-      lobby,
+      lobby: saved,
       player: host,
-      sessionToken: lobby.playerSessions[host.id].token,
+      sessionToken: saved?.playerSessions?.[host.id]?.token || lobby.playerSessions[host.id].token,
     };
+    });
   }
 
   async function upsertPlayer(code, playerInput, providedSessionToken = '', historyPayload = {}) {
@@ -794,18 +895,13 @@ function buildStoreCore({
       // and session.
       const token = String(providedSessionToken || '').trim();
       const sessionEntry = lobby.playerSessions?.[existingByClient.id] || null;
-      const tokenValid = Boolean(
-        token
-        && sessionEntry?.token
-        && sessionEntry.token === token
-        && Number(sessionEntry.expiresAt) > Date.now()
-      );
+      const tokenValid = Boolean(helpers.sessionEntryAccepts(sessionEntry, token));
       if (!tokenValid) {
         return { error: 'client-id-in-use' };
       }
       const merged = {
         ...existingByClient,
-        name: incoming.name,
+        name: allocateDisplayName(incoming.name, lobby.players, existingByClient.id),
         color: incoming.color || existingByClient.color,
         personaId: incoming.personaId || existingByClient.personaId,
         personaBio: incoming.personaBio || existingByClient.personaBio,
@@ -813,7 +909,7 @@ function buildStoreCore({
       };
       lobby.players = lobby.players.map((player) => (player.id === merged.id ? merged : player));
       ingestPlayerHistory(lobby.promptHistory, historyPayload);
-      const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, merged.id);
+      const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, merged.id, { rotate: true });
       await saveLobby(lobby);
       return { lobby, player: merged, sessionToken };
     }
@@ -821,14 +917,12 @@ function buildStoreCore({
       return { error: 'lobby-full', maxPlayers: clampLobbyMaxPlayers(lobby.maxPlayers) };
     }
     // Never trust a caller-supplied id that collides with an existing player.
-    if (lobby.players.some((player) => player.id === incoming.id)) {
-      incoming.id = randomId('opl');
-    }
+    incoming.name = allocateDisplayName(incoming.name, lobby.players);
     incoming.isReady = false;
     incoming.joinedAt = nowIso();
     lobby.players.push(incoming);
     ingestPlayerHistory(lobby.promptHistory, historyPayload);
-    const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, incoming.id);
+    const sessionToken = helpers.rotateSessionTokenForPlayer(lobby, incoming.id, { rotate: true });
     await saveLobby(lobby);
     return { lobby, player: incoming, sessionToken };
   }
@@ -867,9 +961,20 @@ function buildStoreCore({
     };
   }
 
-  async function removePlayer(code, playerId) {
+  async function removePlayer(code, playerId, options = {}) {
     const lobby = await getLobby(code);
     if (!lobby) return { error: 'not-found' };
+    const trusted = options?.trusted === true;
+    if (!trusted) {
+      const actorId = String(options?.actorPlayerId || playerId || '').trim();
+      const validation = validatePlayerSession(lobby, options?.sessionToken, actorId);
+      if (validation.error) return { error: validation.error };
+      const removingSelf = validation.playerId === String(playerId || '').trim();
+      if (!removingSelf && !validation.player?.isHost) return { error: 'host-only' };
+    }
+    if (typeof options?.stillConnected === 'function' && options.stillConnected()) {
+      return { error: 'player-reconnected', lobby };
+    }
     if (lobby.playerSessions) delete lobby.playerSessions[playerId];
     const leavingPlayer = lobby.players.find((player) => player.id === playerId) || null;
     const wasHost = Boolean(leavingPlayer?.isHost);
@@ -885,14 +990,14 @@ function buildStoreCore({
     }
     if (lobby.activeRound) applyBoxLeaver(lobby.activeRound, playerId);
     if (!lobby.players.length) {
-      await deleteLobby(code);
+      await deleteLobby(code, { expectedRev: Number(lobby.rev || 0) });
       return { lobby: null };
     }
 
     if (wasHost) {
       const nextHost = lobby.players[0] || null;
       if (!nextHost) {
-        await deleteLobby(code);
+        await deleteLobby(code, { expectedRev: Number(lobby.rev || 0) });
         return { lobby: null };
       }
       lobby.players = lobby.players.map((player, index) => ({
@@ -906,7 +1011,7 @@ function buildStoreCore({
       if (!hostStillPresent) {
         const fallbackHost = lobby.players[0] || null;
         if (!fallbackHost) {
-          await deleteLobby(code);
+          await deleteLobby(code, { expectedRev: Number(lobby.rev || 0) });
           return { lobby: null };
         }
         lobby.players = lobby.players.map((player, index) => ({
@@ -944,10 +1049,14 @@ function buildStoreCore({
     const playerId = helpers.findPlayerIdBySessionToken(lobby, token);
     if (!playerId) return { error: 'invalid-session-token' };
     const sessionEntry = lobby.playerSessions?.[playerId] || null;
-    if (!sessionEntry || Number(sessionEntry.expiresAt) <= Date.now()) {
-      if (lobby.playerSessions) delete lobby.playerSessions[playerId];
-      await saveLobby(lobby);
-      return { error: 'lobby-session-expired' };
+    const acceptance = helpers.sessionEntryAccepts(sessionEntry, token);
+    if (!acceptance) {
+      if (sessionEntry?.token === token) {
+        if (lobby.playerSessions) delete lobby.playerSessions[playerId];
+        await saveLobby(lobby);
+        return { error: 'lobby-session-expired' };
+      }
+      return { error: 'invalid-session-token' };
     }
     const player = lobby.players.find((entry) => entry.id === playerId);
     if (!player) {
@@ -959,7 +1068,11 @@ function buildStoreCore({
       player.clientId = clientId;
       if (player.isHost) lobby.hostClientId = clientId;
     }
-    const nextToken = helpers.rotateSessionTokenForPlayer(lobby, playerId);
+    if (acceptance === 'previous') {
+      await saveLobby(lobby);
+      return { lobby, player, sessionToken: sessionEntry.token };
+    }
+    const nextToken = helpers.rotateSessionTokenForPlayer(lobby, playerId, { rotate: true });
     await saveLobby(lobby);
     return { lobby, player, sessionToken: nextToken };
   }
@@ -971,9 +1084,13 @@ function buildStoreCore({
     if (!tokenPlayerId) return { error: 'invalid-session-token' };
     if (expectedPlayerId && tokenPlayerId !== expectedPlayerId) return { error: 'invalid-session-token' };
     const sessionEntry = lobby.playerSessions?.[tokenPlayerId] || null;
-    if (!sessionEntry || Number(sessionEntry.expiresAt) <= Date.now()) {
-      if (lobby.playerSessions) delete lobby.playerSessions[tokenPlayerId];
-      return { error: 'session-token-expired' };
+    const acceptance = helpers.sessionEntryAccepts(sessionEntry, providedToken);
+    if (!acceptance) {
+      if (sessionEntry?.token === providedToken) {
+        if (lobby.playerSessions) delete lobby.playerSessions[tokenPlayerId];
+        return { error: 'session-token-expired' };
+      }
+      return { error: 'invalid-session-token' };
     }
     const player = lobby.players.find((entry) => entry.id === tokenPlayerId);
     if (!player) return { error: 'session-player-missing' };
@@ -1007,8 +1124,12 @@ function buildStoreCore({
         minPlayers: MIN_PLAYERS,
       };
     }
+    let removedNotReady = [];
     if (readyPlayers.length !== lobby.players.length) {
       const readyPlayerIds = new Set(readyPlayers.map((player) => player.id));
+      removedNotReady = lobby.players
+        .filter((player) => !readyPlayerIds.has(player.id))
+        .map((player) => ({ id: player.id, name: player.name || 'Player' }));
       lobby.players = readyPlayers;
       if (lobby.playerSessions && typeof lobby.playerSessions === 'object') {
         lobby.playerSessions = Object.fromEntries(
@@ -1039,7 +1160,7 @@ function buildStoreCore({
     }
     const rotatedHostToken = helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id);
     await saveLobby(lobby);
-    return { lobby, sessionToken: rotatedHostToken };
+    return { lobby, sessionToken: rotatedHostToken, removedNotReady };
   }
 
   async function createNextRound(code, hostClientId, sessionToken = '') {
@@ -1060,6 +1181,13 @@ function buildStoreCore({
     if (hostValidation.error) return { error: hostValidation.error };
     if (lobby.activeRound) {
       const p = normalizeRoundPhase(lobby.activeRound.phase, lobby.activeRound.roundTypeId);
+      if (p === 'lobby-pending') {
+        return {
+          lobby,
+          round: toPublicRound(lobby.activeRound),
+          sessionToken: helpers.rotateSessionTokenForPlayer(lobby, hostPlayer.id),
+        };
+      }
       if (!['results', 'final', 'twotruths-reveal'].includes(p)) {
         return { error: 'round-not-finished' };
       }
@@ -1277,7 +1405,7 @@ function buildStoreCore({
     };
   }
 
-  async function advanceRoundPhase(code, playerId, sessionToken = '') {
+  async function advanceRoundPhase(code, playerId, sessionToken = '', options = {}) {
     const lobby = await getLobby(code);
     if (!lobby) return { error: 'not-found' };
     if (lobby.status === 'ended') return { error: 'lobby-ended' };
@@ -1295,6 +1423,21 @@ function buildStoreCore({
 
     const round = lobby.activeRound;
     round.phase = normalizeRoundPhase(round.phase, round.roundTypeId);
+    const expectedPhase = String(options?.expectedPhase || '').trim();
+    const requestId = String(options?.requestId || '').trim();
+    if (
+      (expectedPhase && expectedPhase !== round.phase)
+      || (requestId && requestId === String(round.lastPhaseRequestId || ''))
+    ) {
+      return {
+        lobby,
+        round: toPublicRound(round),
+        phase: round.phase,
+        sessionToken: lobby.playerSessions?.[normalizedPlayerId]?.token || '',
+        idempotent: true,
+      };
+    }
+    if (requestId) round.lastPhaseRequestId = requestId;
 
     if (String(round.roundTypeId || '') === 'twotruths') {
       if (round.phase === 'twotruths-input') {
@@ -1490,6 +1633,46 @@ function buildStoreCore({
     };
   }
 
+  async function closeRoundVoting(code, playerId, sessionToken = '') {
+    const lobby = await getLobby(code);
+    if (!lobby) return { error: 'not-found' };
+    if (lobby.status === 'ended') return { error: 'lobby-ended' };
+    if (lobby.status !== 'started') return { error: 'lobby-not-started' };
+    if (!lobby.activeRound) return { error: 'round-not-found' };
+    const normalizedPlayerId = String(playerId || '').trim();
+    const validation = validatePlayerSession(lobby, sessionToken, normalizedPlayerId);
+    if (validation.error) return { error: validation.error };
+    if (!validation.player?.isHost) return { error: 'host-only' };
+    const round = lobby.activeRound;
+    round.phase = normalizeRoundPhase(round.phase, round.roundTypeId);
+    if (round.phase !== 'voting') return { error: 'voting-not-active' };
+    const normalizedVotes = normalizeVotes(round.votesByPlayerId, lobby.players);
+    round.votesByPlayerId = normalizedVotes;
+    round.voteCompletionCount = Object.values(normalizedVotes).filter(Boolean).length;
+    round.voteTargetCount = round.voteCompletionCount;
+    const resolution = scoreRoundServer(lobby.players, round, normalizedVotes);
+    lobby.players = resolution.nextPlayers;
+    round.resolution = {
+      tally: resolution.tally,
+      imposterCaught: resolution.imposterCaught,
+      roundGains: resolution.roundGains,
+      roundBreakdown: resolution.roundBreakdown,
+      resolvedAt: nowIso(),
+      closedEarly: true,
+    };
+    round.phase = 'liar-reveal';
+    round.phaseUpdatedAt = nowIso();
+    const nextToken = helpers.rotateSessionTokenForPlayer(lobby, normalizedPlayerId);
+    await saveLobby(lobby);
+    return {
+      lobby,
+      round: toPublicRound(round),
+      votingComplete: true,
+      sessionToken: nextToken,
+      phase: round.phase,
+    };
+  }
+
   async function getCurrentRound(code) {
     const lobby = await getLobby(code);
     if (!lobby) return { error: 'not-found' };
@@ -1556,27 +1739,32 @@ function buildStoreCore({
     };
   }
 
+  function lockCode(fn) {
+    return async (code, ...args) => runLocked(normalizeCode(code), () => fn(code, ...args));
+  }
+
   return {
     kind,
     getLobby,
     saveLobby,
     createLobby,
-    upsertPlayer,
-    setPlayerReady,
-    removePlayer,
-    resumePlayer,
-    startLobby,
-    configureOnlineRound,
-    advanceRoundPhase,
-    submitOneWordTurn,
-    submitRoundVote,
-    submitTwoTruthsSubmission,
-    submitTwoTruthsAuthorVote,
-    createNextRound,
+    upsertPlayer: lockCode(upsertPlayer),
+    setPlayerReady: lockCode(setPlayerReady),
+    removePlayer: lockCode(removePlayer),
+    resumePlayer: lockCode(resumePlayer),
+    startLobby: lockCode(startLobby),
+    configureOnlineRound: lockCode(configureOnlineRound),
+    advanceRoundPhase: lockCode(advanceRoundPhase),
+    submitOneWordTurn: lockCode(submitOneWordTurn),
+    submitRoundVote: lockCode(submitRoundVote),
+    closeRoundVoting: lockCode(closeRoundVoting),
+    submitTwoTruthsSubmission: lockCode(submitTwoTruthsSubmission),
+    submitTwoTruthsAuthorVote: lockCode(submitTwoTruthsAuthorVote),
+    createNextRound: lockCode(createNextRound),
     getCurrentRound,
-    getPlayerRoundView,
-    completeHostedOnlineGame,
-    deleteLobby,
+    getPlayerRoundView: lockCode(getPlayerRoundView),
+    completeHostedOnlineGame: lockCode(completeHostedOnlineGame),
+    deleteLobby: lockCode(deleteLobby),
     getRoleForPlayer: helpers.getRoleForPlayer,
     setOneWordConnectionChecker(fn) {
       if (typeof fn === 'function') {
@@ -1618,32 +1806,71 @@ export function createInMemoryLobbyStore({
   mashupLayerManifests = MASHUP_LAYER_MANIFESTS,
 } = {}) {
   const lobbies = new Map();
+  const { runLocked } = createLobbyCoordinator();
   async function ensureUniqueCode() {
     let attempts = 0;
     while (attempts < 50) {
       const code = generateLobbyCode();
-      if (!lobbies.has(code)) return code;
-      attempts += 1;
+      if (lobbies.has(code)) {
+        attempts += 1;
+        continue;
+      }
+      const now = new Date().toISOString();
+      lobbies.set(code, {
+        code,
+        status: 'reserving',
+        rev: 0,
+        createdAt: now,
+        updatedAt: now,
+        players: [],
+        playerSessions: {},
+      });
+      return code;
     }
     throw new Error('Unable to generate unique lobby code');
   }
   const sweepTimer = setInterval(() => {
-    const cutoff = Date.now() - lobbyIdleTtlMs;
-    for (const [code, lobby] of lobbies.entries()) {
-      const updatedAt = Date.parse(String(lobby?.updatedAt || lobby?.createdAt || '')) || 0;
-      if (updatedAt < cutoff) lobbies.delete(code);
-    }
+    void (async () => {
+      const cutoff = Date.now() - lobbyIdleTtlMs;
+      for (const [code, lobby] of [...lobbies.entries()]) {
+        const updatedAt = Date.parse(String(lobby?.updatedAt || lobby?.createdAt || '')) || 0;
+        if (updatedAt >= cutoff) continue;
+        await runLocked(code, async () => {
+          const current = lobbies.get(code);
+          const ts = Date.parse(String(current?.updatedAt || current?.createdAt || '')) || 0;
+          if (!current || ts >= cutoff) return;
+          lobbies.delete(code);
+          clearLobbyChatContext(code);
+        });
+      }
+    })();
   }, Math.min(lobbyIdleTtlMs, 1000 * 60 * 10));
   sweepTimer.unref?.();
   return buildStoreCore({
     kind: 'memory',
     sessionTokenTtlMs,
     ensureUniqueCode,
-    readLobbyRaw: async (code) => lobbies.get(code) || null,
-    writeLobbyRaw: async (code, lobby) => {
-      lobbies.set(code, lobby);
+    runLocked,
+    readLobbyRaw: async (code) => {
+      const lobby = lobbies.get(code);
+      return lobby ? structuredClone(lobby) : null;
     },
-    removeLobbyRaw: async (code) => lobbies.delete(code),
+    writeLobbyRaw: async (code, lobby, { expectedRev } = {}) => {
+      const current = lobbies.get(code);
+      const expected = Number(expectedRev || 0);
+      const currentRev = Number(current?.rev || 0);
+      if (current && currentRev !== expected) return false;
+      if (!current && expected !== 0) return false;
+      lobbies.set(code, structuredClone(lobby));
+      return true;
+    },
+    removeLobbyRaw: async (code, { expectedRev } = {}) => {
+      if (expectedRev === undefined) return lobbies.delete(code);
+      const current = lobbies.get(code);
+      if (!current) return false;
+      if (Number(current.rev || 0) !== Number(expectedRev)) return false;
+      return lobbies.delete(code);
+    },
     shutdown: async () => {
       clearInterval(sweepTimer);
     },
@@ -1663,20 +1890,50 @@ export function createRedisLobbyStore({
   function lobbyKey(code) {
     return `${keyPrefix}:${normalizeCode(code)}`;
   }
+  async function evalLua(script, keys, args) {
+    if (typeof redis.eval === 'function') {
+      return redis.eval(script, { keys, arguments: args.map((value) => String(value)) });
+    }
+    return redis.sendCommand(['EVAL', script, String(keys.length), ...keys, ...args.map((value) => String(value))]);
+  }
   async function ensureUniqueCode() {
     let attempts = 0;
     while (attempts < 50) {
       const code = generateLobbyCode();
-      const exists = await redis.exists(lobbyKey(code));
-      if (!exists) return code;
+      const now = new Date().toISOString();
+      const reserved = JSON.stringify({
+        code,
+        status: 'reserving',
+        rev: 0,
+        createdAt: now,
+        updatedAt: now,
+        players: [],
+        playerSessions: {},
+      });
+      const ok = await redis.set(lobbyKey(code), reserved, { NX: true, EX: lobbyTtlSeconds });
+      if (ok) return code;
       attempts += 1;
     }
     throw new Error('Unable to generate unique lobby code');
   }
+  const { runLocked } = createLobbyCoordinator({
+    acquireDistributed: async (code) => {
+      const token = randomBytes(16).toString('hex');
+      const key = `${keyPrefix}:lock:${normalizeCode(code)}`;
+      const ok = await redis.set(key, token, { NX: true, PX: 8000 });
+      if (!ok) return null;
+      return {
+        async release() {
+          await evalLua(LOBBY_UNLOCK_LUA, [key], [token]);
+        },
+      };
+    },
+  });
   return buildStoreCore({
     kind: 'redis',
     sessionTokenTtlMs,
     ensureUniqueCode,
+    runLocked,
     readLobbyRaw: async (code) => {
       const raw = await redis.get(lobbyKey(code));
       if (!raw) return null;
@@ -1686,13 +1943,21 @@ export function createRedisLobbyStore({
         return null;
       }
     },
-    writeLobbyRaw: async (code, lobby) => {
-      // Idle lobbies expire automatically; every write refreshes the TTL.
-      await redis.set(lobbyKey(code), JSON.stringify(lobby), { EX: lobbyTtlSeconds });
+    writeLobbyRaw: async (code, lobby, { expectedRev } = {}) => {
+      const result = await evalLua(LOBBY_CAS_LUA, [lobbyKey(code)], [
+        Number(expectedRev || 0),
+        JSON.stringify(lobby),
+        lobbyTtlSeconds,
+      ]);
+      return Number(result) === 1;
     },
-    removeLobbyRaw: async (code) => {
-      const removed = await redis.del(lobbyKey(code));
-      return removed > 0;
+    removeLobbyRaw: async (code, { expectedRev } = {}) => {
+      if (expectedRev === undefined) {
+        const removed = await redis.del(lobbyKey(code));
+        return removed > 0;
+      }
+      const result = await evalLua(LOBBY_DELETE_LUA, [lobbyKey(code)], [Number(expectedRev || 0)]);
+      return Number(result) > 0;
     },
     shutdown: async () => {
       try {

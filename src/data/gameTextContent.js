@@ -180,7 +180,7 @@ export const COPY_BANK = {
     'Keep your signals subtle and your panic internal.',
   ],
   alienHostStingerOpinion: [
-    'Same scenario detected. Behavioral anomalies reveal liars.',
+    'Same scenario detected. Behavioural anomalies reveal liars.',
     'Liars must invert natural preference and maintain composure.',
     'This debate is now intergalactic and mildly hostile.',
     'Overly safe takes are statistically suspicious.',

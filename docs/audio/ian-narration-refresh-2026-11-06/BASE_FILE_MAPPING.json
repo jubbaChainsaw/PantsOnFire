@@ -5157,7 +5157,7 @@
     },
     {
       "cueId": "cue_e53a225a4615c474",
-      "spokenText": "In double-take spot-the-difference, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In double-take spot-the-difference, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_pairs_v3.mp3"
@@ -5193,7 +5193,7 @@
     },
     {
       "cueId": "cue_96d36e210bfab1d3",
-      "spokenText": "In truth-or-twisted debates, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In truth-or-twisted debates, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_opinion_v3.mp3"
@@ -5205,7 +5205,7 @@
     },
     {
       "cueId": "cue_ae53beb31e4def9b",
-      "spokenText": "In two-truths-one-fire fibs, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In two-truths-one-fire fibs, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_twotruths_v3.mp3"
@@ -5217,7 +5217,7 @@
     },
     {
       "cueId": "cue_c19a43e23dca95cc",
-      "spokenText": "Off Topic Defense runs on confidence, nonsense, and someone absolutely overexplaining.",
+      "spokenText": "Off Topic Defence runs on confidence, nonsense, and someone absolutely overexplaining.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_offtopic_v2.mp3"
@@ -5241,7 +5241,7 @@
     },
     {
       "cueId": "cue_dbe3cba7943a92af",
-      "spokenText": "In name-and-blame callouts, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In name-and-blame callouts, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_nameblame_v3.mp3"
@@ -5253,7 +5253,7 @@
     },
     {
       "cueId": "cue_fe4cc7d2436455e1",
-      "spokenText": "Welcome to Off Topic Defense. Keep your clue short and your alibi suspiciously tidy.",
+      "spokenText": "Welcome to Off Topic Defence. Keep your clue short and your alibi suspiciously tidy.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_offtopic_v1.mp3"
@@ -5313,7 +5313,7 @@
     },
     {
       "cueId": "cue_29aaac73fab8462f",
-      "spokenText": "In chain reaction links, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In chain reaction links, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_chain_v3.mp3"
@@ -5337,7 +5337,7 @@
     },
     {
       "cueId": "cue_5d131ec3d625e612",
-      "spokenText": "In flash-frame visuals, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In flash-frame visuals, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_picture_v3.mp3"
@@ -5385,7 +5385,7 @@
     },
     {
       "cueId": "cue_15cfbaf1198ab342",
-      "spokenText": "In off-topic defenses, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In off-topic defences, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_offtopic_v3.mp3"
@@ -5421,7 +5421,7 @@
     },
     {
       "cueId": "cue_cf9c6c67ef92e039",
-      "spokenText": "Off Topic Defense is now in session. One clue each, no melodramatic confessions.",
+      "spokenText": "Off Topic Defence is now in session. One clue each, no melodramatic confessions.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "murder-mystery_stinger_offtopic_v1.mp3"
@@ -5457,7 +5457,7 @@
     },
     {
       "cueId": "cue_3cebcf9efcd96476",
-      "spokenText": "In sound-off bluffs, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In sound-off bluffs, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_noise_v3.mp3"
@@ -5505,7 +5505,7 @@
     },
     {
       "cueId": "cue_e1d9b24305e8ad5a",
-      "spokenText": "Off Topic Defense is live. One clue each, and no one reads from a fake script.",
+      "spokenText": "Off Topic Defence is live. One clue each, and no one reads from a fake script.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "cops-and-robbers_stinger_offtopic_v1.mp3"
@@ -5517,7 +5517,7 @@
     },
     {
       "cueId": "cue_1e236d17efb8c4bb",
-      "spokenText": "Off Topic Defense on deck. One clue only, unless ye fancy the Locker of Lies.",
+      "spokenText": "Off Topic Defence on deck. One clue only, unless ye fancy the Locker of Lies.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "pirates_stinger_offtopic_v1.mp3"
@@ -5589,7 +5589,7 @@
     },
     {
       "cueId": "cue_3067eebe533e4bfb",
-      "spokenText": "Off Topic Defense rises from the grave. One clue each, no s\u00e9ance monologues.",
+      "spokenText": "Off Topic Defence rises from the grave. One clue each, no s\u00e9ance monologues.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "ghosts-and-ghouls_stinger_offtopic_v1.mp3"
@@ -5613,7 +5613,7 @@
     },
     {
       "cueId": "cue_a577e7adc8cc0f5a",
-      "spokenText": "In hot-seat clues, one player is bluffing. Please panic in an organized way.",
+      "spokenText": "In hot-seat clues, one player is bluffing. Please panic in an organised way.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "default_stinger_prompt_v3.mp3"
@@ -5885,7 +5885,7 @@
     },
     {
       "cueId": "cue_d7ac02dfa29c0bc3",
-      "spokenText": "Off Topic Defense main event. One clue each, no twenty-minute promos.",
+      "spokenText": "Off Topic Defence main event. One clue each, no twenty-minute promos.",
       "isNewRoundCue": false,
       "primaryFilenames": [
         "wrestlers_stinger_offtopic_v1.mp3"

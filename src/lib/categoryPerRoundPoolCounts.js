@@ -5,7 +5,7 @@
 export const PER_CATEGORY_CONTENT_ROUND_TYPES = [
   { id: 'prompt', label: 'Hot Seat (prompt)' },
   { id: 'chain', label: 'Chain Reaction' },
-  { id: 'offtopic', label: 'Off Topic Defense' },
+  { id: 'offtopic', label: 'Off Topic Defence' },
   { id: 'noise', label: 'Sound Off (per-category bank)' },
   { id: 'meme', label: 'Meme Decoder (data only)' },
   { id: 'twotruths', label: 'Two Truths, One Fire' },

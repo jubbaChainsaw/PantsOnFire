@@ -2,7 +2,7 @@
  * Fixed-window per-IP rate limiter (in-process). Use a shared store before
  * scaling lobby-server horizontally.
  */
-export function createRateLimiter({ windowMs, max }) {
+export function createRateLimiter({ windowMs, max, keyFn } = {}) {
   const buckets = new Map();
   const cleanupTimer = setInterval(() => {
     const now = Date.now();
@@ -12,7 +12,8 @@ export function createRateLimiter({ windowMs, max }) {
   }, windowMs);
   cleanupTimer.unref?.();
   return (req, res, next) => {
-    const key = String(req.ip || req.socket?.remoteAddress || 'unknown');
+    const rawKey = typeof keyFn === 'function' ? keyFn(req) : '';
+    const key = String(rawKey || req.ip || req.socket?.remoteAddress || 'unknown');
     const now = Date.now();
     let bucket = buckets.get(key);
     if (!bucket || bucket.resetAt <= now) {

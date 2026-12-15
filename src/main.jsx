@@ -4,20 +4,37 @@ import './styles.css';
 
 const rootElement = document.getElementById('root');
 
+function appendText(parent, tag, text, style) {
+  const node = document.createElement(tag);
+  if (style) node.setAttribute('style', style);
+  node.textContent = text;
+  parent.appendChild(node);
+  return node;
+}
+
 function renderBootstrapError(error) {
   const message = String(error?.message || error || 'Unknown startup error');
-  const stack = String(error?.stack || '');
+  const stack = import.meta.env.DEV ? String(error?.stack || '') : '';
   if (!rootElement) return;
-  rootElement.innerHTML = `
-    <div style="min-height:100vh;background:#0b1233;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
-      <div style="max-width:760px;width:100%;border:1px solid rgba(255,255,255,0.18);background:rgba(0,0,0,0.35);border-radius:18px;padding:20px;text-align:left;">
-        <h1 style="margin:0 0 10px 0;font-size:22px;">App failed to start</h1>
-        <p style="margin:0 0 12px 0;opacity:0.9;">A runtime error occurred while loading the game UI.</p>
-        <pre style="white-space:pre-wrap;word-break:break-word;background:rgba(2,6,23,0.85);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);font-size:12px;line-height:1.4;">${message}${stack ? `\n\n${stack}` : ''}</pre>
-        <button onclick="location.reload()" style="margin-top:12px;border:1px solid rgba(255,255,255,0.3);background:#facc15;color:#111827;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;">Reload</button>
-      </div>
-    </div>
-  `;
+  console.error('[bootstrap] Failed to load app', error);
+  rootElement.replaceChildren();
+  const page = document.createElement('div');
+  page.setAttribute('style', 'min-height:100vh;background:#0b1233;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;');
+  const card = document.createElement('div');
+  card.setAttribute('style', 'max-width:760px;width:100%;border:1px solid rgba(255,255,255,0.18);background:rgba(0,0,0,0.35);border-radius:18px;padding:20px;text-align:left;');
+  appendText(card, 'h1', 'App failed to start', 'margin:0 0 10px 0;font-size:22px;');
+  appendText(card, 'p', 'A runtime error occurred while loading the game.', 'margin:0 0 12px 0;opacity:0.9;');
+  appendText(
+    card,
+    'pre',
+    stack ? `${message}\n\n${stack}` : message,
+    'white-space:pre-wrap;word-break:break-word;background:rgba(2,6,23,0.85);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);font-size:12px;line-height:1.4;',
+  );
+  const button = appendText(card, 'button', 'Reload', 'margin-top:12px;border:1px solid rgba(255,255,255,0.3);background:#facc15;color:#111827;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;');
+  button.type = 'button';
+  button.addEventListener('click', () => window.location.reload());
+  page.appendChild(card);
+  rootElement.appendChild(page);
 }
 
 class RootErrorBoundary extends React.Component {
@@ -38,7 +55,7 @@ class RootErrorBoundary extends React.Component {
     if (this.state.error) {
       const error = this.state.error;
       const message = String(error?.message || error || 'Unknown render error');
-      const stack = String(error?.stack || '');
+      const stack = import.meta.env.DEV ? String(error?.stack || '') : '';
       return (
         <div style={{ minHeight: '100vh', background: '#0b1233', color: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif' }}>
           <div style={{ maxWidth: 760, width: '100%', border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(0,0,0,0.35)', borderRadius: 18, padding: 20, textAlign: 'left' }}>
@@ -71,6 +88,7 @@ async function bootstrap() {
       ReactDOM.createRoot(rootElement).render(<BoxOnFireDevPreview view={view} />);
       return;
     }
+    const { MotionPreference } = await import('./lib/MotionPreference.jsx');
     const { AuthProvider } = await import('./auth/AuthProvider.jsx');
     const { HostCommentaryProvider } = await import('./context/HostCommentaryContext.js');
     const { default: App } = await import('./App.jsx');
@@ -78,16 +96,17 @@ async function bootstrap() {
     ReactDOM.createRoot(rootElement).render(
       <React.StrictMode>
         <RootErrorBoundary>
-          <AuthProvider>
-            <HostCommentaryProvider>
-              <App />
-            </HostCommentaryProvider>
-          </AuthProvider>
+          <MotionPreference>
+            <AuthProvider>
+              <HostCommentaryProvider>
+                <App />
+              </HostCommentaryProvider>
+            </AuthProvider>
+          </MotionPreference>
         </RootErrorBoundary>
       </React.StrictMode>,
     );
   } catch (error) {
-    console.error('[bootstrap] Failed to load app', error);
     renderBootstrapError(error);
   }
 }

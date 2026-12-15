@@ -1,6 +1,13 @@
 import { signPoFAccessToken, isPoFAuthConfigured } from './pofAuthJwt.js';
+import { createRateLimiter } from './rateLimit.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const authIpLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
+const authEmailLimiter = createRateLimiter({
+  windowMs: 60_000,
+  max: 5,
+  keyFn: (req) => `auth-email:${String(req.body?.email || '').trim().toLowerCase() || 'missing'}`,
+});
 
 function clientError(res, status, code) {
   res.status(status).json({ error: code });
@@ -20,7 +27,7 @@ export function mountPoFAuthRoutes(app, { accountStore } = {}) {
     });
   });
 
-  app.post('/api/auth/register', async (req, res) => {
+  app.post('/api/auth/register', authIpLimiter, authEmailLimiter, async (req, res) => {
     if (!isPoFAuthConfigured()) {
       clientError(res, 503, 'auth-not-configured');
       return;
@@ -45,6 +52,7 @@ export function mountPoFAuthRoutes(app, { accountStore } = {}) {
       sub: created.user.id,
       email: created.user.email,
       displayName: created.user.displayName,
+      tokenVersion: created.user.tokenVersion || 1,
     });
     res.status(201).json({
       access_token: token,
@@ -57,7 +65,7 @@ export function mountPoFAuthRoutes(app, { accountStore } = {}) {
     });
   });
 
-  app.post('/api/auth/login', async (req, res) => {
+  app.post('/api/auth/login', authIpLimiter, authEmailLimiter, async (req, res) => {
     if (!isPoFAuthConfigured()) {
       clientError(res, 503, 'auth-not-configured');
       return;
@@ -73,6 +81,7 @@ export function mountPoFAuthRoutes(app, { accountStore } = {}) {
       sub: auth.user.id,
       email: auth.user.email,
       displayName: auth.user.displayName,
+      tokenVersion: auth.user.tokenVersion || 1,
     });
     res.json({
       access_token: token,

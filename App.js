@@ -13,6 +13,12 @@ import { WebView } from 'react-native-webview';
 import Purchases from 'react-native-purchases';
 import * as FileSystem from 'expo-file-system/legacy';
 import { unzip } from 'fflate';
+import {
+  assertSafePackId,
+  assertSafeZipEntry,
+  hashesMatch,
+  sha256HexSync,
+} from './nativeShell/contentPackSafety.js';
 import Constants from 'expo-constants';
 import {
   liveUrlWithCacheBust,
@@ -32,9 +38,15 @@ import {
   readBundledBuildMeta,
   readCachedBuildMeta,
   readShellPrefs,
+  recoverPreviousCacheIfNeeded,
   syncCachedWebFromLive,
   writeShellPrefs,
 } from './nativeShell/cachedWebSync.js';
+import {
+  audioCaptureResources,
+  documentUrlFromEvent,
+  isTrustedGameDocument,
+} from './nativeShell/webViewTrust.js';
 
 const DEFAULT_WEB_URL = Platform.select({
   android: 'http://10.0.2.2:5173',
@@ -70,8 +82,12 @@ function base64ToUint8Array(b64) {
 }
 
 function uint8ToBase64(bytes) {
+  const chunkSize = 0x4000;
   let binary = '';
-  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    const slice = bytes.subarray(offset, offset + chunkSize);
+    binary += String.fromCharCode.apply(null, slice);
+  }
   return global.btoa(binary);
 }
 
@@ -113,7 +129,10 @@ async function fetchAppInstallToken() {
       },
       body: '{}',
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn('[native-shell] install token mint failed', res.status);
+      return null;
+    }
     return await res.json();
   } catch {
     return null;
@@ -168,6 +187,7 @@ async function fetchShellGateConfig() {
 }
 
 async function resolveAndroidGameSelection() {
+  await recoverPreviousCacheIfNeeded();
   if (configuredGameUrl) {
     return {
       uri: configuredGameUrl,
@@ -309,41 +329,46 @@ async function listInstalledPackIds() {
 }
 
 async function writeUnzippedPack(packId, zipBytes, onProgress) {
-  const tempZip = `${FileSystem.cacheDirectory}pof-pack-${packId}.zip`;
-  const stagingDir = `${FileSystem.cacheDirectory}pof-pack-stage-${packId}/`;
-  const finalDir = `${PACKS_ROOT}${packId}/`;
+  const safePackId = assertSafePackId(packId);
+  const stagingDir = `${FileSystem.cacheDirectory}pof-pack-stage-${safePackId}/`;
+  const finalDir = `${PACKS_ROOT}${safePackId}/`;
 
   await FileSystem.deleteAsync(stagingDir, { idempotent: true });
-  await FileSystem.deleteAsync(finalDir, { idempotent: true });
   await FileSystem.makeDirectoryAsync(stagingDir, { intermediates: true });
   await FileSystem.makeDirectoryAsync(PACKS_ROOT, { intermediates: true });
 
-  const files = await new Promise((resolve, reject) => {
-    unzip(zipBytes, (error, data) => {
-      if (error) reject(error);
-      else resolve(data);
+  try {
+    const files = await new Promise((resolve, reject) => {
+      unzip(zipBytes, (error, data) => {
+        if (error) reject(error);
+        else resolve(data);
+      });
     });
-  });
 
-  const names = Object.keys(files);
-  let written = 0;
-  for (const name of names) {
-    if (name.endsWith('/')) continue;
-    const target = `${stagingDir}${name}`;
-    const slash = target.lastIndexOf('/');
-    if (slash > 0) {
-      await FileSystem.makeDirectoryAsync(target.slice(0, slash), { intermediates: true });
+    const names = Object.keys(files);
+    let written = 0;
+    for (const name of names) {
+      if (name.endsWith('/')) continue;
+      const safeName = assertSafeZipEntry(name);
+      const target = `${stagingDir}${safeName}`;
+      const slash = target.lastIndexOf('/');
+      if (slash > 0) {
+        await FileSystem.makeDirectoryAsync(target.slice(0, slash), { intermediates: true });
+      }
+      const b64 = uint8ToBase64(files[name]);
+      await FileSystem.writeAsStringAsync(target, b64, { encoding: FileSystem.EncodingType.Base64 });
+      written += 1;
+      if (onProgress && names.length > 0) {
+        onProgress(written, names.length);
+      }
     }
-    const b64 = uint8ToBase64(files[name]);
-    await FileSystem.writeAsStringAsync(target, b64, { encoding: FileSystem.EncodingType.Base64 });
-    written += 1;
-    if (onProgress && names.length > 0) {
-      onProgress(written, names.length);
-    }
+
+    await FileSystem.deleteAsync(finalDir, { idempotent: true });
+    await FileSystem.moveAsync({ from: stagingDir, to: finalDir });
+  } catch (error) {
+    await FileSystem.deleteAsync(stagingDir, { idempotent: true });
+    throw error;
   }
-
-  await FileSystem.moveAsync({ from: stagingDir, to: finalDir });
-  await FileSystem.deleteAsync(tempZip, { idempotent: true });
 }
 
 const activeDownloads = new Map();
@@ -361,8 +386,12 @@ async function handleContentPackMessage(webViewRef, msg) {
   }
 
   if (msg.type === CONTENT_PACK_MESSAGE.DELETE) {
-    const packId = String(msg.packId || '').trim();
-    if (!packId) return;
+    let packId = '';
+    try {
+      packId = assertSafePackId(msg.packId);
+    } catch {
+      return;
+    }
     await FileSystem.deleteAsync(`${PACKS_ROOT}${packId}/`, { idempotent: true });
     const installedPackIds = await listInstalledPackIds();
     injectNativeContentPackEvent(webViewRef, {
@@ -382,7 +411,17 @@ async function handleContentPackMessage(webViewRef, msg) {
 
   if (msg.type === CONTENT_PACK_MESSAGE.DOWNLOAD) {
     const pack = msg.pack || {};
-    const packId = String(pack.id || '').trim();
+    let packId = '';
+    try {
+      packId = assertSafePackId(pack.id);
+    } catch {
+      injectNativeContentPackEvent(webViewRef, {
+        type: CONTENT_PACK_MESSAGE.ERROR,
+        packId: String(pack.id || ''),
+        error: 'invalid-pack-id',
+      });
+      return;
+    }
     const baseUrl = String(msg.baseUrl || pack.baseUrl || '').trim();
     const file = String(pack.file || '').trim();
     const directUrl = String(msg.downloadUrl || '').trim();
@@ -417,9 +456,10 @@ async function handleContentPackMessage(webViewRef, msg) {
         bytesTotal: Number(pack.sizeBytes) || 0,
       });
 
+      const downloadPath = `${FileSystem.cacheDirectory}${packId}.zip`;
       const download = FileSystem.createDownloadResumable(
         urlToFetch,
-        `${FileSystem.cacheDirectory}${packId}.zip`,
+        downloadPath,
         {},
         (progress) => {
         if (cancelled) return;
@@ -439,10 +479,13 @@ async function handleContentPackMessage(webViewRef, msg) {
         status: 'verifying',
       });
 
-      const b64 = await FileSystem.readAsStringAsync(result.uri, {
+      let encodedZip = await FileSystem.readAsStringAsync(result.uri, {
         encoding: FileSystem.EncodingType.Base64,
       });
-      const zipBytes = base64ToUint8Array(b64);
+      const zipBytes = base64ToUint8Array(encodedZip);
+      encodedZip = '';
+      const digest = sha256HexSync(zipBytes);
+      if (!hashesMatch(digest, pack.sha256)) throw new Error('pack-hash-mismatch');
       await writeUnzippedPack(packId, zipBytes, (loaded, total) => {
         injectNativeContentPackEvent(webViewRef, {
           type: CONTENT_PACK_MESSAGE.PROGRESS,
@@ -480,6 +523,8 @@ async function handleContentPackMessage(webViewRef, msg) {
       await FileSystem.deleteAsync(`${PACKS_ROOT}${packId}/`, { idempotent: true });
     } finally {
       activeDownloads.delete(packId);
+      const downloadPath = `${FileSystem.cacheDirectory}${packId}.zip`;
+      await FileSystem.deleteAsync(downloadPath, { idempotent: true }).catch(() => {});
     }
   }
 }
@@ -559,6 +604,8 @@ export default function App() {
   }, []);
 
   const onWebMessage = useCallback((event) => {
+    const documentUrl = documentUrlFromEvent(event) || gameUrl;
+    if (!isTrustedGameDocument(documentUrl)) return;
     try {
       const msg = JSON.parse(String(event?.nativeEvent?.data || '{}'));
       if (msg.type === 'POF_SET_USER' && msg.userId) {
@@ -623,23 +670,29 @@ export default function App() {
     } catch {
       /* ignore malformed messages */
     }
-  }, []);
+  }, [gameUrl]);
 
   const webViewProps = useMemo(
     () => ({
-      mediaCapturePermissionGrantType: 'grant',
+      mediaCapturePermissionGrantType: 'prompt',
       allowsInlineMediaPlayback: true,
       javaScriptCanOpenWindowsAutomatically: true,
       geolocationEnabled: false,
       onPermissionRequest: (request) => {
         try {
-          request.grant(request.resources);
+          const documentUrl = String(request?.url || gameUrl || '');
+          const audio = audioCaptureResources(request?.resources);
+          if (!isTrustedGameDocument(documentUrl) || audio.length === 0) {
+            request.deny?.();
+            return;
+          }
+          request.grant(audio);
         } catch {
           /* ignore */
         }
       },
     }),
-    [],
+    [gameUrl],
   );
 
   return (
@@ -661,10 +714,15 @@ export default function App() {
           ref={webViewRef}
           source={{ uri: gameUrl }}
           style={styles.webview}
-          originWhitelist={['https://*', 'http://*', 'file://*']}
+          originWhitelist={[
+            'https://www.pantsonfire.app',
+            'https://pantsonfire.app',
+            'http://localhost:*',
+            'http://127.0.0.1:*',
+            'http://10.0.2.2:*',
+            'file://*',
+          ]}
           allowFileAccess
-          allowFileAccessFromFileURLs
-          allowUniversalAccessFromFileURLs
           setSupportMultipleWindows={false}
           startInLoadingState
           javaScriptEnabled
@@ -672,7 +730,9 @@ export default function App() {
           cacheEnabled={gameUrl.startsWith('http')}
           mediaPlaybackRequiresUserAction={false}
           onMessage={onWebMessage}
-          onLoadEnd={() => {
+          onLoadEnd={(event) => {
+            const documentUrl = documentUrlFromEvent(event) || gameUrl;
+            if (!isTrustedGameDocument(documentUrl)) return;
             injectSafeAreaInsets(webViewRef);
             injectNativeHostCredentials(
               webViewRef,

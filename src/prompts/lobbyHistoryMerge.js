@@ -27,6 +27,36 @@ export function sanitizeHistoryPayload(raw) {
   return { seenPromptIds: [...seenSet], blockedPromptIds };
 }
 
+export function restoreServerHistory(lobbyHistory, raw) {
+  if (!lobbyHistory) return lobbyHistory;
+  if (!raw || typeof raw !== 'object') return lobbyHistory;
+  const seenSource = raw.seen instanceof Set
+    ? raw.seen
+    : (Array.isArray(raw.seenPromptIds) ? raw.seenPromptIds : (Array.isArray(raw.seen) ? raw.seen : []));
+  const blockedSource = Array.isArray(raw.blockedPromptIds)
+    ? raw.blockedPromptIds
+    : (Array.isArray(raw.blocked) ? raw.blocked : []);
+  const SERVER_HISTORY_CAP = 100000;
+  let seenCount = 0;
+  for (const id of seenSource) {
+    if (typeof id !== 'string' || !id) continue;
+    if (seenCount >= SERVER_HISTORY_CAP && !lobbyHistory.seen.has(id)) continue;
+    lobbyHistory.seen.add(id);
+    seenCount += 1;
+  }
+  const present = new Set(lobbyHistory.blocked);
+  for (const id of blockedSource) {
+    if (typeof id !== 'string' || !id) continue;
+    if (!present.has(id)) {
+      if (lobbyHistory.blocked.length >= SERVER_HISTORY_CAP) break;
+      present.add(id);
+      lobbyHistory.blocked.push(id);
+    }
+    lobbyHistory.seen.add(id);
+  }
+  return lobbyHistory;
+}
+
 export function createLobbyHistory() {
   return { seen: new Set(), blocked: [] };
 }

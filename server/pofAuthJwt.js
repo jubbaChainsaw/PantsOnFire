@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
-const DEFAULT_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
+const DEFAULT_TTL_SEC = 60 * 60 * 24 * 7; // 7 days
 
 function base64UrlEncode(buf) {
   return Buffer.from(buf)
@@ -35,6 +35,7 @@ export function signPoFAccessToken(payload, { ttlSec = DEFAULT_TTL_SEC } = {}) {
     sub: String(payload.sub || '').trim(),
     email: String(payload.email || '').trim(),
     displayName: String(payload.displayName || '').trim(),
+    tokenVersion: Math.max(1, Number(payload.tokenVersion) || 1),
     iat: now,
     exp: now + ttlSec,
   };
@@ -77,6 +78,7 @@ export function verifyPoFAccessToken(token) {
     userId,
     email: String(payload.email || '').trim(),
     displayName: String(payload.displayName || '').trim(),
+    tokenVersion: Math.max(1, Number(payload.tokenVersion) || 1),
   };
 }
 

@@ -48,7 +48,7 @@ const ROUND_STINGERS = [
   ['pairs', 'DOUBLE TAKE'],
   ['nameblame', 'NAME AND BLAME'],
   ['noise', 'SOUND OFF'],
-  ['offtopic', 'OFF TOPIC DEFENSE'],
+  ['offtopic', 'OFF TOPIC DEFENCE'],
   ['chain', 'CHAIN REACTION'],
   ['twotruths', 'TWO TRUTHS, ONE FIRE'],
   ['boxonfire', 'LIAR LIAR, BOX ON FIRE'],
